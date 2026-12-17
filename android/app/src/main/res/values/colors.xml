@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- CMC One tokens used by native resources. -->
+    <color name="hero">#C6EC50</color>
+    <color name="bg">#E6E6E4</color>
+    <!-- CMC: Eco Track splash page: white, like the launcher icon's background layer. -->
+    <color name="splash_bg">#FFFFFF</color>
+</resources>
