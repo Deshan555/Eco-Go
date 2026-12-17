@@ -1,0 +1,7 @@
+[
+  { "id": "search", "type": "search" },
+  { "id": "hero", "type": "statusHero" },
+  { "id": "road", "type": "roadLine", "props": { "before": 1, "after": 1 }, "when": ["approaching", "delayed"] },
+  { "id": "places", "type": "places" },
+  { "id": "notices", "type": "noticesTips", "props": { "limit": 1 } }
+]

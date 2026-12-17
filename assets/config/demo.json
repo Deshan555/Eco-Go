@@ -1,0 +1,35 @@
+{
+  "user": {
+    "name": "Nimal Perera",
+    "phone": "+94 77 *** 4821",
+    "nic": "19850423****",
+    "email": "",
+    "houseNo": "42",
+    "wardCode": "MTK",
+    "roadId": "RD0074",
+    "city": "Colombo 15"
+  },
+  "sampleProfiles": [
+    { "name": "Nimal Perera", "phone": "+94 77 *** 4821", "nic": "19850423****", "email": "", "houseNo": "42", "wardCode": "MTK", "roadId": "RD0074", "city": "Colombo 15" },
+    { "name": "Fathima Rizan", "phone": "+94 71 *** 3307", "nic": "199271****", "email": "fathima.r@example.lk", "houseNo": "18", "wardCode": "ALM", "roadId": "RD0020", "city": "Colombo 15" },
+    { "name": "Suresh Kumar", "phone": "+94 76 *** 1190", "nic": "19780915****", "email": "", "houseNo": "7/3", "wardCode": "KTE", "roadId": "RD0007", "city": "Colombo 13" },
+    { "name": "Dilani Fernando", "phone": "+94 70 *** 5562", "nic": "19950302****", "email": "dilani.f@example.lk", "houseNo": "113", "wardCode": "BLM", "roadId": "RD0043", "city": "Colombo 13" },
+    { "name": "Mohamed Imran", "phone": "+94 75 *** 8844", "nic": "198833****", "email": "", "houseNo": "25", "wardCode": "MHW", "roadId": "RD0063", "city": "Colombo 14" },
+    { "name": "Anoma Silva", "phone": "+94 78 *** 2016", "nic": "19690718****", "email": "", "houseNo": "9", "wardCode": "ALM", "roadId": "RD0024", "city": "Colombo 15" }
+  ],
+  "council": "CMC · District 1",
+  "seedReport": {
+    "ref": "CMC-D1-23980",
+    "topicId": "roadside",
+    "roadId": "RD0063",
+    "status": 4,
+    "daysAgo": 9
+  },
+  "firstReportNumber": 24117,
+  "refPrefix": "CMC-D1-",
+  "neighbourReports": 3,
+  "truckSpeedMps": 3.0,
+  "startMinutesAway": 12,
+  "staleMinutes": 14,
+  "delayHours": 3
+}

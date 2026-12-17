@@ -1,0 +1,7 @@
+[
+  { "id": "a1", "dayOffset": 0, "time": "08:12", "titleKey": "alert.near.title", "bodyKey": "alert.near.body", "params": { "min": "10", "road": "@prevRoad", "category": "@category" }, "icon": "truck", "tone": "accent", "target": "/track" },
+  { "id": "a2", "dayOffset": 0, "time": "07:02", "titleKey": "alert.started.title", "bodyKey": "alert.started.body", "params": { "ward": "@ward", "category": "@category", "window": "@window" }, "icon": "route", "tone": "positive", "target": "/track" },
+  { "id": "a3", "dayOffset": -1, "time": "20:00", "titleKey": "alert.tomorrow.title", "bodyKey": "alert.tomorrow.body", "params": { "category": "@category", "start": "@windowStart" }, "icon": "moon", "tone": "neutral", "target": "/schedule", "read": true },
+  { "id": "a4", "dayOffset": -1, "time": "14:15", "titleKey": "alert.resolved.title", "bodyKey": "alert.resolved.body", "params": { "ref": "@seedRef", "place": "@seedPlace", "operator": "@operator" }, "icon": "checkCircle", "tone": "positive", "target": "/report", "read": true },
+  { "id": "a5", "dayOffset": -4, "time": "10:30", "titleKey": "alert.holiday.title", "bodyKey": "alert.holiday.body", "params": { "change": "@holiday" }, "icon": "calendar", "tone": "notice", "target": "/schedule", "read": true }
+]

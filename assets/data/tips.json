@@ -1,0 +1,2502 @@
+[
+{
+"id": 1,
+"topic": "reduce",
+"text": "Carry a cloth bag when you shop so you can refuse plastic bags."
+},
+{
+"id": 2,
+"topic": "reduce",
+"text": "Buy rice, dhal and spices loose or in bulk to cut down on small packets."
+},
+{
+"id": 3,
+"topic": "reduce",
+"text": "Take your own container when you buy takeaway food."
+},
+{
+"id": 4,
+"topic": "reduce",
+"text": "Carry a refillable water bottle instead of buying bottled water."
+},
+{
+"id": 5,
+"topic": "reduce",
+"text": "Plan the week's meals before you shop so less food is thrown away."
+},
+{
+"id": 6,
+"topic": "reduce",
+"text": "Check what is already in the fridge before you buy more."
+},
+{
+"id": 7,
+"topic": "reduce",
+"text": "Choose products with less packaging when two options are otherwise the same."
+},
+{
+"id": 8,
+"topic": "reduce",
+"text": "Say no to plastic straws, spoons and stirrers you do not need."
+},
+{
+"id": 9,
+"topic": "reduce",
+"text": "Buy refill packs for soap, detergent and shampoo where they are sold."
+},
+{
+"id": 10,
+"topic": "reduce",
+"text": "Choose a bar of soap over a plastic bottle of body wash."
+},
+{
+"id": 11,
+"topic": "reduce",
+"text": "Buy vegetables loose rather than on plastic trays."
+},
+{
+"id": 12,
+"topic": "reduce",
+"text": "Borrow or rent tools you will use only once."
+},
+{
+"id": 13,
+"topic": "reduce",
+"text": "Repair shoes, bags and umbrellas before replacing them."
+},
+{
+"id": 14,
+"topic": "reduce",
+"text": "Choose rechargeable batteries; one can replace hundreds of single-use ones."
+},
+{
+"id": 15,
+"topic": "reduce",
+"text": "Pay bills online to cut down on paper letters."
+},
+{
+"id": 16,
+"topic": "reduce",
+"text": "Print on both sides of the paper."
+},
+{
+"id": 17,
+"topic": "reduce",
+"text": "Buy good quality items that last rather than cheap ones that break."
+},
+{
+"id": 18,
+"topic": "reduce",
+"text": "Use a lunch box instead of wrapping lunch in polythene sheets."
+},
+{
+"id": 19,
+"topic": "reduce",
+"text": "Use cloth napkins and kitchen towels instead of paper ones."
+},
+{
+"id": 20,
+"topic": "reduce",
+"text": "Cook only what will be eaten, and store the rest properly."
+},
+{
+"id": 21,
+"topic": "reduce",
+"text": "Serve smaller portions; people can always take more."
+},
+{
+"id": 22,
+"topic": "reduce",
+"text": "Freeze bread, curry leaves and grated coconut you cannot use in time."
+},
+{
+"id": 23,
+"topic": "reduce",
+"text": "Use a steel or glass container for leftovers instead of cling film."
+},
+{
+"id": 24,
+"topic": "reduce",
+"text": "Ask shops not to double-bag your shopping."
+},
+{
+"id": 25,
+"topic": "reduce",
+"text": "Choose concentrated detergents; a small bottle does the same job."
+},
+{
+"id": 26,
+"topic": "reduce",
+"text": "Unsubscribe from printed catalogues and leaflets you do not read."
+},
+{
+"id": 27,
+"topic": "reduce",
+"text": "Give experiences or home-made food as gifts to avoid packaging."
+},
+{
+"id": 28,
+"topic": "reduce",
+"text": "Wrap gifts in newspaper, cloth or reused paper."
+},
+{
+"id": 29,
+"topic": "reduce",
+"text": "Use a razor with replaceable blades rather than disposable razors."
+},
+{
+"id": 30,
+"topic": "reduce",
+"text": "Use a banana leaf or a reusable plate for parties instead of plastic plates."
+},
+{
+"id": 31,
+"topic": "reduce",
+"text": "Buy milk and curd in returnable or larger containers when you can."
+},
+{
+"id": 32,
+"topic": "reduce",
+"text": "Keep a reusable bag folded in your handbag or on your bike."
+},
+{
+"id": 33,
+"topic": "reduce",
+"text": "Write a shopping list and stick to it."
+},
+{
+"id": 34,
+"topic": "reduce",
+"text": "Store fruit and vegetables properly so they last longer."
+},
+{
+"id": 35,
+"topic": "reduce",
+"text": "Use up older food first: put new shopping at the back of the shelf."
+},
+{
+"id": 36,
+"topic": "reduce",
+"text": "Choose loose-leaf tea over individually wrapped tea bags."
+},
+{
+"id": 37,
+"topic": "reduce",
+"text": "Avoid single-serve sachets; a larger pack makes less waste."
+},
+{
+"id": 38,
+"topic": "reduce",
+"text": "Mend clothes with a few stitches before they become rags."
+},
+{
+"id": 39,
+"topic": "reduce",
+"text": "Use both sides of a notebook page before starting a new one."
+},
+{
+"id": 40,
+"topic": "reduce",
+"text": "Share newspapers and magazines with neighbours."
+},
+{
+"id": 41,
+"topic": "reuse",
+"text": "Reuse glass jars to store spices, pulses and leftovers."
+},
+{
+"id": 42,
+"topic": "reuse",
+"text": "Turn old T-shirts into cleaning cloths."
+},
+{
+"id": 43,
+"topic": "reuse",
+"text": "Reuse shopping bags as bin liners for residual waste."
+},
+{
+"id": 44,
+"topic": "reuse",
+"text": "Keep sturdy boxes and bubble wrap for the next time you post something."
+},
+{
+"id": 45,
+"topic": "reuse",
+"text": "Donate clothes in good condition instead of throwing them out."
+},
+{
+"id": 46,
+"topic": "reuse",
+"text": "Pass on children's books, toys and uniforms to another family."
+},
+{
+"id": 47,
+"topic": "reuse",
+"text": "Use old newspapers to wrap fragile items or to line shelves."
+},
+{
+"id": 48,
+"topic": "reuse",
+"text": "Reuse plastic ice-cream tubs as storage boxes."
+},
+{
+"id": 49,
+"topic": "reuse",
+"text": "Old toothbrushes are useful for cleaning taps, tiles and bicycle chains."
+},
+{
+"id": 50,
+"topic": "reuse",
+"text": "Use coconut shells as seedling pots."
+},
+{
+"id": 51,
+"topic": "reuse",
+"text": "Refill ink cartridges where a refill service is available."
+},
+{
+"id": 52,
+"topic": "reuse",
+"text": "Use the blank side of printed paper for notes and lists."
+},
+{
+"id": 53,
+"topic": "reuse",
+"text": "Give old spectacles to an optician or charity that collects them."
+},
+{
+"id": 54,
+"topic": "reuse",
+"text": "Offer furniture you no longer need to neighbours before putting it out."
+},
+{
+"id": 55,
+"topic": "reuse",
+"text": "Reuse envelopes by sticking a new label over the old address."
+},
+{
+"id": 56,
+"topic": "reuse",
+"text": "Old towels and bedsheets are welcome at many animal shelters."
+},
+{
+"id": 57,
+"topic": "reuse",
+"text": "Sell or give away working electronics instead of binning them."
+},
+{
+"id": 58,
+"topic": "reuse",
+"text": "Use empty tins as pen holders or plant pots; smooth any sharp edge first."
+},
+{
+"id": 59,
+"topic": "reuse",
+"text": "Keep rubber bands, string and ribbon to use again."
+},
+{
+"id": 60,
+"topic": "reuse",
+"text": "Use a cracked bucket as a planter."
+},
+{
+"id": 61,
+"topic": "reuse",
+"text": "Turn worn-out jeans into a shopping bag or patches."
+},
+{
+"id": 62,
+"topic": "reuse",
+"text": "Save gift bags and wrapping paper to use again."
+},
+{
+"id": 63,
+"topic": "reuse",
+"text": "Reuse rice sacks as garden waste bags."
+},
+{
+"id": 64,
+"topic": "reuse",
+"text": "Keep takeaway containers for packing lunch."
+},
+{
+"id": 65,
+"topic": "reuse",
+"text": "Old sarees and bedsheets make good reusable bags."
+},
+{
+"id": 66,
+"topic": "compost",
+"text": "Fruit and vegetable peels make good compost; keep them out of the residual bag."
+},
+{
+"id": 67,
+"topic": "compost",
+"text": "A compost bin needs both wet waste (peels) and dry waste (leaves, paper) to work well."
+},
+{
+"id": 68,
+"topic": "compost",
+"text": "Turn your compost every week or two to let air in and speed it up."
+},
+{
+"id": 69,
+"topic": "compost",
+"text": "If your compost smells, add dry leaves or torn newspaper and turn it."
+},
+{
+"id": 70,
+"topic": "compost",
+"text": "Compost that is too dry breaks down slowly; sprinkle a little water on it."
+},
+{
+"id": 71,
+"topic": "compost",
+"text": "Chop large peels and stalks into small pieces so they compost faster."
+},
+{
+"id": 72,
+"topic": "compost",
+"text": "Keep meat, fish and oily food out of a home compost bin; they attract pests."
+},
+{
+"id": 73,
+"topic": "compost",
+"text": "Finished compost is dark, crumbly and smells like soil."
+},
+{
+"id": 74,
+"topic": "compost",
+"text": "Used tea leaves and coffee grounds are excellent for compost."
+},
+{
+"id": 75,
+"topic": "compost",
+"text": "Crushed eggshells add calcium to compost."
+},
+{
+"id": 76,
+"topic": "compost",
+"text": "Dry leaves are valuable: store a sack of them to mix into your compost."
+},
+{
+"id": 77,
+"topic": "compost",
+"text": "Cover fresh kitchen waste in the compost bin with a layer of dry leaves."
+},
+{
+"id": 78,
+"topic": "compost",
+"text": "Compost in a shaded spot so it does not dry out."
+},
+{
+"id": 79,
+"topic": "compost",
+"text": "Coconut husk pieces help air move through compost."
+},
+{
+"id": 80,
+"topic": "compost",
+"text": "Do not put diseased plants in home compost; put them in the organic collection."
+},
+{
+"id": 81,
+"topic": "compost",
+"text": "A small covered caddy in the kitchen makes collecting peels easy."
+},
+{
+"id": 82,
+"topic": "compost",
+"text": "Empty your kitchen caddy every day or two to avoid flies and smells."
+},
+{
+"id": 83,
+"topic": "compost",
+"text": "Line your kitchen caddy with newspaper instead of a plastic bag."
+},
+{
+"id": 84,
+"topic": "compost",
+"text": "Home compost can feed pot plants, curry leaf trees and vegetable beds."
+},
+{
+"id": 85,
+"topic": "compost",
+"text": "Grass cuttings compost best when mixed with dry leaves."
+},
+{
+"id": 86,
+"topic": "compost",
+"text": "Compost needs three to four months; be patient."
+},
+{
+"id": 87,
+"topic": "compost",
+"text": "Use finished compost as a top layer around plants to keep soil moist."
+},
+{
+"id": 88,
+"topic": "compost",
+"text": "Keep cooked rice out of open compost heaps; it attracts rats."
+},
+{
+"id": 89,
+"topic": "compost",
+"text": "Banana peels break down quickly and are rich in potassium for plants."
+},
+{
+"id": 90,
+"topic": "compost",
+"text": "Never add plastic, glass or metal to compost, even in small pieces."
+},
+{
+"id": 91,
+"topic": "recycle",
+"text": "Rinse bottles, cans and jars before putting them out; food left inside spoils a whole load."
+},
+{
+"id": 92,
+"topic": "recycle",
+"text": "Flatten cardboard boxes to save space in the collection truck."
+},
+{
+"id": 93,
+"topic": "recycle",
+"text": "Squash plastic bottles and put the cap back on before recycling."
+},
+{
+"id": 94,
+"topic": "recycle",
+"text": "Keep paper and cardboard dry; wet paper cannot be recycled."
+},
+{
+"id": 95,
+"topic": "recycle",
+"text": "Remove food from pizza boxes; a greasy box goes with residual waste."
+},
+{
+"id": 96,
+"topic": "recycle",
+"text": "Do not bag recyclables inside tied polythene bags unless you are asked to."
+},
+{
+"id": 97,
+"topic": "recycle",
+"text": "Staples and paper clips do not need to be removed from paper."
+},
+{
+"id": 98,
+"topic": "recycle",
+"text": "Glass can be recycled again and again without losing quality."
+},
+{
+"id": 99,
+"topic": "recycle",
+"text": "Aluminium cans are among the most valuable items you can recycle."
+},
+{
+"id": 100,
+"topic": "recycle",
+"text": "Check the number inside the triangle on plastic: 1 (PET) and 2 (HDPE) are the most widely recycled."
+},
+{
+"id": 101,
+"topic": "recycle",
+"text": "Tissue, napkins and paper towels cannot be recycled; put them with organic or residual waste."
+},
+{
+"id": 102,
+"topic": "recycle",
+"text": "Receipts printed on shiny thermal paper are not recyclable."
+},
+{
+"id": 103,
+"topic": "recycle",
+"text": "Remove plastic windows from envelopes if it is easy; if not, recycle the envelope anyway."
+},
+{
+"id": 104,
+"topic": "recycle",
+"text": "Empty and dry drink cartons before recycling them."
+},
+{
+"id": 105,
+"topic": "recycle",
+"text": "Keep recyclables loose and clean rather than stuffed inside each other."
+},
+{
+"id": 106,
+"topic": "recycle",
+"text": "Broken drinking glasses and window glass are not recycled with bottles; wrap them and put them with residual waste."
+},
+{
+"id": 107,
+"topic": "recycle",
+"text": "Labels can stay on bottles and jars."
+},
+{
+"id": 108,
+"topic": "recycle",
+"text": "Shredded paper is hard to recycle; compost it instead if it is plain paper."
+},
+{
+"id": 109,
+"topic": "recycle",
+"text": "Recycling one aluminium can saves enough energy to run a TV for hours."
+},
+{
+"id": 110,
+"topic": "recycle",
+"text": "When in doubt, leave it out: one wrong item can spoil a bag of recyclables."
+},
+{
+"id": 111,
+"topic": "recycle",
+"text": "Metal lids from jars can be recycled; put them back on the empty jar."
+},
+{
+"id": 112,
+"topic": "recycle",
+"text": "Foil is recyclable when clean; scrunch small pieces into one ball."
+},
+{
+"id": 113,
+"topic": "recycle",
+"text": "Books without hard covers can go with paper recycling."
+},
+{
+"id": 114,
+"topic": "recycle",
+"text": "Take off the pump from a soap bottle; the bottle is recyclable, the pump usually is not."
+},
+{
+"id": 115,
+"topic": "recycle",
+"text": "Paper cups have a plastic lining; they go with residual waste unless your centre accepts them."
+},
+{
+"id": 116,
+"topic": "hazard",
+"text": "Never put batteries in any waste bag; they can start fires in the truck."
+},
+{
+"id": 117,
+"topic": "hazard",
+"text": "Take used batteries to a collection point at a shop or the council."
+},
+{
+"id": 118,
+"topic": "hazard",
+"text": "Old phones, chargers and cables are e-waste; hand them to an e-waste collector."
+},
+{
+"id": 119,
+"topic": "hazard",
+"text": "Fluorescent tubes and CFL bulbs contain mercury; do not break them or bin them."
+},
+{
+"id": 120,
+"topic": "hazard",
+"text": "Return unused medicines to a pharmacy that takes them back; do not flush them."
+},
+{
+"id": 121,
+"topic": "hazard",
+"text": "Paint, thinner and pesticides must not go down the drain or into household waste."
+},
+{
+"id": 122,
+"topic": "hazard",
+"text": "Used cooking oil blocks drains; cool it, bottle it and hand it to a collector."
+},
+{
+"id": 123,
+"topic": "hazard",
+"text": "Keep sharp items such as needles in a hard, closed container, never loose in a bag."
+},
+{
+"id": 124,
+"topic": "hazard",
+"text": "Wrap broken glass in thick newspaper and label it so the crew is not cut."
+},
+{
+"id": 125,
+"topic": "hazard",
+"text": "Gas cylinders and lighters must never go in the waste; return cylinders to the seller."
+},
+{
+"id": 126,
+"topic": "hazard",
+"text": "Engine oil is hazardous; garages and fuel stations can take it back."
+},
+{
+"id": 127,
+"topic": "hazard",
+"text": "A swollen phone battery is dangerous; keep it away from heat and take it to an e-waste point."
+},
+{
+"id": 128,
+"topic": "hazard",
+"text": "Printer cartridges can often be returned to the shop for refilling or recycling."
+},
+{
+"id": 129,
+"topic": "hazard",
+"text": "Empty aerosol cans completely before disposal and never pierce them."
+},
+{
+"id": 130,
+"topic": "hazard",
+"text": "Keep chemical containers closed and upright until you can hand them over."
+},
+{
+"id": 131,
+"topic": "hazard",
+"text": "Do not burn waste; smoke from plastic is harmful to you and your neighbours."
+},
+{
+"id": 132,
+"topic": "hazard",
+"text": "Burning leaves and garden waste pollutes the air; compost them instead."
+},
+{
+"id": 133,
+"topic": "hazard",
+"text": "Old thermometers with a silver liquid contain mercury; hand them to a hazardous waste point."
+},
+{
+"id": 134,
+"topic": "hazard",
+"text": "Used face masks and gloves go in the residual bag, tied closed."
+},
+{
+"id": 135,
+"topic": "hazard",
+"text": "Tape the ends of button batteries before storing them for collection."
+},
+{
+"id": 136,
+"topic": "collection",
+"text": "Put your bag out before the start of the collection window, not the night before."
+},
+{
+"id": 137,
+"topic": "collection",
+"text": "Tie bags firmly so dogs, crows and rain cannot spread the waste."
+},
+{
+"id": 138,
+"topic": "collection",
+"text": "Keep organic, recyclable and residual waste in separate bags."
+},
+{
+"id": 139,
+"topic": "collection",
+"text": "Bring your bin back in after collection to keep the road clear."
+},
+{
+"id": 140,
+"topic": "collection",
+"text": "Do not leave bags on the road on non-collection days."
+},
+{
+"id": 141,
+"topic": "collection",
+"text": "Use the reminder in this app so you never miss a collection day."
+},
+{
+"id": 142,
+"topic": "collection",
+"text": "If your waste was not collected, report it in the app the same day."
+},
+{
+"id": 143,
+"topic": "collection",
+"text": "Holiday weeks can change collection days; check the notices in this app."
+},
+{
+"id": 144,
+"topic": "collection",
+"text": "Keep your bin lid closed to keep out rain, flies and animals."
+},
+{
+"id": 145,
+"topic": "collection",
+"text": "Wash your bin once a month to prevent smells."
+},
+{
+"id": 146,
+"topic": "collection",
+"text": "Do not overfill bags; a bag that splits makes work for the crew and a mess on your road."
+},
+{
+"id": 147,
+"topic": "collection",
+"text": "Hand your bag to the crew when the truck arrives rather than leaving it in the road."
+},
+{
+"id": 148,
+"topic": "collection",
+"text": "Double-check which waste type is collected today before you put a bag out."
+},
+{
+"id": 149,
+"topic": "collection",
+"text": "Heavy bags are hard to lift; use two lighter bags instead of one heavy one."
+},
+{
+"id": 150,
+"topic": "collection",
+"text": "Drain liquids from food waste before bagging it; wet bags leak and smell."
+},
+{
+"id": 151,
+"topic": "collection",
+"text": "Keep waste in the shade until collection to slow down smells."
+},
+{
+"id": 152,
+"topic": "collection",
+"text": "Never put hot ash in a waste bag."
+},
+{
+"id": 153,
+"topic": "collection",
+"text": "Report illegal dumping through the app with a photo and the location."
+},
+{
+"id": 154,
+"topic": "collection",
+"text": "Dumping waste in canals and drains causes flooding in the rainy season."
+},
+{
+"id": 155,
+"topic": "collection",
+"text": "Stagnant water in discarded tyres, cups and coconut shells breeds dengue mosquitoes."
+},
+{
+"id": 156,
+"topic": "collection",
+"text": "Turn over or remove anything in your garden that can hold rainwater."
+},
+{
+"id": 157,
+"topic": "collection",
+"text": "Bulky items such as mattresses need a special collection; ask the council."
+},
+{
+"id": 158,
+"topic": "collection",
+"text": "Garden waste in large amounts may need a separate pickup; check before you put it out."
+},
+{
+"id": 159,
+"topic": "collection",
+"text": "Thank your collection crew; a kind word goes a long way."
+},
+{
+"id": 160,
+"topic": "collection",
+"text": "Teach children which waste goes where; they learn quickly and remind adults."
+},
+{
+"id": 161,
+"topic": "habits",
+"text": "Keep three small bins in the kitchen: one each for Organic, Recyclables and Residual."
+},
+{
+"id": 162,
+"topic": "habits",
+"text": "Label your bins with words and pictures so visitors and children sort correctly."
+},
+{
+"id": 163,
+"topic": "habits",
+"text": "Put a small recycling box next to your desk for paper."
+},
+{
+"id": 164,
+"topic": "habits",
+"text": "Keep a bag for recyclables in the bathroom too; shampoo bottles are often forgotten."
+},
+{
+"id": 165,
+"topic": "habits",
+"text": "Rinse containers with leftover dishwater rather than fresh water."
+},
+{
+"id": 166,
+"topic": "habits",
+"text": "Do a quick fridge check every week and cook what needs using first."
+},
+{
+"id": 167,
+"topic": "habits",
+"text": "Keep a box by the door for items to donate."
+},
+{
+"id": 168,
+"topic": "habits",
+"text": "Weigh or count your residual bags for a month; seeing the number helps you cut it."
+},
+{
+"id": 169,
+"topic": "habits",
+"text": "Sort waste as you make it; sorting a mixed bag later is unpleasant and rarely happens."
+},
+{
+"id": 170,
+"topic": "habits",
+"text": "Agree on one sorting system at home so everyone does the same thing."
+},
+{
+"id": 171,
+"topic": "habits",
+"text": "After a party, sort bottles and cans straight away while they are still clean."
+},
+{
+"id": 172,
+"topic": "habits",
+"text": "Carry a small bag on walks and picnics and bring your waste home."
+},
+{
+"id": 173,
+"topic": "habits",
+"text": "At festivals and almsgivings, plan for washable plates and cups."
+},
+{
+"id": 174,
+"topic": "habits",
+"text": "Ask your office or school to set up separate bins if they have none."
+},
+{
+"id": 175,
+"topic": "habits",
+"text": "Talk to neighbours about collection days; a tidy road is a shared effort."
+},
+{
+"id": 176,
+"topic": "habits",
+"text": "Keep a list on the fridge of what goes in which bag."
+},
+{
+"id": 177,
+"topic": "habits",
+"text": "Start with one change this week, such as a cloth bag, and add another next week."
+},
+{
+"id": 178,
+"topic": "habits",
+"text": "Give children the job of flattening boxes and squashing bottles."
+},
+{
+"id": 179,
+"topic": "habits",
+"text": "Put the Organic bag out every collection, even when it is small, to avoid smells."
+},
+{
+"id": 180,
+"topic": "habits",
+"text": "Dry wet recyclables before storing them so they do not go mouldy."
+},
+{
+"id": 181,
+"topic": "facts",
+"text": "A plastic bottle can take hundreds of years to break down in the open."
+},
+{
+"id": 182,
+"topic": "facts",
+"text": "A glass bottle left in nature can last for thousands of years."
+},
+{
+"id": 183,
+"topic": "facts",
+"text": "Food waste in a dump produces methane, a gas that heats the planet far more than carbon dioxide."
+},
+{
+"id": 184,
+"topic": "facts",
+"text": "More than half of a typical household's waste is organic and can be composted."
+},
+{
+"id": 185,
+"topic": "facts",
+"text": "Making a can from recycled aluminium uses about a twentieth of the energy of making a new one."
+},
+{
+"id": 186,
+"topic": "facts",
+"text": "Recycling a tonne of paper saves many trees and thousands of litres of water."
+},
+{
+"id": 187,
+"topic": "facts",
+"text": "Plastic bags block drains and are a common cause of street flooding."
+},
+{
+"id": 188,
+"topic": "facts",
+"text": "Animals such as cows, dogs and elephants fall ill from eating plastic left in open waste."
+},
+{
+"id": 189,
+"topic": "facts",
+"text": "Plastic that reaches the sea breaks into tiny pieces that fish eat."
+},
+{
+"id": 190,
+"topic": "facts",
+"text": "Sorted waste is worth money to recyclers; mixed waste costs money to dump."
+},
+{
+"id": 191,
+"topic": "facts",
+"text": "Open burning of waste releases toxic smoke linked to breathing problems."
+},
+{
+"id": 192,
+"topic": "facts",
+"text": "A single button battery can pollute a large volume of water if it is dumped."
+},
+{
+"id": 193,
+"topic": "facts",
+"text": "Clean, sorted paper can be recycled up to five to seven times."
+},
+{
+"id": 194,
+"topic": "facts",
+"text": "Composting returns nutrients to the soil and reduces the need for chemical fertiliser."
+},
+{
+"id": 195,
+"topic": "facts",
+"text": "Every bag you keep out of the dump saves space in a landfill that is hard to replace."
+},
+{
+"id": 196,
+"topic": "sort",
+"text": "Put banana peels in the Organic bag."
+},
+{
+"id": 197,
+"topic": "sort",
+"text": "Mango skins and seeds belong with Organic waste."
+},
+{
+"id": 198,
+"topic": "sort",
+"text": "Papaya skins can be composted at home or put out with Organic waste."
+},
+{
+"id": 199,
+"topic": "sort",
+"text": "Pineapple tops and skins go in the Organic collection, not the Residual bag."
+},
+{
+"id": 200,
+"topic": "sort",
+"text": "Organic waste includes orange and lime peels."
+},
+{
+"id": 201,
+"topic": "sort",
+"text": "Keep watermelon rind out of the Recyclables bag; they are Organic waste."
+},
+{
+"id": 202,
+"topic": "sort",
+"text": "Drain any liquid, then put coconut scrapings with Organic waste."
+},
+{
+"id": 203,
+"topic": "sort",
+"text": "Put used tea leaves in the Organic bag."
+},
+{
+"id": 204,
+"topic": "sort",
+"text": "Coffee grounds belong with Organic waste."
+},
+{
+"id": 205,
+"topic": "sort",
+"text": "Eggshells can be composted at home or put out with Organic waste."
+},
+{
+"id": 206,
+"topic": "sort",
+"text": "Onion skins go in the Organic collection, not the Residual bag."
+},
+{
+"id": 207,
+"topic": "sort",
+"text": "Organic waste includes garlic skins."
+},
+{
+"id": 208,
+"topic": "sort",
+"text": "Keep potato peels out of the Recyclables bag; they are Organic waste."
+},
+{
+"id": 209,
+"topic": "sort",
+"text": "Drain any liquid, then put carrot tops with Organic waste."
+},
+{
+"id": 210,
+"topic": "sort",
+"text": "Put pumpkin skins and seeds in the Organic bag."
+},
+{
+"id": 211,
+"topic": "sort",
+"text": "Cabbage outer leaves belong with Organic waste."
+},
+{
+"id": 212,
+"topic": "sort",
+"text": "Spoiled vegetables can be composted at home or put out with Organic waste."
+},
+{
+"id": 213,
+"topic": "sort",
+"text": "Overripe fruit go in the Organic collection, not the Residual bag."
+},
+{
+"id": 214,
+"topic": "sort",
+"text": "Organic waste includes stale bread."
+},
+{
+"id": 215,
+"topic": "sort",
+"text": "Keep leftover rice out of the Recyclables bag; they are Organic waste."
+},
+{
+"id": 216,
+"topic": "sort",
+"text": "Drain any liquid, then put leftover curry with Organic waste."
+},
+{
+"id": 217,
+"topic": "sort",
+"text": "Put fish bones in the Organic bag."
+},
+{
+"id": 218,
+"topic": "sort",
+"text": "Chicken bones belong with Organic waste."
+},
+{
+"id": 219,
+"topic": "sort",
+"text": "Prawn shells can be composted at home or put out with Organic waste."
+},
+{
+"id": 220,
+"topic": "sort",
+"text": "Crab shells go in the Organic collection, not the Residual bag."
+},
+{
+"id": 221,
+"topic": "sort",
+"text": "Organic waste includes curry leaves stalks."
+},
+{
+"id": 222,
+"topic": "sort",
+"text": "Keep wilted flowers out of the Recyclables bag; they are Organic waste."
+},
+{
+"id": 223,
+"topic": "sort",
+"text": "Drain any liquid, then put flower garlands without thread with Organic waste."
+},
+{
+"id": 224,
+"topic": "sort",
+"text": "Put grass cuttings in the Organic bag."
+},
+{
+"id": 225,
+"topic": "sort",
+"text": "Dry leaves belong with Organic waste."
+},
+{
+"id": 226,
+"topic": "sort",
+"text": "Small twigs can be composted at home or put out with Organic waste."
+},
+{
+"id": 227,
+"topic": "sort",
+"text": "Hedge trimmings go in the Organic collection, not the Residual bag."
+},
+{
+"id": 228,
+"topic": "sort",
+"text": "Organic waste includes weeds."
+},
+{
+"id": 229,
+"topic": "sort",
+"text": "Keep fallen fruit from the garden out of the Recyclables bag; they are Organic waste."
+},
+{
+"id": 230,
+"topic": "sort",
+"text": "Drain any liquid, then put jackfruit skins and seeds with Organic waste."
+},
+{
+"id": 231,
+"topic": "sort",
+"text": "Put rambutan skins in the Organic bag."
+},
+{
+"id": 232,
+"topic": "sort",
+"text": "Mangosteen shells belong with Organic waste."
+},
+{
+"id": 233,
+"topic": "sort",
+"text": "Avocado skins and stones can be composted at home or put out with Organic waste."
+},
+{
+"id": 234,
+"topic": "sort",
+"text": "Corn cobs and husks go in the Organic collection, not the Residual bag."
+},
+{
+"id": 235,
+"topic": "sort",
+"text": "Organic waste includes bean ends."
+},
+{
+"id": 236,
+"topic": "sort",
+"text": "Keep gourd peels out of the Recyclables bag; they are Organic waste."
+},
+{
+"id": 237,
+"topic": "sort",
+"text": "Drain any liquid, then put beetroot peels with Organic waste."
+},
+{
+"id": 238,
+"topic": "sort",
+"text": "Put spoiled leafy greens in the Organic bag."
+},
+{
+"id": 239,
+"topic": "sort",
+"text": "Tomato tops belong with Organic waste."
+},
+{
+"id": 240,
+"topic": "sort",
+"text": "Chilli stalks can be composted at home or put out with Organic waste."
+},
+{
+"id": 241,
+"topic": "sort",
+"text": "Ginger peels go in the Organic collection, not the Residual bag."
+},
+{
+"id": 242,
+"topic": "sort",
+"text": "Organic waste includes lemongrass trimmings."
+},
+{
+"id": 243,
+"topic": "sort",
+"text": "Keep used paper tea bags out of the Recyclables bag; they are Organic waste."
+},
+{
+"id": 244,
+"topic": "sort",
+"text": "Drain any liquid, then put sawdust from untreated wood with Organic waste."
+},
+{
+"id": 245,
+"topic": "sort",
+"text": "Put wood shavings from untreated wood in the Organic bag."
+},
+{
+"id": 246,
+"topic": "sort",
+"text": "Spoiled dhal and pulses belong with Organic waste."
+},
+{
+"id": 247,
+"topic": "sort",
+"text": "Leftover string hoppers can be composted at home or put out with Organic waste."
+},
+{
+"id": 248,
+"topic": "sort",
+"text": "Leftover roti go in the Organic collection, not the Residual bag."
+},
+{
+"id": 249,
+"topic": "sort",
+"text": "Organic waste includes mouldy cheese."
+},
+{
+"id": 250,
+"topic": "sort",
+"text": "Keep spoiled curd out of the Recyclables bag; they are Organic waste."
+},
+{
+"id": 251,
+"topic": "sort",
+"text": "Drain any liquid, then put cake and biscuit crumbs with Organic waste."
+},
+{
+"id": 252,
+"topic": "sort",
+"text": "Put nut shells in the Organic bag."
+},
+{
+"id": 253,
+"topic": "sort",
+"text": "King coconut shells belong with Organic waste."
+},
+{
+"id": 254,
+"topic": "sort",
+"text": "Young coconut husks can be composted at home or put out with Organic waste."
+},
+{
+"id": 255,
+"topic": "sort",
+"text": "Banana leaves used as plates go in the Organic collection, not the Residual bag."
+},
+{
+"id": 256,
+"topic": "sort",
+"text": "Organic waste includes betel leaves."
+},
+{
+"id": 257,
+"topic": "sort",
+"text": "Keep sugarcane waste out of the Recyclables bag; they are Organic waste."
+},
+{
+"id": 258,
+"topic": "sort",
+"text": "Drain any liquid, then put used coir with Organic waste."
+},
+{
+"id": 259,
+"topic": "sort",
+"text": "Put pot plant trimmings in the Organic bag."
+},
+{
+"id": 260,
+"topic": "sort",
+"text": "Dead houseplants without the pot belong with Organic waste."
+},
+{
+"id": 261,
+"topic": "sort",
+"text": "Plain paper napkins with food on them can be composted at home or put out with Organic waste."
+},
+{
+"id": 262,
+"topic": "sort",
+"text": "Toothpicks and wooden skewers go in the Organic collection, not the Residual bag."
+},
+{
+"id": 263,
+"topic": "sort",
+"text": "Organic waste includes wooden ice-cream sticks."
+},
+{
+"id": 264,
+"topic": "sort",
+"text": "Keep hair and nail clippings out of the Recyclables bag; they are Organic waste."
+},
+{
+"id": 265,
+"topic": "sort",
+"text": "Drain any liquid, then put pencil shavings with Organic waste."
+},
+{
+"id": 266,
+"topic": "sort",
+"text": "Newspapers go in Recyclables: keep them dry and stack them flat."
+},
+{
+"id": 267,
+"topic": "sort",
+"text": "Recycle magazines: no need to remove the staples."
+},
+{
+"id": 268,
+"topic": "sort",
+"text": "Office paper are recyclable. Tip: keep it flat and dry."
+},
+{
+"id": 269,
+"topic": "sort",
+"text": "Put used exercise books with Recyclables; remove any plastic cover first."
+},
+{
+"id": 270,
+"topic": "sort",
+"text": "Cardboard boxes go in Recyclables: flatten them first."
+},
+{
+"id": 271,
+"topic": "sort",
+"text": "Recycle cereal boxes: take out the inner bag and flatten the box."
+},
+{
+"id": 272,
+"topic": "sort",
+"text": "Egg cartons made of paper are recyclable. Tip: keep them dry."
+},
+{
+"id": 273,
+"topic": "sort",
+"text": "Put paper bags with Recyclables; shake out any crumbs."
+},
+{
+"id": 274,
+"topic": "sort",
+"text": "Envelopes go in Recyclables: plastic windows can stay."
+},
+{
+"id": 275,
+"topic": "sort",
+"text": "Recycle greeting cards without glitter: glitter cards go in Residual."
+},
+{
+"id": 276,
+"topic": "sort",
+"text": "Paper tubes from toilet rolls are recyclable. Tip: flatten them."
+},
+{
+"id": 277,
+"topic": "sort",
+"text": "Put shoe boxes with Recyclables; remove any tissue and flatten."
+},
+{
+"id": 278,
+"topic": "sort",
+"text": "PET water bottles go in Recyclables: empty, squash and replace the cap."
+},
+{
+"id": 279,
+"topic": "sort",
+"text": "Recycle soft drink bottles: rinse, squash and replace the cap."
+},
+{
+"id": 280,
+"topic": "sort",
+"text": "Milk bottles made of plastic are recyclable. Tip: rinse well so they do not smell."
+},
+{
+"id": 281,
+"topic": "sort",
+"text": "Put shampoo bottles with Recyclables; rinse and replace the cap."
+},
+{
+"id": 282,
+"topic": "sort",
+"text": "Detergent bottles go in Recyclables: rinse and replace the cap."
+},
+{
+"id": 283,
+"topic": "sort",
+"text": "Recycle cooking oil bottles: drain fully and wipe before recycling."
+},
+{
+"id": 284,
+"topic": "sort",
+"text": "Plastic yoghurt cups are recyclable. Tip: rinse them clean."
+},
+{
+"id": 285,
+"topic": "sort",
+"text": "Put plastic food tubs with Recyclables; rinse them clean."
+},
+{
+"id": 286,
+"topic": "sort",
+"text": "Plastic bottle caps go in Recyclables: put them back on the bottle."
+},
+{
+"id": 287,
+"topic": "sort",
+"text": "Recycle glass bottles: rinse and remove the cap."
+},
+{
+"id": 288,
+"topic": "sort",
+"text": "Glass jam jars are recyclable. Tip: rinse and put the lid back on."
+},
+{
+"id": 289,
+"topic": "sort",
+"text": "Put glass sauce bottles with Recyclables; rinse them first."
+},
+{
+"id": 290,
+"topic": "sort",
+"text": "Glass medicine bottles go in Recyclables: empty and rinse them."
+},
+{
+"id": 291,
+"topic": "sort",
+"text": "Recycle aluminium drink cans: rinse and crush them."
+},
+{
+"id": 292,
+"topic": "sort",
+"text": "Food tins are recyclable. Tip: rinse them and push the lid inside."
+},
+{
+"id": 293,
+"topic": "sort",
+"text": "Put fish tins with Recyclables; rinse off the oil first."
+},
+{
+"id": 294,
+"topic": "sort",
+"text": "Milk powder tins go in Recyclables: empty them fully."
+},
+{
+"id": 295,
+"topic": "sort",
+"text": "Recycle biscuit tins: empty out the crumbs."
+},
+{
+"id": 296,
+"topic": "sort",
+"text": "Clean aluminium foil are recyclable. Tip: scrunch it into a ball."
+},
+{
+"id": 297,
+"topic": "sort",
+"text": "Put foil trays with Recyclables; rinse off the food."
+},
+{
+"id": 298,
+"topic": "sort",
+"text": "Metal jar lids go in Recyclables: leave them on the jar."
+},
+{
+"id": 299,
+"topic": "sort",
+"text": "Recycle metal bottle tops: collect them in a tin and squeeze it shut."
+},
+{
+"id": 300,
+"topic": "sort",
+"text": "Drink cartons are recyclable. Tip: rinse, flatten and replace the cap."
+},
+{
+"id": 301,
+"topic": "sort",
+"text": "Put paper file folders with Recyclables; remove any plastic sleeves."
+},
+{
+"id": 302,
+"topic": "sort",
+"text": "Telephone directories and catalogues go in Recyclables: tie them in a bundle."
+},
+{
+"id": 303,
+"topic": "sort",
+"text": "Recycle brown packing paper: fold it flat."
+},
+{
+"id": 304,
+"topic": "sort",
+"text": "Paper cement bags are recyclable. Tip: shake them out fully first."
+},
+{
+"id": 305,
+"topic": "sort",
+"text": "Put clean plastic carrier bags with Recyclables; bundle them together inside one bag."
+},
+{
+"id": 306,
+"topic": "sort",
+"text": "Rigid plastic buckets and basins go in Recyclables: check they are clean."
+},
+{
+"id": 307,
+"topic": "sort",
+"text": "Recycle plastic hangers: bundle them together."
+},
+{
+"id": 308,
+"topic": "sort",
+"text": "Plastic plant pots are recyclable. Tip: knock out the soil."
+},
+{
+"id": 309,
+"topic": "sort",
+"text": "Put empty hand-wash bottles with Recyclables; remove the pump, which goes in Residual."
+},
+{
+"id": 310,
+"topic": "sort",
+"text": "Plastic jerry cans go in Recyclables: rinse them well."
+},
+{
+"id": 311,
+"topic": "sort",
+"text": "Recycle spice jars made of glass: rinse and remove the plastic shaker top."
+},
+{
+"id": 312,
+"topic": "sort",
+"text": "Steel cooking pots beyond repair are recyclable. Tip: scrap metal collectors also take them."
+},
+{
+"id": 313,
+"topic": "sort",
+"text": "Put old keys with Recyclables; scrap metal collectors take them."
+},
+{
+"id": 314,
+"topic": "sort",
+"text": "Wire coat hangers go in Recyclables: bundle them together."
+},
+{
+"id": 315,
+"topic": "sort",
+"text": "Recycle clean takeaway containers made of rigid plastic: rinse off all the food."
+},
+{
+"id": 316,
+"topic": "sort",
+"text": "Paper calendars are recyclable. Tip: remove the metal spiral if it is easy."
+},
+{
+"id": 317,
+"topic": "sort",
+"text": "Put notebooks with spiral binding with Recyclables; the spiral can stay on."
+},
+{
+"id": 318,
+"topic": "sort",
+"text": "Printer paper wrappers made of paper go in Recyclables: plastic-coated wrappers go in Residual."
+},
+{
+"id": 319,
+"topic": "sort",
+"text": "Recycle wine and beer bottles: rinse them and keep them whole."
+},
+{
+"id": 320,
+"topic": "sort",
+"text": "Empty deodorant cans are recyclable. Tip: make sure they are completely empty."
+},
+{
+"id": 321,
+"topic": "sort",
+"text": "Put sweet tins with Recyclables; empty them and replace the lid."
+},
+{
+"id": 322,
+"topic": "sort",
+"text": "Juice bottles made of glass go in Recyclables: rinse them first."
+},
+{
+"id": 323,
+"topic": "sort",
+"text": "Recycle corrugated cardboard: keep it dry and flatten it."
+},
+{
+"id": 324,
+"topic": "sort",
+"text": "Paper egg trays are recyclable. Tip: stack them together."
+},
+{
+"id": 325,
+"topic": "sort",
+"text": "Put leaflets and junk mail with Recyclables; remove any plastic wrapping."
+},
+{
+"id": 326,
+"topic": "sort",
+"text": "Plastic water cans (19 litre) go in Recyclables: return them to the supplier if you can."
+},
+{
+"id": 327,
+"topic": "sort",
+"text": "Recycle coconut oil bottles made of glass: rinse with warm soapy water first."
+},
+{
+"id": 328,
+"topic": "sort",
+"text": "Clean paper cups without lining are recyclable. Tip: lined cups go in Residual."
+},
+{
+"id": 329,
+"topic": "sort",
+"text": "Put plain wrapping paper with Recyclables; foil or glitter paper goes in Residual."
+},
+{
+"id": 330,
+"topic": "sort",
+"text": "Paperback books go in Recyclables: consider donating them first."
+},
+{
+"id": 331,
+"topic": "sort",
+"text": "Recycle plastic drinking bottles from sports: rinse and replace the cap."
+},
+{
+"id": 332,
+"topic": "sort",
+"text": "Vitamin bottles made of plastic are recyclable. Tip: empty them and remove any cotton."
+},
+{
+"id": 333,
+"topic": "sort",
+"text": "Put ice-cream tubs made of plastic with Recyclables; rinse them clean."
+},
+{
+"id": 334,
+"topic": "sort",
+"text": "Margarine tubs go in Recyclables: wipe or rinse out the fat."
+},
+{
+"id": 335,
+"topic": "sort",
+"text": "Recycle tin foil lids from yoghurt: wash and scrunch them with other foil."
+},
+{
+"id": 336,
+"topic": "sort",
+"text": "Paint tins that are empty and dry are recyclable. Tip: tins with wet paint are hazardous waste."
+},
+{
+"id": 337,
+"topic": "sort",
+"text": "Put aluminium takeaway lids with Recyclables; rinse off the food."
+},
+{
+"id": 338,
+"topic": "sort",
+"text": "Cardboard tubes from foil and cling film go in Recyclables: flatten them."
+},
+{
+"id": 339,
+"topic": "sort",
+"text": "Recycle steel food cans from pet food: rinse them well."
+},
+{
+"id": 340,
+"topic": "sort",
+"text": "Paper sugar and flour bags are recyclable. Tip: shake them out."
+},
+{
+"id": 341,
+"topic": "sort",
+"text": "Put plastic lids from tubs with Recyclables; put them back on the tub."
+},
+{
+"id": 342,
+"topic": "sort",
+"text": "Glass perfume bottles go in Recyclables: empty them first."
+},
+{
+"id": 343,
+"topic": "sort",
+"text": "Recycle paper straws that are clean: used ones go in Organic or Residual."
+},
+{
+"id": 344,
+"topic": "sort",
+"text": "Cardboard fruit trays are recyclable. Tip: keep them dry."
+},
+{
+"id": 345,
+"topic": "sort",
+"text": "Put PET jars from peanut butter with Recyclables; scrape and rinse them."
+},
+{
+"id": 346,
+"topic": "sort",
+"text": "Plastic trays that are clear and rigid go in Recyclables: rinse them clean."
+},
+{
+"id": 347,
+"topic": "sort",
+"text": "Recycle school textbooks: pass them on if they can still be used."
+},
+{
+"id": 348,
+"topic": "sort",
+"text": "Paper tags and labels are recyclable. Tip: collect them with other paper."
+},
+{
+"id": 349,
+"topic": "sort",
+"text": "Nappies go in the Residual bag: wrap them tightly."
+},
+{
+"id": 350,
+"topic": "sort",
+"text": "Put sanitary pads with Residual waste; wrap them in paper first."
+},
+{
+"id": 351,
+"topic": "sort",
+"text": "Cotton buds are Residual waste. Note: never flush them."
+},
+{
+"id": 352,
+"topic": "sort",
+"text": "Residual, not Recyclables: wet wipes (never flush them, they block sewers)."
+},
+{
+"id": 353,
+"topic": "sort",
+"text": "Cigarette butts go in the Residual bag: make sure they are fully out."
+},
+{
+"id": 354,
+"topic": "sort",
+"text": "Put chewing gum with Residual waste; wrap it in paper."
+},
+{
+"id": 355,
+"topic": "sort",
+"text": "Broken crockery are Residual waste. Note: wrap it so nobody is cut."
+},
+{
+"id": 356,
+"topic": "sort",
+"text": "Residual, not Recyclables: broken drinking glasses (wrap them in thick paper)."
+},
+{
+"id": 357,
+"topic": "sort",
+"text": "Mirrors go in the Residual bag: tape and wrap broken pieces."
+},
+{
+"id": 358,
+"topic": "sort",
+"text": "Put ceramic tiles with Residual waste; small amounts only; ask about building waste."
+},
+{
+"id": 359,
+"topic": "sort",
+"text": "Used toothbrushes are Residual waste. Note: unless you reuse them for cleaning."
+},
+{
+"id": 360,
+"topic": "sort",
+"text": "Residual, not Recyclables: toothpaste tubes (squeeze them empty first)."
+},
+{
+"id": 361,
+"topic": "sort",
+"text": "Disposable razors go in the Residual bag: cover the blade."
+},
+{
+"id": 362,
+"topic": "sort",
+"text": "Put crisp and snack packets with Residual waste; they are mixed plastic and foil."
+},
+{
+"id": 363,
+"topic": "sort",
+"text": "Sweet wrappers are Residual waste. Note: they are too small and mixed to recycle."
+},
+{
+"id": 364,
+"topic": "sort",
+"text": "Residual, not Recyclables: biscuit wrappers (they are plastic film)."
+},
+{
+"id": 365,
+"topic": "sort",
+"text": "Instant noodle packets go in the Residual bag: they are plastic film."
+},
+{
+"id": 366,
+"topic": "sort",
+"text": "Put sachets from shampoo and coffee with Residual waste; they are mixed materials."
+},
+{
+"id": 367,
+"topic": "sort",
+"text": "Cling film are Residual waste. Note: it cannot be recycled."
+},
+{
+"id": 368,
+"topic": "sort",
+"text": "Residual, not Recyclables: greasy pizza boxes (the grease spoils paper recycling)."
+},
+{
+"id": 369,
+"topic": "sort",
+"text": "Used paper plates with a plastic coating go in the Residual bag: plain ones go in Organic."
+},
+{
+"id": 370,
+"topic": "sort",
+"text": "Put polystyrene food boxes with Residual waste; they are not collected for recycling."
+},
+{
+"id": 371,
+"topic": "sort",
+"text": "Polystyrene packing are Residual waste. Note: break large pieces to save space."
+},
+{
+"id": 372,
+"topic": "sort",
+"text": "Residual, not Recyclables: plastic straws (they are too light to recycle)."
+},
+{
+"id": 373,
+"topic": "sort",
+"text": "Plastic cutlery go in the Residual bag: it is rarely recycled."
+},
+{
+"id": 374,
+"topic": "sort",
+"text": "Put laminated paper with Residual waste; plastic and paper cannot be separated."
+},
+{
+"id": 375,
+"topic": "sort",
+"text": "Stickers and sticker backing paper are Residual waste. Note: the glue spoils recycling."
+},
+{
+"id": 376,
+"topic": "sort",
+"text": "Residual, not Recyclables: carbon paper and thermal receipts (they contain chemicals)."
+},
+{
+"id": 377,
+"topic": "sort",
+"text": "Photographs go in the Residual bag: the coating cannot be recycled."
+},
+{
+"id": 378,
+"topic": "sort",
+"text": "Put used tape with Residual waste; it is plastic and glue."
+},
+{
+"id": 379,
+"topic": "sort",
+"text": "Rubber gloves are Residual waste. Note: cut them into rubber bands first if you like."
+},
+{
+"id": 380,
+"topic": "sort",
+"text": "Residual, not Recyclables: worn-out shoes (if they cannot be repaired or donated)."
+},
+{
+"id": 381,
+"topic": "sort",
+"text": "Old sponges and scourers go in the Residual bag: squeeze them dry."
+},
+{
+"id": 382,
+"topic": "sort",
+"text": "Put vacuum cleaner dust with Residual waste; bag it so it does not blow away."
+},
+{
+"id": 383,
+"topic": "sort",
+"text": "Floor sweepings are Residual waste. Note: bag them so they do not blow away."
+},
+{
+"id": 384,
+"topic": "sort",
+"text": "Residual, not Recyclables: pet litter (bag it separately and tie it)."
+},
+{
+"id": 385,
+"topic": "sort",
+"text": "Candle ends go in the Residual bag: let them cool first."
+},
+{
+"id": 386,
+"topic": "sort",
+"text": "Put used matches with Residual waste; make sure they are cold."
+},
+{
+"id": 387,
+"topic": "sort",
+"text": "Cold ash are Residual waste. Note: only when it is completely cold."
+},
+{
+"id": 388,
+"topic": "sort",
+"text": "Residual, not Recyclables: worn-out mops and brushes (break long handles if you can)."
+},
+{
+"id": 389,
+"topic": "sort",
+"text": "Pens and markers go in the Residual bag: unless a shop collects them."
+},
+{
+"id": 390,
+"topic": "sort",
+"text": "Put crayons and chalk stubs with Residual waste; they cannot be recycled."
+},
+{
+"id": 391,
+"topic": "sort",
+"text": "Rubber bands and balloons are Residual waste. Note: keep them away from animals."
+},
+{
+"id": 392,
+"topic": "sort",
+"text": "Residual, not Recyclables: broken toys made of mixed plastic (remove batteries first)."
+},
+{
+"id": 393,
+"topic": "sort",
+"text": "Old cassette and video tapes go in the Residual bag: the tape tangles sorting machines."
+},
+{
+"id": 394,
+"topic": "sort",
+"text": "Put CDs and DVDs with Residual waste; scratch personal discs first."
+},
+{
+"id": 395,
+"topic": "sort",
+"text": "Blister packs from tablets are Residual waste. Note: they are plastic and foil together."
+},
+{
+"id": 396,
+"topic": "sort",
+"text": "Residual, not Recyclables: empty toothpaste pumps (they are mixed plastic)."
+},
+{
+"id": 397,
+"topic": "sort",
+"text": "Dental floss go in the Residual bag: never flush it."
+},
+{
+"id": 398,
+"topic": "sort",
+"text": "Put plasters and bandages with Residual waste; wrap them."
+},
+{
+"id": 399,
+"topic": "sort",
+"text": "Cotton wool and make-up pads are Residual waste. Note: they are not compostable when used with chemicals."
+},
+{
+"id": 400,
+"topic": "sort",
+"text": "Residual, not Recyclables: disposable masks (cut the ear loops and tie the bag)."
+},
+{
+"id": 401,
+"topic": "sort",
+"text": "Foil-lined juice pouches go in the Residual bag: they are mixed materials."
+},
+{
+"id": 402,
+"topic": "sort",
+"text": "Put glitter and sequins with Residual waste; sweep them into the bag."
+},
+{
+"id": 403,
+"topic": "sort",
+"text": "Used cooking foil with burnt food are Residual waste. Note: clean foil can be recycled."
+},
+{
+"id": 404,
+"topic": "sort",
+"text": "Residual, not Recyclables: plastic-coated wrapping paper (plain paper wrapping is recyclable)."
+},
+{
+"id": 405,
+"topic": "sort",
+"text": "Broken umbrellas go in the Residual bag: metal ribs can go to a scrap collector."
+},
+{
+"id": 406,
+"topic": "sort",
+"text": "Put light bulbs of the old filament type with Residual waste; wrap them; CFL and tubes are hazardous."
+},
+{
+"id": 407,
+"topic": "sort",
+"text": "Ceramic flower pots are Residual waste. Note: wrap broken pieces."
+},
+{
+"id": 408,
+"topic": "sort",
+"text": "Residual, not Recyclables: non-stick pans beyond use (a scrap collector may take them)."
+},
+{
+"id": 409,
+"topic": "sort",
+"text": "Worn-out bags and belts go in the Residual bag: if they cannot be donated."
+},
+{
+"id": 410,
+"topic": "sort",
+"text": "Put hair ties and elastic with Residual waste; they are mixed materials."
+},
+{
+"id": 411,
+"topic": "sort",
+"text": "Nylon rope and fishing line are Residual waste. Note: bundle it so animals do not get caught."
+},
+{
+"id": 412,
+"topic": "sort",
+"text": "Residual, not Recyclables: synthetic sponge mattresses pieces (whole mattresses need a bulky collection)."
+},
+{
+"id": 413,
+"topic": "sort",
+"text": "Incense stick ends go in the Residual bag: make sure they are cold."
+},
+{
+"id": 414,
+"topic": "sort",
+"text": "Put used lottery tickets with foil with Residual waste; plain paper ones can be recycled."
+},
+{
+"id": 415,
+"topic": "sort",
+"text": "Milk packets made of plastic film are Residual waste. Note: rinse them to avoid smells."
+},
+{
+"id": 416,
+"topic": "sort",
+"text": "Residual, not Recyclables: oily rags (keep them away from heat)."
+},
+{
+"id": 417,
+"topic": "sort",
+"text": "Paint brushes that are dry and stiff go in the Residual bag: wet paint is hazardous waste."
+},
+{
+"id": 418,
+"topic": "sort",
+"text": "Put lunch sheets with Residual waste; use a lunch box instead."
+},
+{
+"id": 419,
+"topic": "sort",
+"text": "Tetra-style pouches with foil are Residual waste. Note: rigid cartons can be recycled."
+},
+{
+"id": 420,
+"topic": "sort",
+"text": "Residual, not Recyclables: tea bag wrappers with foil (paper ones can be recycled)."
+},
+{
+"id": 421,
+"topic": "sort",
+"text": "Plastic toothpicks and floss picks go in the Residual bag: they are too small to recycle."
+},
+{
+"id": 422,
+"topic": "sort",
+"text": "Put broken hangers of mixed material with Residual waste; plain plastic or wire ones can be recycled."
+},
+{
+"id": 423,
+"topic": "sort",
+"text": "Dried-up glue tubes and correction fluid are Residual waste. Note: they contain chemicals."
+},
+{
+"id": 424,
+"topic": "sort",
+"text": "Residual, not Recyclables: empty lighters that are plastic (never put full ones in the waste)."
+},
+{
+"id": 425,
+"topic": "sort",
+"text": "Bubble gum wrappers and foil-paper go in the Residual bag: they are mixed materials."
+},
+{
+"id": 426,
+"topic": "sort",
+"text": "Put vacuum bags with Residual waste; tie them closed."
+},
+{
+"id": 427,
+"topic": "sort",
+"text": "Air-conditioner and cooker filters are Residual waste. Note: bag them."
+},
+{
+"id": 428,
+"topic": "sort",
+"text": "Residual, not Recyclables: window envelopes with padding (they mix paper and bubble wrap)."
+},
+{
+"id": 429,
+"topic": "sort",
+"text": "Old pillows go in the Residual bag: if a charity cannot take them."
+},
+{
+"id": 430,
+"topic": "sort",
+"text": "Put shower curtains and plastic tablecloths with Residual waste; they are PVC."
+},
+{
+"id": 431,
+"topic": "sort",
+"text": "Worn-out slippers are Residual waste. Note: rubber ones are rarely recycled."
+},
+{
+"id": 432,
+"topic": "sort",
+"text": "Residual, not Recyclables: hot-drink cups with plastic lining (take the lid off first)."
+},
+{
+"id": 433,
+"topic": "sort",
+"text": "Ice-cream wrappers go in the Residual bag: they are plastic film."
+},
+{
+"id": 434,
+"topic": "sort",
+"text": "Put fruit nets and mesh bags with Residual waste; tie them in a knot so animals are not trapped."
+},
+{
+"id": 435,
+"topic": "sort",
+"text": "Garden hose pieces are Residual waste. Note: they tangle sorting machines."
+},
+{
+"id": 436,
+"topic": "sort",
+"text": "Residual, not Recyclables: ribbons and gift bows (reuse them if you can)."
+},
+{
+"id": 437,
+"topic": "sort",
+"text": "Waxed paper go in the Residual bag: the wax spoils paper recycling."
+},
+{
+"id": 438,
+"topic": "sort",
+"text": "Put baking paper with Residual waste; it is coated and cannot be recycled."
+},
+{
+"id": 439,
+"topic": "sort",
+"text": "Used sticky notes in bulk with heavy glue are Residual waste. Note: a few are fine with paper."
+},
+{
+"id": 440,
+"topic": "sort",
+"text": "Residual, not Recyclables: soiled cardboard (only clean, dry cardboard is recycled)."
+},
+{
+"id": 441,
+"topic": "sort",
+"text": "Cement dust and small rubble go in the Residual bag: ask the council about building waste."
+},
+{
+"id": 442,
+"topic": "sort",
+"text": "Put clay lamps that are broken with Residual waste; wrap the pieces."
+},
+{
+"id": 443,
+"topic": "sort",
+"text": "Broken plastic combs and clips are Residual waste. Note: they are too small to recycle."
+},
+{
+"id": 444,
+"topic": "sort",
+"text": "Residual, not Recyclables: toy balloons and party poppers (they are mixed materials)."
+},
+{
+"id": 445,
+"topic": "sort",
+"text": "Silica gel packets go in the Residual bag: keep them away from children."
+},
+{
+"id": 446,
+"topic": "sort",
+"text": "Put disposable gloves with Residual waste; turn them inside out as you take them off."
+},
+{
+"id": 447,
+"topic": "sort",
+"text": "Aluminium-lined medicine sachets are Residual waste. Note: they are mixed materials."
+},
+{
+"id": 448,
+"topic": "sort",
+"text": "Residual, not Recyclables: used sandpaper (it cannot be recycled)."
+},
+{
+"id": 449,
+"topic": "sort",
+"text": "Pencil stubs with erasers go in the Residual bag: the shavings alone can be composted."
+},
+{
+"id": 450,
+"topic": "sort",
+"text": "Put produce stickers from fruit with Residual waste; peel them off before composting the skin."
+},
+{
+"id": 451,
+"topic": "special",
+"text": "AA and AAA batteries do not go in any household bag. Take them to a battery collection point."
+},
+{
+"id": 452,
+"topic": "special",
+"text": "Keep button cell batteries out of the waste truck: take them to a battery collection point, with the ends taped."
+},
+{
+"id": 453,
+"topic": "special",
+"text": "Special waste: car and motorbike batteries. Take them to the shop that sells new ones."
+},
+{
+"id": 454,
+"topic": "special",
+"text": "Power banks do not go in any household bag. Take them to an e-waste collector."
+},
+{
+"id": 455,
+"topic": "special",
+"text": "Keep mobile phones out of the waste truck: take them to an e-waste collector, after erasing your data."
+},
+{
+"id": 456,
+"topic": "special",
+"text": "Special waste: laptops and tablets. Take them to an e-waste collector, after erasing your data."
+},
+{
+"id": 457,
+"topic": "special",
+"text": "Televisions do not go in any household bag. Take them to an e-waste collector."
+},
+{
+"id": 458,
+"topic": "special",
+"text": "Keep computer monitors out of the waste truck: take them to an e-waste collector."
+},
+{
+"id": 459,
+"topic": "special",
+"text": "Special waste: printers. Take them to an e-waste collector."
+},
+{
+"id": 460,
+"topic": "special",
+"text": "Chargers and cables do not go in any household bag. Take them to an e-waste collector."
+},
+{
+"id": 461,
+"topic": "special",
+"text": "Keep earphones and headphones out of the waste truck: take them to an e-waste collector."
+},
+{
+"id": 462,
+"topic": "special",
+"text": "Special waste: remote controls. Take them to an e-waste collector, with the batteries taken out."
+},
+{
+"id": 463,
+"topic": "special",
+"text": "Electric fans do not go in any household bag. Take them to an e-waste or scrap metal collector."
+},
+{
+"id": 464,
+"topic": "special",
+"text": "Keep rice cookers and kettles out of the waste truck: take them to an e-waste collector."
+},
+{
+"id": 465,
+"topic": "special",
+"text": "Special waste: irons and hair dryers. Take them to an e-waste collector."
+},
+{
+"id": 466,
+"topic": "special",
+"text": "Fridges and freezers do not go in any household bag. Take them to a licensed collector, because of the cooling gas."
+},
+{
+"id": 467,
+"topic": "special",
+"text": "Keep air conditioners out of the waste truck: take them to a licensed collector, because of the cooling gas."
+},
+{
+"id": 468,
+"topic": "special",
+"text": "Special waste: washing machines. Take them to a scrap or e-waste collector."
+},
+{
+"id": 469,
+"topic": "special",
+"text": "CFL bulbs do not go in any household bag. Take them to a hazardous waste point, unbroken."
+},
+{
+"id": 470,
+"topic": "special",
+"text": "Keep fluorescent tubes out of the waste truck: take them to a hazardous waste point, unbroken."
+},
+{
+"id": 471,
+"topic": "special",
+"text": "Special waste: LED bulbs. Take them to an e-waste collector."
+},
+{
+"id": 472,
+"topic": "special",
+"text": "Expired tablets and syrups do not go in any household bag. Take them to a pharmacy or hospital take-back."
+},
+{
+"id": 473,
+"topic": "special",
+"text": "Keep used syringes and needles out of the waste truck: take them to a clinic, in a hard closed container."
+},
+{
+"id": 474,
+"topic": "special",
+"text": "Special waste: leftover wet paint. Take them to a hazardous waste point."
+},
+{
+"id": 475,
+"topic": "special",
+"text": "Paint thinner and turpentine do not go in any household bag. Take them to a hazardous waste point."
+},
+{
+"id": 476,
+"topic": "special",
+"text": "Keep pesticide and weedkiller containers out of the waste truck: take them to the agrochemical seller or a hazardous waste point."
+},
+{
+"id": 477,
+"topic": "special",
+"text": "Special waste: used engine oil. Take them to a garage or fuel station."
+},
+{
+"id": 478,
+"topic": "special",
+"text": "Used cooking oil do not go in any household bag. Take them to an oil collector, in a closed bottle."
+},
+{
+"id": 479,
+"topic": "special",
+"text": "Keep LP gas cylinders out of the waste truck: take them to the gas seller."
+},
+{
+"id": 480,
+"topic": "special",
+"text": "Special waste: full or part-full aerosol cans. Take them to a hazardous waste point."
+},
+{
+"id": 481,
+"topic": "special",
+"text": "Nail polish and remover do not go in any household bag. Take them to a hazardous waste point."
+},
+{
+"id": 482,
+"topic": "special",
+"text": "Keep bleach and strong cleaners that are unwanted out of the waste truck: take them to a hazardous waste point, in the original bottle."
+},
+{
+"id": 483,
+"topic": "special",
+"text": "Special waste: mercury thermometers. Take them to a hazardous waste point."
+},
+{
+"id": 484,
+"topic": "special",
+"text": "Printer ink and toner cartridges do not go in any household bag. Take them to the shop, for refill or recycling."
+},
+{
+"id": 485,
+"topic": "special",
+"text": "Keep smoke detectors out of the waste truck: take them to an e-waste collector."
+},
+{
+"id": 486,
+"topic": "special",
+"text": "Special waste: electronic toys. Take them to an e-waste collector, with batteries removed."
+},
+{
+"id": 487,
+"topic": "special",
+"text": "Solar lamps and panels do not go in any household bag. Take them to an e-waste collector."
+},
+{
+"id": 488,
+"topic": "special",
+"text": "Keep e-cigarettes and vapes out of the waste truck: take them to an e-waste collector, because of the battery."
+},
+{
+"id": 489,
+"topic": "special",
+"text": "Special waste: fireworks that did not go off. Take them to soak them in water overnight, then ask the council."
+},
+{
+"id": 490,
+"topic": "special",
+"text": "Old tyres do not go in any household bag. Take them to a tyre shop."
+},
+{
+"id": 491,
+"topic": "special",
+"text": "Keep building rubble out of the waste truck: take them to a licensed building waste carrier."
+},
+{
+"id": 492,
+"topic": "special",
+"text": "Special waste: mattresses and sofas. Take them to a bulky waste collection from the council."
+},
+{
+"id": 493,
+"topic": "special",
+"text": "Large tree branches do not go in any household bag. Take them to a garden waste pickup from the council."
+},
+{
+"id": 494,
+"topic": "special",
+"text": "Keep electric wires and switches out of the waste truck: take them to an e-waste or scrap collector."
+},
+{
+"id": 495,
+"topic": "special",
+"text": "Special waste: UPS and inverter batteries. Take them to the seller or an e-waste collector."
+},
+{
+"id": 496,
+"topic": "special",
+"text": "Wrist watches and calculators do not go in any household bag. Take them to an e-waste collector."
+},
+{
+"id": 497,
+"topic": "special",
+"text": "Keep old spectacles out of the waste truck: take them to an optician who collects them."
+},
+{
+"id": 498,
+"topic": "special",
+"text": "Special waste: unused fertiliser. Take them to a neighbour who gardens, or a hazardous waste point."
+},
+{
+"id": 499,
+"topic": "special",
+"text": "Swimming pool chemicals do not go in any household bag. Take them to a hazardous waste point."
+},
+{
+"id": 500,
+"topic": "special",
+"text": "Keep photographic chemicals out of the waste truck: take them to a hazardous waste point."
+}
+]

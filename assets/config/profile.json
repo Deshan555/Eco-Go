@@ -1,0 +1,12 @@
+{
+  "help": [
+    {"id": "contact", "labelKey": "profile.help.contact", "subKey": "profile.help.contact.sub", "icon": "phone"},
+    {"id": "faq", "labelKey": "profile.help.faq", "subKey": "profile.help.faq.sub", "icon": "help"},
+    {"id": "feedback", "labelKey": "profile.help.feedback", "subKey": "profile.help.feedback.sub", "icon": "message"}
+  ],
+  "languages": [
+    {"code": "si", "label": "සිංහල", "nameKey": "lang.si"},
+    {"code": "ta", "label": "தமிழ்", "nameKey": "lang.ta"},
+    {"code": "en", "label": "English", "nameKey": "lang.en"}
+  ]
+}

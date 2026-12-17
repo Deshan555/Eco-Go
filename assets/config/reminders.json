@@ -1,0 +1,16 @@
+[
+  { "id": "evening", "titleKey": "rem.evening.title", "subKey": "rem.evening.sub", "icon": "moon", "defaultOn": true, "defaultOption": "20:00",
+    "options": [
+      { "id": "18:00", "labelKey": "rem.evening.1800" },
+      { "id": "20:00", "labelKey": "rem.evening.2000" },
+      { "id": "21:00", "labelKey": "rem.evening.2100" }
+    ] },
+  { "id": "near", "titleKey": "rem.near.title", "subKey": "rem.near.sub", "icon": "truck", "defaultOn": true, "defaultOption": "10",
+    "options": [
+      { "id": "5", "labelKey": "rem.near.5" },
+      { "id": "10", "labelKey": "rem.near.10" },
+      { "id": "15", "labelKey": "rem.near.15" }
+    ] },
+  { "id": "start", "titleKey": "rem.start.title", "subKey": "rem.start.sub", "icon": "route", "defaultOn": false },
+  { "id": "passed", "titleKey": "rem.passed.title", "subKey": "rem.passed.sub", "icon": "checkCircle", "defaultOn": true }
+]

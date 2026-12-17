@@ -1,0 +1,8 @@
+[
+  { "id": "missed", "labelKey": "topic.missed", "shortKey": "topic.missed.short", "subKey": "topic.missed.sub", "icon": "truck", "accent": true },
+  { "id": "dumping", "labelKey": "topic.dumping", "shortKey": "topic.dumping.short", "subKey": "topic.dumping.sub", "icon": "ban" },
+  { "id": "bin", "labelKey": "topic.bin", "shortKey": "topic.bin.short", "subKey": "topic.bin.sub", "icon": "bin" },
+  { "id": "roadside", "labelKey": "topic.roadside", "shortKey": "topic.roadside.short", "subKey": "topic.roadside.sub", "icon": "mapPinned" },
+  { "id": "drain", "labelKey": "topic.drain", "shortKey": "topic.drain.short", "subKey": "topic.drain.sub", "icon": "droplets" },
+  { "id": "other", "labelKey": "topic.other", "shortKey": "topic.other.short", "subKey": "topic.other.sub", "icon": "messageMore" }
+]

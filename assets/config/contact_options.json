@@ -1,0 +1,5 @@
+[
+  { "id": "sms", "labelKey": "contact.sms" },
+  { "id": "call", "labelKey": "contact.call" },
+  { "id": "none", "labelKey": "contact.none" }
+]

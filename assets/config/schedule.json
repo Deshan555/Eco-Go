@@ -1,0 +1,10 @@
+{
+  "window": { "start": "07:00", "end": "10:00" },
+  "wards": {
+    "MTK": { "1": "org", "2": "org", "3": "rec", "4": "org", "5": "res", "6": "org", "7": null }
+  },
+  "default": { "1": "org", "2": "org", "3": "rec", "4": "org", "5": "res", "6": "org", "7": null },
+  "exceptions": [
+    { "date": "2026-12-25", "movedTo": "2026-12-26", "category": "res", "titleKey": "notice.christmas.title" }
+  ]
+}

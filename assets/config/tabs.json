@@ -1,0 +1,7 @@
+[
+  { "id": "home", "path": "/home", "icon": "home", "labelKey": "tab.home" },
+  { "id": "track", "path": "/track", "icon": "map", "labelKey": "tab.track" },
+  { "id": "schedule", "path": "/schedule", "icon": "calendar", "labelKey": "tab.schedule" },
+  { "id": "report", "path": "/report", "icon": "flag", "labelKey": "tab.report" },
+  { "id": "profile", "path": "/profile", "icon": "user", "labelKey": "tab.profile" }
+]

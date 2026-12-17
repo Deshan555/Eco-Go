@@ -1,0 +1,7 @@
+[
+  { "id": "submitted", "labelKey": "report.status.submitted" },
+  { "id": "received", "labelKey": "report.status.received", "subKey": "report.status.received.sub" },
+  { "id": "assigned", "labelKey": "report.status.assigned" },
+  { "id": "progress", "labelKey": "report.status.progress" },
+  { "id": "resolved", "labelKey": "report.status.resolved", "subKey": "report.status.resolved.sub" }
+]
