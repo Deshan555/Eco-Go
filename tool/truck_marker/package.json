@@ -1,0 +1,8 @@
+{
+  "name": "truck-marker",
+  "private": true,
+  "type": "module",
+  "description": "Renders the 3D truck model into the map marker's sprite sheet.",
+  "scripts": { "render": "node render.mjs" },
+  "dependencies": { "puppeteer-core": "^24.0.0", "three": "^0.170.0" }
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  body { margin: 0; background: #d8d4cc; }
+</style>
+<script type="importmap">
+  { "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+  import * as THREE from 'three';
+  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+  import { buildTruck } from './truck.js';
+
+  const SS = 4; // each frame is drawn 4x larger, then reduced
+
+  function stage(px) {
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.setSize(px, px, false);
+    renderer.setClearColor(0x000000, 0);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.03).texture;
+    scene.environmentIntensity = 0.85;
+
+    // Sun from the upper left of the picture, a little towards the viewer.
+    const sun = new THREE.DirectionalLight(0xfff1dc, 2.6);
+    sun.position.set(-5, 12, 2.5);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(4096, 4096);
+    sun.shadow.radius = 6;
+    sun.shadow.bias = -0.0004;
+    sun.shadow.normalBias = 0.02;
+    Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 30 });
+    scene.add(sun);
+    scene.add(new THREE.HemisphereLight(0xdfeaff, 0x8a8372, 0.55));
+
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.42 }));
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    const truck = buildTruck();
+    scene.add(truck);
+    return { renderer, scene, truck };
+  }
+
+  // Reduces by halves so thin parts stay smooth.
+  function reduce(src, to) {
+    let cur = src;
+    while (cur.width > to) {
+      const next = document.createElement('canvas');
+      next.width = next.height = Math.max(to, cur.width / 2);
+      const g = next.getContext('2d');
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(cur, 0, 0, next.width, next.height);
+      cur = next;
+    }
+    return cur;
+  }
+
+  /// The marker sheet: [frames] headings clockwise from north, [cols] per row, each [cell] px square.
+  /// North is up. The camera looks down from the south at [elevation] degrees above the road,
+  /// and [span] metres of road fit across a cell with the truck's footprint centred in it.
+  window.renderSheet = ({ frames, cols, cell, elevation, span }) => {
+    const { renderer, scene, truck } = stage(cell * SS);
+    const e = (elevation * Math.PI) / 180;
+    const cam = new THREE.OrthographicCamera(-span / 2, span / 2, span / 2, -span / 2, 0.1, 100);
+    cam.position.set(0, Math.sin(e) * 30, Math.cos(e) * 30);
+    cam.lookAt(0, 0, 0);
+    const sheet = document.createElement('canvas');
+    sheet.width = cols * cell;
+    sheet.height = Math.ceil(frames / cols) * cell;
+    const g = sheet.getContext('2d');
+    for (let i = 0; i < frames; i++) {
+      truck.rotation.y = Math.PI / 2 - (i / frames) * Math.PI * 2;
+      renderer.render(scene, cam);
+      g.drawImage(reduce(renderer.domElement, cell), (i % cols) * cell, Math.floor(i / cols) * cell);
+    }
+    return sheet.toDataURL('image/png');
+  };
+
+  /// A large picture of the model from [azimuth] degrees around it, for checking the build.
+  window.renderPreview = ({ size, azimuth, elevation, span, heading = 0, perspective = true }) => {
+    const { renderer, scene, truck } = stage(size * 2);
+    const e = (elevation * Math.PI) / 180, a = (azimuth * Math.PI) / 180;
+    const cam = perspective
+      ? new THREE.PerspectiveCamera(28, 1, 0.1, 200)
+      : new THREE.OrthographicCamera(-span / 2, span / 2, span / 2, -span / 2, 0.1, 100);
+    const d = perspective ? span / 2 / Math.tan((14 * Math.PI) / 180) : 30;
+    cam.position.set(Math.sin(a) * Math.cos(e) * d, Math.sin(e) * d, Math.cos(a) * Math.cos(e) * d);
+    cam.lookAt(0, perspective ? 1.4 : 0, 0);
+    truck.rotation.y = Math.PI / 2 - (heading * Math.PI) / 180;
+    renderer.render(scene, cam);
+    return reduce(renderer.domElement, size).toDataURL('image/png');
+  };
+
+  window.ready = true;
+</script>
