@@ -29,7 +29,7 @@ A clickable HTML prototype defines the product. The Flutter app matches its layo
 
 | Prototype | App |
 |---|---|
-| Bricolage Grotesque + Public Sans | Poppins (bundled, four weights) |
+| Bricolage Grotesque + Public Sans | Poppins by default (bundled, four weights); Profile > Font also offers Inter, Roboto, DM Sans, Geist (bundled) and SF Pro (Apple's system font, iPhone only) |
 | Hand-drawn SVG icons | Lucide (`lucide_icons_flutter`) through one registry |
 | Sample roads typed into the page | Real survey data through a build step and repositories |
 | CSS transitions, blurred sticky header | One motion system (section 7); the header scrolls with the page |
@@ -59,7 +59,7 @@ Address search  opened from Profile > Change address
 | Report flow | `/report/new` | Three steps: details, review, confirmation | photo: none / uploading / attached; location: default / moved |
 | Alerts | `/alerts` (pushed from Home's bell) | "What has the council told me?" | grouped by day, unread / read, empty |
 | Reminders | sheet | "When should the app nudge me?" | each of four rows off / on (chips visible only when on) |
-| Profile | `/profile` (tab) | 132 px picture with a camera badge, name and mobile, then four titled cards: Account (My details, Report an issue), Garbage collection (Collection address, Truck is near switch, Routes & timetables, Alert preferences), App (Language, Appearance, Colour style, Map style, Saved map, Accessibility, Privacy policy, Help and support), Developer options (sample reports, demo controls), Log out | address verified; unsurveyed road selected |
+| Profile | `/profile` (tab) | 132 px picture with a camera badge, name and mobile, then four titled cards: Account (My details, Report an issue), Garbage collection (Collection address, Truck is near switch, Routes & timetables, Alert preferences), App (Language, Appearance, Colour style, Font, Map style, Saved map, Accessibility, Privacy policy, Help and support), Developer options (sample reports, demo controls), Log out | address verified; unsurveyed road selected |
 | Profile sub-screens | `/profile/details`, `/profile/addresses` (+ `/edit?id=`), `/profile/accessibility`, `/profile/alerts`, `/profile/address`, `/profile/gallery` | My details (read-only), saved addresses list and form, accessibility options, Alerts & settings, collection road search, design gallery | no saved addresses; 10 saved (Add hidden) |
 
 ### Screenshots
@@ -150,7 +150,7 @@ flutter:
           weight: 500
         - asset: assets/fonts/Poppins-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/Poppins-Bold.ttf
+        - asset: assets/fonts/Poppins-Bold.ttf   # Inter, Roboto, DMSans and Geist follow, the same four weights
           weight: 700
 ```
 
@@ -224,7 +224,7 @@ assets/
   data/                output of tool/build_routes.dart (committed, never hand-edited)
   config/              home.json, schedule.json, trips.json, report_topics.json, reminders.json ...
   i18n/                en.json, si.json (Sinhala), ta.json (Tamil)
-  fonts/               Poppins-*.ttf, OFL.txt
+  fonts/               Poppins-, Inter-, Roboto-, DMSans-, Geist-*.ttf (400-700), OFL.txt
   illustrations/       empty-state SVGs
   src/                 SVG sources for icon / splash / notification icon
   generated/           PNGs produced from assets/src
@@ -362,7 +362,7 @@ Rules: lime is spent once per screen (Home: the status card; Alerts: the reminde
 
 ### 4.2 Type (`lib/theme/type.dart`, `AppType`)
 
-Poppins 400, 500 and 600. Titles are large and regular weight with tight tracking; never bold a page title. Emphasis comes from weight 500, not size. Use 600 (`rowTitleLive`) only for the one thing that is live or reached: the road the truck is on, a step that is done.
+Poppins 400, 500 and 600 by default; the citizen can pick Inter, Roboto, DM Sans, Geist or (on iPhone) SF Pro in Profile > Font (`AppSettings.font` -> `AppLook.fontFamily`, read by every `AppType` style and the theme). Titles are large and regular weight with tight tracking; never bold a page title. Emphasis comes from weight 500, not size. Use 600 (`rowTitleLive`) only for the one thing that is live or reached: the road the truck is on, a step that is done.
 
 | Style | Size / weight | Use |
 |---|---|---|
