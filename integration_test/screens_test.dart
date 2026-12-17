@@ -31,6 +31,8 @@ bool want(String name) => only.isEmpty || only.split(',').contains(name);
 /// The app languages to go through, comma separated, e.g. --dart-define=LANGS=en,si,ta. English shots are
 /// named `theme-screen`; the others `language-theme-screen`.
 const langs = String.fromEnvironment('LANGS', defaultValue: 'en');
+// The profile picture shown in every capture: a built-in avatar, the same one on every screen of the board.
+const avatar = String.fromEnvironment('AVATAR', defaultValue: 'avatar:12');
 
 /// Waits until [finder] finds something on screen (up to [ms]); whether it did.
 Future<bool> waitFor(Finder finder, {int ms = 8000}) async {
@@ -54,6 +56,9 @@ void main() {
     final reportRef = container.read(reportsProvider).firstOrNull?.ref ?? '';
     final placeId = container.read(addressesProvider).firstOrNull?.id ?? '';
     final localeBefore = container.read(profileProvider).locale;
+    final pictureBefore = container.read(profileProvider).picture;
+    // An avatar on the profile before any shot, so a fresh install does not show the blank picture.
+    container.read(profileProvider.notifier).setPicture(avatar);
 
     // The screens need someone signed in. Keep the phone's session exactly as it is, sign in for
     // the run (without the address step or the tour in the way), and put it back at the end.
@@ -78,12 +83,12 @@ void main() {
       GoRouter.of(ctx()).go(path);
     }
 
-    Future<void> scrollDown() async {
+    Future<void> scrollDown({double by = 900}) async {
       final list = find
           .byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down)
           .hitTestable();
       if (list.evaluate().isEmpty) return;
-      await tester.drag(list.first, const Offset(0, -900));
+      await tester.drag(list.first, Offset(0, -by));
     }
 
     for (final l in langs.split(',')) {
@@ -147,9 +152,12 @@ void main() {
         }
         await page('/schedule', 'schedule');
         await page('/report', 'report');
-        if (want('profile-more') && !want('profile')) await go('/profile');
+        if (want('profile-more') && !want('profile')) {
+          await go('/profile');
+          await wait(1500); // built and settled, so the drag reaches the list
+        }
         await page('/profile', 'profile');
-        if (want('profile-more')) await scrollDown();
+        if (want('profile-more')) await scrollDown(by: 4000); // to the end: Developer options and the version
         await shot('$theme-profile-more', settle: 1500);
         await page('/alerts', 'alerts');
         await page('/report/new?topic=missed', 'report-new', settle: 4000);
@@ -280,6 +288,7 @@ void main() {
     // Leave the app as it was.
     container.read(settingsProvider.notifier).set(before);
     container.read(profileProvider.notifier).setLocale(localeBefore);
+    container.read(profileProvider.notifier).setPicture(pictureBefore);
     // With --dart-define=RESET_SESSION=true, leave the app at first launch (nobody signed in) instead.
     if (sessionBefore == null || const bool.fromEnvironment('RESET_SESSION')) {
       await prefs.remove(SessionStore.key);

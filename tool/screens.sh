@@ -2,7 +2,7 @@
 # Screenshots of every screen, light and dark, from a connected Android phone, for the screens
 # board. Runs integration_test/screens_test.dart on the phone; whenever it prints SHOT:<name>,
 # the phone's screen is saved as <out>/<name>.png. Afterwards, reinstall the app (flutter run or
-# flutter install): the phone is left with the test build.
+# flutter install): flutter drive uninstalls it when the test ends, and its data with it.
 #
 #   tool/screens.sh <device id> <out dir> [--dart-define=ONLY=intro-1,track-sheet] [--dart-define=LANGS=en,si,ta]
 set -u
@@ -46,8 +46,19 @@ adb -s "$D" logcat -c
 ) &
 WATCH=$!
 
+# flutter drive installs the app afresh, so Android would ask for notifications over the first shots.
+# Grant the permission as soon as the app is there, before it asks; failures (not installed yet) are fine.
+(
+  for _ in $(seq 1 2400); do
+    adb -s "$D" shell pm grant com.eimsky.dumpster android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+    sleep 0.5
+  done
+) &
+GRANT=$!
+
 flutter drive --driver=test_driver/integration_test.dart --target=integration_test/screens_test.dart -d "$D" "${@:3}"
 sleep 3
 kill "$WATCH" 2>/dev/null
+kill "$GRANT" 2>/dev/null
 pkill -f "adb -s $D logcat -v raw" 2>/dev/null
 exit 0
