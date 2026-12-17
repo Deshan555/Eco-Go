@@ -1,0 +1,9 @@
+<!-- The app's mark: a location pin drawn as one open stroke ending in a tick, with a lime dot.
+     The source of every launcher icon, splash logo and notification icon (tool/build_launcher_icon.sh,
+     tool/build_assets.sh) and of BrandMark in the app, which gives currentColor the page's ink (black elsewhere).
+     The square view box is centred on the mark and holds it whole: nothing reaches past 236 units
+     from the centre, so a circle drawn in the box contains it. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="472" viewBox="151 144 472 472">
+  <path d="M456 497 392.3 564.8 280 452.5C245 417 230.5 390 230.5 344A147.5 147.5 0 0 1 378 196.5H453A93.5 93.5 0 0 1 544.2 270.5" fill="none" stroke="currentColor" stroke-width="57.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="510.5" cy="446" r="35" fill="#B3D960"/>
+</svg>

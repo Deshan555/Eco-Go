@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The native splash in dark mode: the app's dark surface, as the Flutter splash screen that
+         follows it (drawable-night-*/splash_icon.png has the mark's stroke in light ink). -->
+    <color name="splash_bg">#1F2022</color>
+</resources>

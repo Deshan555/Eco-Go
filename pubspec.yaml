@@ -71,7 +71,7 @@ flutter:
     - assets/illustrations/
     - assets/images/onboarding/
     - assets/images/tips/
-    - assets/launcher/eco_track_foreground.png
+    - assets/launcher/mark.svg
   fonts:
     - family: Poppins
       fonts:
