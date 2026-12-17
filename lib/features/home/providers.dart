@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../config/app_config.dart';
+import '../../config/categories.dart';
+import '../../data/live_trip.dart';
 import '../../data/models.dart';
 import '../../data/providers.dart';
 import '../../data/simulated_truck_source.dart';
@@ -123,7 +125,15 @@ class TruckTracker extends Notifier<TruckTrack> {
           ),
         );
     final s = Strings.instance;
-    unawaited(ref.read(reminderSchedulerProvider).showNow(title: s.t(titleKey, params), body: s.t(bodyKey, params)));
+    unawaited(
+      ref
+          .read(reminderSchedulerProvider)
+          .showNow(
+            title: s.t(titleKey, params),
+            body: s.t(bodyKey, params),
+            route: reminderId == 'passed' ? '/home' : '/track', // after the truck has been: Home's report-missed
+          ),
+    );
   }
 }
 
@@ -174,4 +184,132 @@ final addressLineProvider = Provider<String>((ref) {
   final road = ref.watch(userRoadProvider).value;
   final house = ref.watch(profileProvider.select((p) => p.houseNo));
   return [house, road?.name ?? ''].where((s) => s.isNotEmpty).join(' ');
+});
+
+/// The live trip card on the lock screen and in the notification shade while the truck is on its way
+/// to the citizen's address: Track's trip card, in the same words. For half an hour after the truck
+/// has been, it says when; otherwise there is none. Off when the "Live trip on lock screen" reminder is off.
+final liveTripCardProvider = Provider<LiveTripCard?>((ref) {
+  if (!ref.watch(remindersProvider.select((r) => r.isOn('live')))) return null;
+  return liveTripCard(
+    ref.watch(collectionStatusProvider).value,
+    ref.watch(tripSetupProvider).value,
+    address: ref.watch(addressLineProvider),
+    ward: ref.watch(userWardProvider).value?.name ?? '',
+    now: ref.watch(clockProvider)(),
+    t: Strings.instance,
+  );
+});
+
+/// A road's name as written on the trip card: an area in the survey ("Aluthmawatha (area)") by its name alone.
+String _roadName(String name) => name.replaceFirst(RegExp(r'\s*\(area\)$'), '');
+
+/// The card for status [s] on the trip [setup], for the citizen at [address] in [ward], in the words
+/// of [t]; null when there is none to show.
+LiveTripCard? liveTripCard(
+  CollectionStatus? s,
+  TripSetup? setup, {
+  required String address,
+  required String ward,
+  required DateTime now,
+  required Strings t,
+}) {
+  if (s == null || setup == null || !s.tracked || !setup.tracked) return null;
+  final approaching = s.state == CollectionState.approaching;
+  final done =
+      s.state == CollectionState.completed &&
+      s.passedAt != null &&
+      now.difference(s.passedAt!) < const Duration(minutes: 30);
+  if (!approaching && !done) return null;
+
+  // Where the truck is, relative to the citizen's road: as on Track's trip card and Home.
+  final roads = setup.plan.roads;
+  final current = roads.indexWhere((r) => r.route.id == s.currentRoadId);
+  final gap = current < 0 ? null : setup.userIndex - current;
+  final onWay = approaching && !s.stale && s.etaAt != null;
+  final here = gap != null && gap <= 0;
+  final reached = done
+      ? 4
+      : !onWay
+      ? 0
+      : here
+      ? 3
+      : gap == 1
+      ? 2
+      : 1;
+  final category = s.category == null ? '' : t.t(categories[s.category]!.labelKey);
+  final truck = [
+    category.isEmpty ? t.t('track.title.none') : t.t('track.title', {'category': category}),
+    setup.plan.trip.vehicle.operator,
+  ].where((x) => x.isNotEmpty).join(' · ');
+  final (whenLabel, whenValue) = onWay
+      ? (t.t('track.card.eta'), formatTime(s.etaAt!))
+      : done
+      ? (t.t('track.card.done'), formatTime(s.passedAt!))
+      : (t.t('track.card.planned'), formatWindow(s.window.start, s.window.end));
+
+  // The plain title and text, for watches, screen readers and anywhere the card itself isn't drawn.
+  final headline = done
+      ? t.t('notif.live.done.title')
+      : s.stale
+      ? t.t('home.hero.stale')
+      : here
+      ? t.t('notif.live.here')
+      : s.etaMin == null
+      ? t.t('track.title.none')
+      : t.t('home.hero.eta', {'min': s.etaMin});
+  final params = {
+    'road': current < 0 ? '' : roads[current].route.name,
+    'roads': gap ?? 0,
+    'time': s.etaAt == null ? '' : formatTime(s.etaAt!),
+    'seen': s.lastFixAt == null ? '' : formatTime(s.lastFixAt!),
+  };
+  final detail = done
+      ? t.t('notif.live.done.lead')
+      : t.t(
+          s.stale
+              ? 'home.sub.stale'
+              : gap == 1
+              ? 'home.sub.approaching.before'
+              : gap != null && gap >= 2 && s.etaAt != null
+              ? 'home.sub.approaching.far'
+              : here
+              ? 'home.sub.approaching.yours'
+              : 'home.sub.approaching',
+          params,
+        );
+
+  return LiveTripCard(
+    title: [headline, category].where((x) => x.isNotEmpty).join(' · '),
+    detail: detail,
+    fromLabel: t.t('track.card.from'),
+    fromRoad: current < 0 ? t.t('track.card.depot') : _roadName(roads[current].route.name),
+    fromSub: ward,
+    toLabel: t.t('track.yourRoad'),
+    toRoad: _roadName(roads[setup.userIndex].route.name),
+    toSub: address,
+    steps: [
+      for (final k in ['route', 'near', 'here', 'done']) t.t('home.step.$k'),
+    ],
+    reached: reached,
+    whenLabel: whenLabel,
+    when: whenValue,
+    truckLine: truck,
+    channelName: t.t('notif.live.channel'),
+    channelDescription: t.t('notif.live.channel.sub'),
+    stale: s.stale,
+    ongoing: !done,
+    timeout: done ? const Duration(minutes: 30) - now.difference(s.passedAt!) : const Duration(minutes: 15),
+  );
+}
+
+/// Keeps the lock-screen card in step with [liveTripCardProvider]: shown, updated or cleared as it
+/// changes, from the moment something watches this (the tabs, once someone is signed in).
+final liveTripSyncProvider = Provider<void>((ref) {
+  final notifier = ref.watch(liveTripNotifierProvider);
+  ref.listen(
+    liveTripCardProvider,
+    (_, card) => card == null ? notifier.clear() : notifier.show(card),
+    fireImmediately: true,
+  );
 });

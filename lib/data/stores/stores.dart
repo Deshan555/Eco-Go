@@ -71,15 +71,18 @@ class RemindersStore extends Notifier<ReminderSettings> {
   @override
   ReminderSettings build() {
     final saved = ref.watch(jsonStoreProvider).read(key);
-    if (saved is Map<String, dynamic>) return ReminderSettings.fromJson(saved);
     final specs = ref.watch(configProvider).reminders;
-    return ReminderSettings(
+    final defaults = ReminderSettings(
       on: {for (final s in specs) s.id: s.defaultOn},
       option: {
         for (final s in specs)
           if (s.defaultOption != null) s.id: s.defaultOption!,
       },
     );
+    if (saved is! Map<String, dynamic>) return defaults;
+    // What was saved wins; a reminder added since then (such as the live trip card) starts at its default.
+    final s = ReminderSettings.fromJson(saved);
+    return ReminderSettings(on: {...defaults.on, ...s.on}, option: {...defaults.option, ...s.option});
   }
 
   void save(ReminderSettings s) {

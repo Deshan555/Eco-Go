@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config/app_config.dart';
+import '../data/live_trip.dart';
 import '../data/local_reminder_scheduler.dart';
 import '../data/map_cache.dart';
 import '../data/models.dart';
@@ -30,6 +31,8 @@ Future<ProviderContainer> bootstrap() async {
       mapCacheSettingsProvider.overrideWithValue(mapCache),
       routesRepositoryProvider.overrideWithValue(routes),
       if (!kIsWeb) reminderSchedulerProvider.overrideWithValue(LocalReminderScheduler()),
+      if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+        liveTripNotifierProvider.overrideWithValue(AndroidLiveTripNotifier()),
     ],
   );
 

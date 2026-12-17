@@ -1,3 +1,5 @@
+import 'dart:ui' show Color;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
@@ -11,17 +13,34 @@ class LocalReminderScheduler implements ReminderScheduler {
   Future<void>? _ready;
 
   static const _eveningBase = 100, _liveId = 1;
-  static const _details = NotificationDetails(
+  static const _green = Color(0xFF2FA84F); // the app's accent: the icon and the accents of the alert
+
+  /// An alert's look: the app's green, the whole text when expanded, and the whole of it on the lock
+  /// screen (nothing in it is private: collection times and the truck's road).
+  static NotificationDetails _details({
+    required String channel,
+    required String channelName,
+    required String channelDescription,
+    required String body,
+    required AndroidNotificationCategory category,
+  }) => NotificationDetails(
     android: AndroidNotificationDetails(
-      'collection',
-      'Collection reminders',
-      channelDescription: 'Reminders about your household waste collection',
+      channel,
+      channelName,
+      channelDescription: channelDescription,
       importance: Importance.high,
       priority: Priority.high,
-      icon: 'ic_stat_truck',
+      icon: 'ic_stat_mark',
+      color: _green,
+      styleInformation: BigTextStyleInformation(body),
+      visibility: NotificationVisibility.public,
+      category: category,
+      ticker: body,
     ),
-    iOS: DarwinNotificationDetails(),
+    iOS: const DarwinNotificationDetails(),
   );
+
+  void Function(String route)? _go;
 
   // Initialised lazily so startup stays fast.
   Future<void> _init() => _ready ??= () async {
@@ -29,15 +48,35 @@ class LocalReminderScheduler implements ReminderScheduler {
     tz.setLocalLocation(tz.getLocation('Asia/Colombo'));
     await _plugin.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('ic_stat_truck'),
+        android: AndroidInitializationSettings('ic_stat_mark'),
         iOS: DarwinInitializationSettings(
           requestAlertPermission: false,
           requestBadgePermission: false,
           requestSoundPermission: false,
         ),
       ),
+      onDidReceiveNotificationResponse: (r) {
+        final route = r.payload;
+        if (route != null && route.isNotEmpty) _go?.call(route);
+      },
     );
   }();
+
+  @override
+  void onOpen(void Function(String route) go) {
+    _go = go;
+    // A tap that started the app: open its route once the app is up.
+    () async {
+      try {
+        await _init();
+        final launch = await _plugin.getNotificationAppLaunchDetails();
+        final route = launch?.notificationResponse?.payload;
+        if ((launch?.didNotificationLaunchApp ?? false) && route != null && route.isNotEmpty) go(route);
+      } on Object catch (e) {
+        debugPrint('Reading the launching notification failed: $e');
+      }
+    }();
+  }
 
   @override
   Future<bool> ensurePermission() async {
@@ -67,8 +106,15 @@ class LocalReminderScheduler implements ReminderScheduler {
           title: it.title,
           body: it.body,
           scheduledDate: tz.TZDateTime(tz.local, d.year, d.month, d.day, d.hour, d.minute),
-          notificationDetails: _details,
+          notificationDetails: _details(
+            channel: 'collection',
+            channelName: 'Collection reminders',
+            channelDescription: 'Reminders about your household waste collection',
+            body: it.body,
+            category: AndroidNotificationCategory.reminder,
+          ),
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          payload: '/schedule',
         );
       }
     } on Object catch (e) {
@@ -77,10 +123,22 @@ class LocalReminderScheduler implements ReminderScheduler {
   }
 
   @override
-  Future<void> showNow({required String title, required String body}) async {
+  Future<void> showNow({required String title, required String body, String route = '/track'}) async {
     try {
       await _init();
-      await _plugin.show(id: _liveId, title: title, body: body, notificationDetails: _details);
+      await _plugin.show(
+        id: _liveId,
+        title: title,
+        body: body,
+        payload: route,
+        notificationDetails: _details(
+          channel: 'truck_alerts',
+          channelName: 'Truck alerts',
+          channelDescription: 'When the truck is near, has started its route or has been to your address',
+          body: body,
+          category: AndroidNotificationCategory.status,
+        ),
+      );
     } on Object catch (e) {
       debugPrint('Showing notification failed: $e');
     }

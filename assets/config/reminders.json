@@ -12,5 +12,6 @@
       { "id": "15", "labelKey": "rem.near.15" }
     ] },
   { "id": "start", "titleKey": "rem.start.title", "subKey": "rem.start.sub", "icon": "route", "defaultOn": false },
-  { "id": "passed", "titleKey": "rem.passed.title", "subKey": "rem.passed.sub", "icon": "checkCircle", "defaultOn": true }
+  { "id": "passed", "titleKey": "rem.passed.title", "subKey": "rem.passed.sub", "icon": "checkCircle", "defaultOn": true },
+  { "id": "live", "titleKey": "rem.live.title", "subKey": "rem.live.sub", "icon": "lock", "defaultOn": true }
 ]

@@ -24,6 +24,23 @@ adb -s "$D" logcat -c
         name=$(printf '%s' "${line##*SHOT:}" | tr -d '\r ')
         adb -s "$D" exec-out screencap -p > "$OUT/$name.png" && echo "shot $name"
         ;;
+      *SHADE:*)
+        # The notification shade pulled down (the live trip card), then put back.
+        name=$(printf '%s' "${line##*SHADE:}" | tr -d '\r ')
+        adb -s "$D" shell cmd statusbar expand-notifications
+        sleep 2
+        adb -s "$D" exec-out screencap -p > "$OUT/$name.png" && echo "shot $name"
+        adb -s "$D" shell cmd statusbar collapse
+        ;;
+      *LOCK:*)
+        # The lock screen: the screen off, then woken without unlocking. Last in a run: the phone stays locked.
+        name=$(printf '%s' "${line##*LOCK:}" | tr -d '\r ')
+        adb -s "$D" shell input keyevent KEYCODE_SLEEP
+        sleep 2
+        adb -s "$D" shell input keyevent KEYCODE_WAKEUP
+        sleep 2
+        adb -s "$D" exec-out screencap -p > "$OUT/$name.png" && echo "shot $name"
+        ;;
     esac
   done
 ) &

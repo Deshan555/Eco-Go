@@ -19,7 +19,7 @@ for d in mdpi:1 hdpi:1.5 xhdpi:2 xxhdpi:3 xxxhdpi:4; do
   name=${d%%:*}; k=${d##*:}
   px() { echo "$1 * $k / 1" | bc; }
   mkdir -p "$RES/mipmap-$name" "$RES/drawable-$name"
-  render notification-icon "$(px 24)" "$RES/drawable-$name/ic_stat_truck.png"
+  render notification-icon "$(px 24)" "$RES/drawable-$name/ic_stat_mark.png"
 done
 
 sh tool/build_launcher_icon.sh

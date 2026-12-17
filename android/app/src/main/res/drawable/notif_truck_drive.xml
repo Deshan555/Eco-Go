@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The live trip card's driving truck: Track's TruckPicture while it drives, one 1.5 s loop as 15 frames
+     (tool/notif_truck_frames_test.dart). Played as a ProgressBar's indeterminate drawable, the one way
+     a notification runs an animation by itself; it stops when the phone's animations are off. -->
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android" android:oneshot="false">
+    <item android:drawable="@drawable/notif_truck_drive_00" android:duration="100" />
+    <item android:drawable="@drawable/notif_truck_drive_01" android:duration="100" />
+    <item android:drawable="@drawable/notif_truck_drive_02" android:duration="100" />
+    <item android:drawable="@drawable/notif_truck_drive_03" android:duration="100" />
+    <item android:drawable="@drawable/notif_truck_drive_04" android:duration="100" />
+    <item android:drawable="@drawable/notif_truck_drive_05" android:duration="100" />
+    <item android:drawable="@drawable/notif_truck_drive_06" android:duration="100" />
+    <item android:drawable="@drawable/notif_truck_drive_07" android:duration="100" />
+    <item android:drawable="@drawable/notif_truck_drive_08" android:duration="100" />
+    <item android:drawable="@drawable/notif_truck_drive_09" android:duration="100" />
+    <item android:drawable="@drawable/notif_truck_drive_10" android:duration="100" />
+    <item android:drawable="@drawable/notif_truck_drive_11" android:duration="100" />
+    <item android:drawable="@drawable/notif_truck_drive_12" android:duration="100" />
+    <item android:drawable="@drawable/notif_truck_drive_13" android:duration="100" />
+    <item android:drawable="@drawable/notif_truck_drive_14" android:duration="100" />
+</animation-list>

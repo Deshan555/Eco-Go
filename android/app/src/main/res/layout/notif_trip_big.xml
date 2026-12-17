@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The live trip card, expanded: Track's trip card on the lock screen. Where the truck is now and the
+     citizen's address, the four steps, then when it arrives and which truck, with the truck itself.
+     The texts are pictures in the app's font (NotifText.kt), tinted here; they shrink rather than
+     overflow when the room is narrower. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:paddingTop="2dp" android:paddingBottom="4dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical">
+            <ImageView android:id="@+id/fromLabel" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:adjustViewBounds="true" android:scaleType="fitXY" android:tint="@color/notif_muted" />
+            <ImageView android:id="@+id/fromRoad" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:adjustViewBounds="true" android:scaleType="fitXY" android:tint="@color/notif_ink" />
+            <ImageView android:id="@+id/fromSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:adjustViewBounds="true" android:scaleType="fitXY" android:tint="@color/notif_muted" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginStart="12dp" android:gravity="end" android:orientation="vertical">
+            <ImageView android:id="@+id/toLabel" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:adjustViewBounds="true" android:scaleType="fitXY" android:tint="@color/notif_muted" />
+            <ImageView android:id="@+id/toRoad" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:adjustViewBounds="true" android:scaleType="fitXY" android:tint="@color/notif_ink" />
+            <ImageView android:id="@+id/toSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:adjustViewBounds="true" android:scaleType="fitXY" android:tint="@color/notif_muted" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/stepsRow" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="14dp" android:paddingStart="14dp" android:paddingEnd="14dp"
+        android:gravity="center_vertical" android:orientation="horizontal">
+        <ImageView android:id="@+id/dot0" android:layout_width="22dp" android:layout_height="22dp"
+            android:src="@drawable/notif_step_todo" android:contentDescription="@null" />
+        <ImageView android:id="@+id/bar0" android:layout_width="0dp" android:layout_height="2dp"
+            android:layout_weight="1" android:layout_marginStart="2dp" android:layout_marginEnd="2dp"
+            android:scaleType="fitXY" android:src="@drawable/notif_bar_todo" android:contentDescription="@null" />
+        <ImageView android:id="@+id/dot1" android:layout_width="22dp" android:layout_height="22dp"
+            android:src="@drawable/notif_step_todo" android:contentDescription="@null" />
+        <ImageView android:id="@+id/bar1" android:layout_width="0dp" android:layout_height="2dp"
+            android:layout_weight="1" android:layout_marginStart="2dp" android:layout_marginEnd="2dp"
+            android:scaleType="fitXY" android:src="@drawable/notif_bar_todo" android:contentDescription="@null" />
+        <ImageView android:id="@+id/dot2" android:layout_width="22dp" android:layout_height="22dp"
+            android:src="@drawable/notif_step_todo" android:contentDescription="@null" />
+        <ImageView android:id="@+id/bar2" android:layout_width="0dp" android:layout_height="2dp"
+            android:layout_weight="1" android:layout_marginStart="2dp" android:layout_marginEnd="2dp"
+            android:scaleType="fitXY" android:src="@drawable/notif_bar_todo" android:contentDescription="@null" />
+        <ImageView android:id="@+id/dot3" android:layout_width="22dp" android:layout_height="22dp"
+            android:src="@drawable/notif_step_todo" android:contentDescription="@null" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/labelsRow" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:orientation="horizontal">
+        <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <ImageView android:id="@+id/label0" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="start" android:adjustViewBounds="true" android:scaleType="fitXY"
+                android:tint="@color/notif_muted" />
+        </FrameLayout>
+        <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <ImageView android:id="@+id/label1" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal" android:adjustViewBounds="true" android:scaleType="fitXY"
+                android:tint="@color/notif_muted" />
+        </FrameLayout>
+        <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <ImageView android:id="@+id/label2" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal" android:adjustViewBounds="true" android:scaleType="fitXY"
+                android:tint="@color/notif_muted" />
+        </FrameLayout>
+        <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <ImageView android:id="@+id/label3" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="end" android:adjustViewBounds="true" android:scaleType="fitXY"
+                android:tint="@color/notif_muted" />
+        </FrameLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical">
+            <ImageView android:id="@+id/whenLabel" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:adjustViewBounds="true" android:scaleType="fitXY" android:tint="@color/notif_muted" />
+            <ImageView android:id="@+id/when" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:adjustViewBounds="true" android:scaleType="fitXY" android:tint="@color/notif_ink" />
+            <ImageView android:id="@+id/truckLine" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:adjustViewBounds="true" android:scaleType="fitXY" android:tint="@color/notif_muted" />
+        </LinearLayout>
+        <!-- The truck: driving (frames played by a ProgressBar), or still, or grey when offline. -->
+        <FrameLayout android:layout_width="64dp" android:layout_height="64dp" android:layout_marginStart="8dp">
+            <ProgressBar android:id="@+id/truckDriving" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:indeterminate="true" android:indeterminateOnly="true"
+                android:indeterminateDrawable="@drawable/notif_truck_drive" android:visibility="gone" />
+            <ImageView android:id="@+id/truck" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:src="@drawable/notif_truck" android:contentDescription="@null" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

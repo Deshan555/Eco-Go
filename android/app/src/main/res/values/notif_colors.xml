@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The live trip card's colours: the app's own (AppPalette light), so it reads like Track's trip card.
+     values-night holds the dark ones; the phone's own light or dark mode picks. -->
+<resources>
+    <color name="notif_ink">#292A2C</color>
+    <color name="notif_muted">#6C6D70</color>
+    <color name="notif_line">#DCDCD9</color>
+    <color name="notif_green">#2FA84F</color>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A step reached: a green dot with a white tick, as on Track's trip card. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="oval"><solid android:color="@color/notif_green" /></shape></item>
+    <item android:drawable="@drawable/notif_check" android:top="3dp" android:bottom="3dp" android:left="3dp" android:right="3dp" />
+</layer-list>
