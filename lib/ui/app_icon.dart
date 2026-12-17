@@ -72,6 +72,7 @@ const appIcons = <String, IconData>{
   'call': LucideIcons.phone,
   'bold': LucideIcons.bold,
   'letterText': LucideIcons.letterText,
+  'type': LucideIcons.type,
   'wind': LucideIcons.wind,
   'panelBottom': LucideIcons.panelBottom,
   'bellRing': LucideIcons.bellRing,

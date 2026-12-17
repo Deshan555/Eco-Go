@@ -63,11 +63,13 @@ class SheetRow extends StatelessWidget {
     this.selected = false,
     this.danger = false,
     this.subtitle,
+    this.titleStyle,
   });
   final String title;
   final String? icon, subtitle;
+  final TextStyle? titleStyle; // instead of the button style, e.g. a font's name drawn in that font
   final bool selected, danger;
-  final VoidCallback onTap;
+  final VoidCallback? onTap; // null: shown but not a choice here
 
   @override
   Widget build(BuildContext context) {
@@ -87,7 +89,7 @@ class SheetRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    AppText(title, style: AppType.button, color: fg),
+                    AppText(title, style: titleStyle ?? AppType.button, color: fg),
                     if (subtitle != null) AppText(subtitle!, style: AppType.support, color: AppColors.muted),
                   ],
                 ),

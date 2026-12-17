@@ -314,6 +314,16 @@ class ProfileScreen extends ConsumerWidget {
               },
             ),
             SettingRow(
+              icon: 'type',
+              title: context.t('profile.row.font'),
+              subtitle: context.t('profile.row.font.sub'),
+              value: settings.font.label,
+              onTap: () async {
+                final v = await _pickFont(context, settings.font);
+                if (v != null) set(settings.copyWith(font: v));
+              },
+            ),
+            SettingRow(
               icon: 'layers',
               title: context.t('profile.row.mapStyle'),
               subtitle: context.t('profile.row.mapStyle.sub'),
@@ -449,6 +459,33 @@ class ProfileScreen extends ConsumerWidget {
 
 /// The map style sheet: six tiles, three per row, the current one ringed in ink. Automatic follows the
 /// app's light or dark mode; the others keep their look.
+/// The font sheet: each font's name drawn in that font. SF Pro is shown everywhere but can be
+/// chosen only on Apple devices, the only ones its licence allows.
+Future<AppFont?> _pickFont(BuildContext context, AppFont current) => showAppSheet<AppFont>(
+  context,
+  title: context.t('profile.row.font'),
+  builder: (context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      for (final f in AppFont.values)
+        Opacity(
+          opacity: f.available ? 1 : 0.45,
+          child: SheetRow(
+            title: f.label,
+            titleStyle: AppType.button.copyWith(fontFamily: f.family),
+            subtitle: !f.available
+                ? context.t('profile.font.appleOnly')
+                : f == AppFont.poppins
+                ? context.t('profile.font.default')
+                : null,
+            selected: f == current,
+            onTap: f.available ? () => Navigator.of(context).pop(f) : null,
+          ),
+        ),
+    ],
+  ),
+);
+
 Future<MapStyle?> _pickMapStyle(BuildContext context, MapStyle current) => showAppSheet<MapStyle>(
   context,
   title: context.t('profile.row.mapStyle'),
