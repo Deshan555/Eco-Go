@@ -5,6 +5,7 @@ import '../data/providers.dart' show clockProvider;
 import '../features/home/providers.dart' show minuteTickProvider;
 import '../theme/tokens.dart';
 import '../ui/controls.dart';
+import 'animated_skyline.dart';
 
 /// How far into the night [time] is, from 0 (day) to 1 (night): it rises through dusk, 17:30 to
 /// 19:00, and falls through dawn, 05:30 to 07:00.
@@ -17,33 +18,27 @@ double skylineNight(DateTime time) {
 }
 
 /// A page header with the Colombo skyline behind it: on the right, running to the screen edge,
-/// fading out towards the text. By day it is the line drawing, by night the lit-up night picture,
-/// each in its own colours. Only one is ever shown: the two drawings do not line up, so a blend of
-/// them reads as a double image. It switches halfway through dusk and dawn, with a short fade.
+/// fading out towards the text, with a collection truck driving along its road
+/// ([AnimatedSkyline]). By day it is the daytime drawing, by night the night one with lit windows
+/// and streetlights. It switches halfway through dusk and dawn, with a short fade.
 class SkylineBackdrop extends ConsumerWidget {
   const SkylineBackdrop({super.key, required this.child});
   final Widget child;
 
-  static const _dayArt = 'assets/illustrations/colombo_skyline.webp';
-  static const _nightArt = 'assets/illustrations/colombo_skyline_night.webp';
-
-  Widget _layer(String art, double opacity) => AnimatedOpacity(
-    opacity: opacity,
-    duration: AppMotion.screen,
-    child: Image.asset(art, fit: BoxFit.contain, alignment: Alignment.bottomRight),
-  );
+  /// How wide the skyline is drawn; its height follows the drawing's 800 × 270.
+  static const width = 300.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(minuteTickProvider); // looks at the clock again every half minute
-    final night = skylineNight(ref.watch(clockProvider)()) >= 0.5 ? 1.0 : 0.0;
+    final night = skylineNight(ref.watch(clockProvider)()) >= 0.5;
     return Stack(
       clipBehavior: Clip.none,
       children: [
         Positioned(
           right: -AppSpace.page,
           bottom: -AppSpace.s12,
-          width: 250,
+          width: width,
           child: ExcludeSemantics(
             child: ShaderMask(
               blendMode: BlendMode.dstIn,
@@ -51,7 +46,10 @@ class SkylineBackdrop extends ConsumerWidget {
                 colors: [Color(0x00000000), Color(0xFF000000)],
                 stops: [0.12, 0.72],
               ).createShader(rect),
-              child: Stack(children: [_layer(_dayArt, 1 - night), _layer(_nightArt, night)]),
+              child: AnimatedSwitcher(
+                duration: AppMotion.screen,
+                child: AnimatedSkyline(key: ValueKey(night), night: night),
+              ),
             ),
           ),
         ),
