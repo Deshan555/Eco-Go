@@ -45,6 +45,9 @@ class _TrackScreenState extends ConsumerState<TrackScreen> with SingleTickerProv
   TripPlan? _plan; // the trip on screen
   double? _fromM, _toM; // the same glide as distances along the trip, when the truck is on its roads
   bool _follow = false;
+  // The 3D map follows the truck: on opening Track and on turning 3D on, as soon as the truck is
+  // placed. Moving the map, or turning following off, ends it until 3D is turned on again.
+  bool _followIn3d = true;
   bool _sheetOpen = false; // the trip sheet is up; otherwise the trip card floats over the map
   TripPlan? _shownPlan; // the trip the map was last drawn for
   // After a new address, the map stays covered until both are true.
@@ -173,8 +176,14 @@ class _TrackScreenState extends ConsumerState<TrackScreen> with SingleTickerProv
     if (picked == null || !mounted) return;
     final mode = picked.$1;
     if (mode != null) _set((s) => s.copyWith(autoCamera: mode));
-    setState(() => _follow = mode != null);
+    _setFollow(mode != null);
   }
+
+  /// Following turned on or off by hand: that choice stands, also in 3D.
+  void _setFollow(bool on) => setState(() {
+    _follow = on;
+    _followIn3d = false;
+  });
 
   @override
   void dispose() {
@@ -211,6 +220,10 @@ class _TrackScreenState extends ConsumerState<TrackScreen> with SingleTickerProv
     }
     _plan = next;
     ref.watch(mapPrefetchProvider);
+    if (_followIn3d && tilted && fix != null) {
+      _follow = true;
+      _followIn3d = false;
+    }
     if (fix != null && _to == null) {
       _moveTo(fix.position, progress: fix.progress, animate: false);
       _waitTruck = false;
@@ -282,14 +295,14 @@ class _TrackScreenState extends ConsumerState<TrackScreen> with SingleTickerProv
                   onTilt: () {
                     final on = !ref.read(settingsProvider).map3d;
                     _set((s) => s.copyWith(map3d: on));
-                    // Turning 3D on also follows the truck, when there is one to follow: the
+                    // Turning 3D on also follows the truck, now or as soon as it is placed: the
                     // tilted view is made for riding along with it.
-                    if (on && fix != null && !_follow) setState(() => _follow = true);
+                    if (on) setState(() => _followIn3d = true);
                   },
                   onCameraOptions: _pickCamera,
                   topInset: top + AppSpace.s8 + 54 + 28,
                   onUserPan: () {
-                    if (_follow) setState(() => _follow = false);
+                    if (_follow || _followIn3d) _setFollow(false);
                   },
                 ),
               ),
@@ -312,7 +325,7 @@ class _TrackScreenState extends ConsumerState<TrackScreen> with SingleTickerProv
             top: top + AppSpace.s8,
             left: AppSpace.page,
             right: AppSpace.page,
-            child: _TopBar(follow: _follow, onFollow: () => setState(() => _follow = !_follow)),
+            child: _TopBar(follow: _follow, onFollow: () => _setFollow(!_follow)),
           ),
           Positioned(top: top + AppSpace.s8 + 54, right: AppSpace.page, child: _Attribution(map.credit)),
           // The trip card over the map; tapped, it opens the sheet, and closing the sheet brings it back.
@@ -320,7 +333,7 @@ class _TrackScreenState extends ConsumerState<TrackScreen> with SingleTickerProv
             TripSheet(
               onClosed: () => setState(() => _sheetOpen = false),
               builder: (scroll) =>
-                  TripSheetContent(scroll: scroll, follow: _follow, onFollow: () => setState(() => _follow = !_follow)),
+                  TripSheetContent(scroll: scroll, follow: _follow, onFollow: () => _setFollow(!_follow)),
             ),
           Positioned(
             left: AppSpace.page,
