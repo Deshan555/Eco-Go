@@ -1,0 +1,67 @@
+ONBOARDING IMAGE PROMPTS
+========================
+
+One image for each of the 4 onboarding screens (lib/features/auth/onboarding_screen.dart).
+Each image fills the picture box at the top of its screen.
+
+Size and layout
+---------------
+- Shape: portrait, about 4:5. Generate at 1080 x 1350.
+- Background: the box uses the app's lime gradient (#EAF9A8 -> #C6EC50 -> #A3D63B), so the images should match it.
+- Keep clear: the bottom-left corner. The app puts a small label chip there (for example "~10 min away").
+- Text: none. The app writes the title and body text under the picture.
+- Export: PNG or WebP, under about 300 KB each.
+- Save as: assets/images/onboarding/1.png, 2.png, 3.png, 4.png
+
+
+SHARED STYLE (add to the end of every prompt)
+---------------------------------------------
+Flat vector illustration, modern friendly civic-app style, soft rounded shapes, subtle grain texture, gentle soft shadows. Colour palette: fresh lime green (#C6EC50), pale lime (#EAF9A8), deep forest green (#0B2814), leaf green (#5CB31A), charcoal (#292A2C), off-white (#F6F6F3), a single accent of route blue (#2F6FED). Background a smooth lime gradient from pale top-left to deeper lime bottom-right. Set in a tidy residential street in Colombo, Sri Lanka: low houses with tiled roofs, coconut palms, garden walls. Main subject centred in the upper two-thirds; bottom-left corner left empty and calm. No text, no letters, no logos, no numbers. Portrait 4:5.
+
+
+1. SEE YOUR TRUCK LIVE  (save as 1.png)
+---------------------------------------
+Screen text: "Follow the waste truck on the map and know when it will reach your road."
+Label chip: "~10 min away"
+
+Prompt:
+An isometric bird's-eye view of a small neighbourhood map with soft rounded streets. A bright blue route line winds through the streets to one house marked with a green location pin. A compact deep-green garbage collection truck with a lime stripe drives along the route, with a soft pulsing glow under it to show it is live. A few tiny trees and rooftops around the edges.
+
+
+2. KNOW YOUR COLLECTION DAYS  (save as 2.png)
+---------------------------------------------
+Screen text: "Organic, recyclables and residual: your week in one place, with holiday changes."
+Label chip: "Mon · Organic"
+
+Prompt:
+A large friendly wall calendar or weekly planner card floating at an angle, with seven day columns shown as simple rounded blocks. Three of the days hold small waste-bag icons in different colours: a green bag with a leaf for organic, a blue bin with recycling arrows for recyclables, and a grey bag for residual waste. One day has a small festive lantern on it, for a holiday change. Small leaves and a coconut palm frond peek in from the edges.
+
+
+3. GET AN ALERT BEFORE IT ARRIVES  (save as 3.png)
+--------------------------------------------------
+Screen text: "We tell you when the truck is near, so your bag goes out at the right time."
+Label chip: "Truck is near"
+
+Prompt:
+A person in casual Sri Lankan home clothes stands at their front gate holding a phone. A rounded notification bubble with a bell icon floats up from the phone. In the soft background, a deep-green garbage truck turns the corner at the end of the street. Next to the person, a tied green waste bag is ready on the ground by the gate. Calm, early-morning light with a warm, reassuring mood.
+
+
+4. REPORT A PROBLEM IN A MINUTE  (save as 4.png)
+------------------------------------------------
+Screen text: "Missed collection or something else? Tell the council and follow the reply."
+Label chip: "Report sent"
+
+Prompt:
+A large smartphone floating at a slight angle. Its screen shows a simple form card with a photo thumbnail of an overflowing bin and a big check mark. A paper-plane shape flies off the phone towards a small, friendly municipal council building with a dome. A dotted path joins them, and a small speech bubble comes back from the building, to show a reply. A few sparkles and leaves around.
+
+
+NEGATIVE PROMPT (for tools that support one)
+--------------------------------------------
+text, words, letters, numbers, watermark, logo, brand names, photorealistic, 3D render, dark background, clutter, busy details in the bottom-left corner, distorted hands, extra fingers, harsh shadows, neon colours
+
+
+TIPS
+----
+- Generate all four in one session, or reuse the same seed or style reference, so they look like one set.
+- If your tool supports transparent backgrounds, a transparent PNG of just the subject works too: the app's gradient shows through.
+- To check the bottom-left corner stays clear, lay a small pill shape over it, about 40% of the image width.
