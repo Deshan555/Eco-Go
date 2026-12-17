@@ -1,7 +1,41 @@
+import 'package:flutter/foundation.dart';
+
 /// light, dark, or whatever the phone uses.
 enum Appearance { system, light, dark }
 
 enum ColourStyle { mono, pastel }
+
+/// The app's typeface. Poppins, Inter, Roboto, DM Sans and Geist ship with the app; SF Pro is Apple's
+/// system font, which may only be used on Apple devices, so elsewhere [family] gives Poppins.
+enum AppFont {
+  poppins('Poppins'),
+  inter('Inter'),
+  roboto('Roboto'),
+  dmSans('DM Sans'),
+  geist('Geist'),
+  sfPro('SF Pro');
+
+  const AppFont(this.label);
+  final String label; // its own name, the same in every language
+
+  /// Whether this phone has the font: SF Pro only on Apple devices.
+  bool get available => this != sfPro || onApple;
+
+  /// The font family to draw text in. CupertinoSystemText is Apple's system font (San Francisco).
+  String get family => switch (this) {
+    poppins => 'Poppins',
+    inter => 'Inter',
+    roboto => 'Roboto',
+    dmSans => 'DMSans',
+    geist => 'Geist',
+    sfPro => onApple ? 'CupertinoSystemText' : 'Poppins',
+  };
+}
+
+bool get onApple => switch (defaultTargetPlatform) {
+  TargetPlatform.iOS || TargetPlatform.macOS => true,
+  _ => false,
+};
 
 /// The maps' look. [standard] follows the app: [light] in light mode, [dark] in dark mode. Any other
 /// choice keeps its look whatever the app's mode.
@@ -17,6 +51,7 @@ class AppSettings {
   const AppSettings({
     this.appearance = Appearance.system,
     this.colourStyle = ColourStyle.mono,
+    this.font = AppFont.poppins,
     this.mapStyle = MapStyle.standard,
     this.map3d = true,
     this.autoCamera = AutoCamera.truck,
@@ -32,6 +67,7 @@ class AppSettings {
 
   final Appearance appearance;
   final ColourStyle colourStyle;
+  final AppFont font;
   final MapStyle mapStyle;
   final bool map3d; // the Track map leans over and buildings stand up; false = seen from straight above
   final AutoCamera autoCamera;
@@ -43,6 +79,7 @@ class AppSettings {
   AppSettings copyWith({
     Appearance? appearance,
     ColourStyle? colourStyle,
+    AppFont? font,
     MapStyle? mapStyle,
     bool? map3d,
     AutoCamera? autoCamera,
@@ -57,6 +94,7 @@ class AppSettings {
   }) => AppSettings(
     appearance: appearance ?? this.appearance,
     colourStyle: colourStyle ?? this.colourStyle,
+    font: font ?? this.font,
     mapStyle: mapStyle ?? this.mapStyle,
     map3d: map3d ?? this.map3d,
     autoCamera: autoCamera ?? this.autoCamera,
@@ -78,6 +116,7 @@ class AppSettings {
     return AppSettings(
       appearance: _pick(Appearance.values, j['appearance'], Appearance.system),
       colourStyle: _pick(ColourStyle.values, j['colourStyle'], ColourStyle.mono),
+      font: _pick(AppFont.values, j['font'], AppFont.poppins),
       mapStyle: _pick(MapStyle.values, j['mapStyle'], MapStyle.standard),
       map3d: j['map3d'] != false,
       autoCamera: _pick(AutoCamera.values, j['autoCamera'], AutoCamera.truck),
@@ -95,6 +134,7 @@ class AppSettings {
   Map<String, dynamic> toJson() => {
     'appearance': appearance.name,
     'colourStyle': colourStyle.name,
+    'font': font.name,
     'mapStyle': mapStyle.name,
     'map3d': map3d,
     'autoCamera': autoCamera.name,

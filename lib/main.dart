@@ -74,13 +74,14 @@ class _AppState extends ConsumerState<App> {
     final base = dark ? AppPalette.night : AppPalette.light;
     final palette = contrast ? base.highContrast : base;
 
-    final look = (palette, s.wideSpacing, s.colourStyle, s.navLabels);
+    final look = (palette, s.wideSpacing, s.colourStyle, s.navLabels, s.font);
     AppColors.palette = palette;
     AppLook.wideSpacing = s.wideSpacing;
     AppLook.haptics = s.haptics;
     AppLook.longToasts = s.longToasts;
     AppLook.pastel = s.colourStyle == ColourStyle.pastel;
     AppLook.navLabels = s.navLabels;
+    AppLook.fontFamily = s.font.family;
     if (_applied != null && _applied != look) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) (context as Element).visitChildren(_refresh);
@@ -106,7 +107,7 @@ class _AppState extends ConsumerState<App> {
         theme: ThemeData(
           useMaterial3: true,
           brightness: dark ? Brightness.dark : Brightness.light,
-          fontFamily: 'Poppins',
+          fontFamily: AppLook.fontFamily,
           scaffoldBackgroundColor: palette.bg,
           colorScheme: ColorScheme.fromSeed(
             seedColor: palette.ink,

@@ -244,6 +244,7 @@ abstract final class AppLook {
   static bool longToasts = false; // messages stay on screen for 30 seconds
   static bool pastel = false; // a pastel colour on each setting-row disc
   static bool navLabels = false; // names under the icons of the navigation bar
+  static String fontFamily = 'Poppins'; // the chosen typeface (Profile > Font)
 }
 
 abstract final class AppRadius {

@@ -2,12 +2,11 @@ import 'package:flutter/widgets.dart';
 
 import 'tokens.dart';
 
-const _family = 'Poppins';
-// Poppins has no Sinhala or Tamil glyphs; they fall back to the phone's own fonts.
+// The chosen font (Profile > Font) has no Sinhala or Tamil glyphs; they fall back to the phone's own fonts.
 const _fallback = ['Noto Sans Sinhala', 'Noto Sans Tamil'];
 
 TextStyle _s(double size, double height, FontWeight weight, [double spacing = 0]) => TextStyle(
-  fontFamily: _family,
+  fontFamily: AppLook.fontFamily,
   fontFamilyFallback: _fallback,
   fontSize: size,
   height: height / size,
