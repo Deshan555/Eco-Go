@@ -1,0 +1,36 @@
+#!/bin/bash
+# Screenshots of every screen, light and dark, from a connected Android phone, for the screens
+# board. Runs integration_test/screens_test.dart on the phone; whenever it prints SHOT:<name>,
+# the phone's screen is saved as <out>/<name>.png. Afterwards, reinstall the app (flutter run or
+# flutter install): the phone is left with the test build.
+#
+#   tool/screens.sh <device id> <out dir> [--dart-define=ONLY=intro-1,track-sheet] [--dart-define=LANGS=en,si,ta]
+set -u
+D=$1
+OUT=$2
+mkdir -p "$OUT"
+
+# Keep the screen on while plugged in, for the length of the run, then put the setting back.
+STAY=$(adb -s "$D" shell settings get global stay_on_while_plugged_in | tr -d '\r')
+adb -s "$D" shell svc power stayon usb
+trap 'adb -s "$D" shell settings put global stay_on_while_plugged_in "$STAY"' EXIT
+
+adb -s "$D" logcat -c
+(
+  adb -s "$D" logcat -v raw -s flutter:I | while read -r line; do
+    case "$line" in
+      *SHOTS-DONE*) echo "all shots taken"; exit 0 ;;
+      *SHOT:*)
+        name=$(printf '%s' "${line##*SHOT:}" | tr -d '\r ')
+        adb -s "$D" exec-out screencap -p > "$OUT/$name.png" && echo "shot $name"
+        ;;
+    esac
+  done
+) &
+WATCH=$!
+
+flutter drive --driver=test_driver/integration_test.dart --target=integration_test/screens_test.dart -d "$D" "${@:3}"
+sleep 3
+kill "$WATCH" 2>/dev/null
+pkill -f "adb -s $D logcat -v raw" 2>/dev/null
+exit 0
