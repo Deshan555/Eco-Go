@@ -14,7 +14,7 @@ const _satelliteUrl = String.fromEnvironment('TILE_URL_SATELLITE');
 const _darkUrl = String.fromEnvironment('TILE_URL_DARK');
 
 // Public tile servers: acceptable during development only, like [devTileUrl].
-const _devStreets = 'https://tile.openstreetmap.fr/hot/{z}/{x}/{y}.png';
+const _devStreets = 'https://a.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png'; // the bare host now answers 404
 const _devOutdoors = 'https://tile.opentopomap.org/{z}/{x}/{y}.png';
 const _devSatellite = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 const _devDark = 'https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png';
