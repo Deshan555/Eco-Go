@@ -1,0 +1,88 @@
+# Builds the prototype release APK on every push to main (and by hand from the Actions tab):
+# analyze, test, then tool/build_prototype.sh. The APK is attached to the run as an artifact.
+#
+# Signing: set these repository secrets so every build is signed with the same key and installs
+# as an update over the last one (Settings > Secrets and variables > Actions):
+#   ANDROID_KEYSTORE_BASE64   the keystore file, base64-encoded (base64 -i my.keystore | pbcopy)
+#   ANDROID_KEYSTORE_PASSWORD
+#   ANDROID_KEY_ALIAS
+#   ANDROID_KEY_PASSWORD
+# Without them the build is signed with the runner's own debug key, which changes on every run:
+# such an APK installs only on a phone without the app (uninstall first).
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A newer push to main replaces a build still running for an older one.
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.9 # the version the app is developed with
+          channel: stable
+          cache: true
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+      - name: Signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::No ANDROID_KEYSTORE_BASE64 secret: signing with this runner's debug key. The APK will not install as an update over another build."
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > android/ci-signing.keystore
+          {
+            echo "storeFile=ci-signing.keystore"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > android/key.properties
+
+      - name: Build APK
+        # The run number is the version code, so each build installs as an update over the last.
+        run: sh tool/build_prototype.sh --build-number=${{ github.run_number }}
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CMC-EcoTrack-build-${{ github.run_number }}
+          path: build/prototype/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -f android/key.properties android/ci-signing.keystore
