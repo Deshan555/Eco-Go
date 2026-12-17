@@ -11,11 +11,11 @@
    "{icon:map}<b>Maps</b> OpenStreetMap (OpenFreeMap tiles)",
    "{icon:type}<b>Font</b> Poppins"
   ],
-  "footer": "Captured with integration_test/screens_test.dart through tool/screens.sh (adb screenshots of a real phone), copied into docs/screenshots by tool/screens_export.py, and laid out by tool/screens_board.py from docs/screenshots/board.json. To refresh: tool/screens.sh <device> <folder> [--dart-define=LANGS=en,si,ta], then python3 tool/screens_export.py <folder>, then python3 tool/screens_board.py docs/screens.html.",
+  "footer": "Captured with integration_test/screens_test.dart through tool/screens.sh (adb screenshots of a real phone), copied into docs/screenshots by tool/screens_export.py, and laid out by tool/screens_board.py from docs/screenshots/board.json. To refresh: tool/screens.sh <device> <folder> [--dart-define=LANGS=en,si,ta], then python3 tool/screens_export.py <folder>, then python3 tool/screens_board.py docs/index.html.",
   "app": "CMC: Eco Track",
   "icon": "assets/generated/icon.png",
   "guide": {
-   "href": "CMC Citizen App - Standalone 1.html",
+   "href": "docs/design-guide.html",
    "label": "App design guide"
   }
  },

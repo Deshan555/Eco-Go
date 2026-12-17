@@ -64,9 +64,9 @@ Address search  opened from Profile > Change address
 
 ### Screenshots
 
-Every screen, captured on a real phone (Samsung Galaxy S20, Android 13, 1080 x 2400) from the build of 16–17 Dec 2026, in English, Sinhala and Tamil, each in light and dark mode: `docs/screenshots/<language>/<theme>/<screen>.webp` (225 files; maps once, in `en/light`). **Open `docs/screens.html`** for all of them on phone frames, with a language and light/dark switch and a note on every screen; `docs/screenshots/board.json` holds those notes.
+Every screen, captured on a real phone (Samsung Galaxy S20, Android 13, 1080 x 2400) from the build of 16–17 Dec 2026, in English, Sinhala and Tamil, each in light and dark mode: `docs/screenshots/<language>/<theme>/<screen>.webp` (225 files; maps once, in `en/light`). **Open `docs/index.html`** (also the GitHub Pages site, served from `/docs`) for all of them on phone frames, with a language and light/dark switch and a note on every screen; `docs/screenshots/board.json` holds those notes.
 
-To capture them again: `tool/screens.sh <device> <folder> [--dart-define=LANGS=en,si,ta]` (runs `integration_test/screens_test.dart`, which opens each screen and switches language and theme, and saves the phone's screen with adb; it signs in for the run and puts the session back), then `python3 tool/screens_export.py <folder>`, then `python3 tool/screens_board.py docs/screens.html`. `python3 tool/screens_board.py --embed <file>` writes a single self-contained page to share.
+To capture them again: `tool/screens.sh <device> <folder> [--dart-define=LANGS=en,si,ta]` (runs `integration_test/screens_test.dart`, which opens each screen and switches language and theme, and saves the phone's screen with adb; it signs in for the run and puts the session back), then `python3 tool/screens_export.py <folder>`, then `python3 tool/screens_board.py docs/index.html`. `python3 tool/screens_board.py --embed <file>` writes a single self-contained page to share.
 
 | Home | Track, trip sheet | Schedule |
 |---|---|---|
@@ -901,7 +901,7 @@ The app reads the phone's location and shows the collection route and ward close
 - **Limits of the bound:** it is derived from the survey, not an official ward boundary. A convex hull covers gaps between roads, and neighbouring wards overlap. Replace the rings with council boundary polygons when they are available.
 - **Tests:** `test/data_test.dart` (group "nearest route") and `test/nearby_test.dart`.
 - **Limits:** the 20 unsurveyed roads have no geometry and can never be the nearest. The location is read once per request, not followed. Alerts still follow the saved address, not the phone.
-- **Screenshots:** not in the current set (`docs/screens.html`); Nearest to you is no longer on Home.
+- **Screenshots:** not in the current set (`docs/index.html`); Nearest to you is no longer on Home.
 
 ## Saved map: tile caching (added 2026-12-12)
 

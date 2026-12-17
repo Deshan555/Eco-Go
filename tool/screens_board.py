@@ -1,7 +1,7 @@
 """Builds the screens board from docs/screenshots: every screen in English, Sinhala and Tamil, light
 and dark, on phone frames, with the notes in docs/screenshots/board.json.
 
-    python3 tool/screens_board.py docs/screens.html          # links the screenshots (for the repo)
+    python3 tool/screens_board.py docs/index.html           # links the screenshots: the repo and GitHub Pages (/docs)
     python3 tool/screens_board.py --embed <out.html>         # one self-contained file to share
 
 New captures come from tool/screens.sh, then tool/screens_export.py.
