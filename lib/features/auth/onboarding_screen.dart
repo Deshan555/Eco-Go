@@ -11,6 +11,7 @@ import '../../theme/type.dart';
 import '../../ui/app_button.dart';
 import '../../ui/app_text.dart';
 import '../../ui/pressable.dart';
+import '../../widgets/soft_backdrop.dart';
 
 /// The pages of the first-launch tour, in order: each one's number, which picks its strings
 /// (`onboard.N.title`, `.body`), and its illustration, 4:5 with a transparent background. Add a page
@@ -69,7 +70,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       backgroundColor: AppColors.surface,
       body: Stack(
         children: [
-          const Positioned.fill(child: _Backdrop()),
+          const Positioned.fill(child: SoftBackdrop()),
           Padding(
             padding: EdgeInsets.fromLTRB(0, pad.top + AppSpace.s8, 0, pad.bottom + AppSpace.s20),
             child: Column(
@@ -293,38 +294,4 @@ class _Text extends StatelessWidget {
       ],
     ),
   );
-}
-
-/// The tour's background: in light mode, soft washes of the app's light greens, and a hint of the
-/// route blue, like light through leaves; in dark mode, none. It stays still while the pages slide.
-class _Backdrop extends StatelessWidget {
-  const _Backdrop();
-
-  static Widget _wash(Alignment at, double size, Color color) => Align(
-    alignment: at,
-    child: FractionallySizedBox(
-      widthFactor: size,
-      heightFactor: size * 0.62,
-      child: DecoratedBox(
-        decoration: BoxDecoration(gradient: RadialGradient(colors: [color, color.withValues(alpha: 0)])),
-      ),
-    ),
-  );
-
-  @override
-  Widget build(BuildContext context) {
-    // Dark mode: the plain dark surface, no washes.
-    if (AppColors.palette.dark) return const SizedBox.shrink();
-    return IgnorePointer(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          _wash(const Alignment(-1.1, -0.85), 1.5, AppColors.truckPath.withValues(alpha: 0.16)),
-          _wash(const Alignment(1.0, -0.2), 1.4, AppColors.hero.withValues(alpha: 0.38)),
-          _wash(const Alignment(-0.9, 0.75), 1.6, AppColors.heroStart.withValues(alpha: 0.75)),
-          _wash(const Alignment(1.0, 1.05), 1.2, AppColors.leaf.withValues(alpha: 0.14)),
-        ],
-      ),
-    );
-  }
 }

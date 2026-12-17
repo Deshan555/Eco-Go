@@ -15,7 +15,7 @@ import '../../ui/app_input.dart';
 import '../../ui/app_sheet.dart';
 import '../../ui/app_text.dart';
 import '../../ui/pressable.dart';
-import '../../widgets/mirrored_skyline.dart';
+import '../../widgets/login_footer.dart';
 import 'brand_mark.dart';
 
 /// The frame Log in and Create account share: the logo and the app's name centred at the top, the
@@ -39,7 +39,6 @@ class AuthPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pad = MediaQuery.paddingOf(context);
-    final dpr = MediaQuery.devicePixelRatioOf(context);
     final dark = AppColors.bg.computeLuminance() < 0.3;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(
@@ -51,10 +50,7 @@ class AuthPage extends StatelessWidget {
         body: LayoutBuilder(
           builder: (context, box) {
             final skyline = math.min(box.maxWidth - 2 * AppSpace.s12, 560.0);
-            final art = SizedBox(
-              width: skyline,
-              child: MirroredSkyline(cacheWidth: (skyline * dpr).round()),
-            );
+            final art = SizedBox(width: skyline, child: const LoginFooter());
             final scroll = CustomScrollView(
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               slivers: [

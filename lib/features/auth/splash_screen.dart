@@ -11,20 +11,21 @@ import '../../i18n/strings.dart';
 import '../../theme/tokens.dart';
 import '../../theme/type.dart';
 import '../../ui/app_text.dart';
-import '../../widgets/mirrored_skyline.dart';
+import '../../widgets/deco_shapes.dart';
+import '../../widgets/login_footer.dart';
+import '../../widgets/soft_backdrop.dart';
 import 'brand_mark.dart';
 
 /// The first screen of every launch, held for [hold]: the CMC: Eco Track logo, name, council and
 /// tagline in the middle; the Colombo skyline along the foot, mirrored as if in water; three dots
 /// pulsing under it. Then the app moves on to the tour (first launch), to Log in, or to Home.
 ///
-/// The page is white in every theme, like the native splash before it and the launcher
-/// icon's background layer, because the logo is drawn for white.
+/// The page follows the app's light or dark mode, with soft round washes of colour behind it
+/// (SoftBackdrop, as on the tour), thin route lines and arcs around its edges (DecoShapes), and the
+/// Colombo footer along its foot (LoginFooter, as on Log in and Create account).
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
   static const hold = Duration(seconds: 5);
-  static const logo = BrandMark.asset;
-  static const page = Color(0xFFFFFFFF);
 
   /// The logo's square canvas; the artwork fills about two thirds of it.
   static const logoSize = 190.0;
@@ -94,109 +95,110 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with TickerProvider
 
   @override
   Widget build(BuildContext context) {
-    const ink = AppPalette.light;
-    final dpr = MediaQuery.devicePixelRatioOf(context);
+    final dark = AppColors.palette.dark;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark.copyWith(
+      value: (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(
         statusBarColor: AppColors.transparent,
-        systemNavigationBarColor: SplashScreen.page,
+        systemNavigationBarColor: AppColors.surface,
       ),
       child: Scaffold(
-        backgroundColor: SplashScreen.page,
-        body: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, box) {
-              // Small screens get a smaller logo and skyline, so everything fits.
-              final logo = (box.maxHeight * 0.24).clamp(96.0, SplashScreen.logoSize);
-              final skylineWidth = math.min(box.maxWidth - 2 * AppSpace.page, box.maxHeight * 0.42);
-              final brandWidth = box.maxWidth - 2 * AppSpace.page;
-              // Full width, so everything is centred on the screen (a Column is only as wide as its
-              // widest child). The logo and text sit in the room above the skyline and shrink to fit
-              // it on small screens or with large text.
-              return SizedBox(
-                width: box.maxWidth,
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: Center(
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(AppSpace.page, AppSpace.s24, AppSpace.page, AppSpace.s16),
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: SizedBox(
-                              width: brandWidth,
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  _enter(
-                                    0,
-                                    0.14,
-                                    grow: 0.08,
-                                    child: Image.asset(
-                                      SplashScreen.logo,
-                                      width: logo,
-                                      height: logo,
-                                      cacheWidth: (logo * dpr).round(),
-                                      semanticLabel: context.t('splash.title'),
-                                    ),
+        backgroundColor: AppColors.surface,
+        body: Stack(
+          children: [
+            const Positioned.fill(child: SoftBackdrop(inDark: true)),
+            Positioned.fill(child: DecoShapes(progress: _c)),
+            SafeArea(
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  // Small screens get a smaller logo and skyline, so everything fits.
+                  final logo = (box.maxHeight * 0.24).clamp(96.0, SplashScreen.logoSize);
+                  final skylineWidth = math.min(box.maxWidth - 2 * AppSpace.page, box.maxHeight * 0.42);
+                  final brandWidth = box.maxWidth - 2 * AppSpace.page;
+                  // Full width, so everything is centred on the screen (a Column is only as wide as its
+                  // widest child). The logo and text sit in the room above the skyline and shrink to fit
+                  // it on small screens or with large text.
+                  return SizedBox(
+                    width: box.maxWidth,
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: Center(
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(
+                                AppSpace.page,
+                                AppSpace.s24,
+                                AppSpace.page,
+                                AppSpace.s16,
+                              ),
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: SizedBox(
+                                  width: brandWidth,
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      _enter(
+                                        0,
+                                        0.14,
+                                        grow: 0.08,
+                                        child: BrandMark(size: logo, semanticLabel: context.t('splash.title')),
+                                      ),
+                                      _enter(
+                                        0.04,
+                                        0.18,
+                                        rise: 12,
+                                        child: Column(
+                                          children: [
+                                            AppText(
+                                              context.t('splash.title'),
+                                              style: AppType.brandTitle,
+                                              color: AppColors.ink,
+                                              align: TextAlign.center,
+                                            ),
+                                            const SizedBox(height: AppSpace.s8),
+                                            AppText(
+                                              context.t('splash.council'),
+                                              style: AppType.lead,
+                                              color: AppColors.muted,
+                                              align: TextAlign.center,
+                                            ),
+                                            const SizedBox(height: AppSpace.s12),
+                                            AppText(
+                                              context.t('splash.tagline'),
+                                              style: AppType.sectionTitle,
+                                              color: AppColors.ink,
+                                              align: TextAlign.center,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  _enter(
-                                    0.04,
-                                    0.18,
-                                    rise: 12,
-                                    child: Column(
-                                      children: [
-                                        AppText(
-                                          context.t('splash.title'),
-                                          style: AppType.brandTitle,
-                                          color: ink.ink,
-                                          align: TextAlign.center,
-                                        ),
-                                        const SizedBox(height: AppSpace.s8),
-                                        AppText(
-                                          context.t('splash.council'),
-                                          style: AppType.lead,
-                                          color: ink.muted,
-                                          align: TextAlign.center,
-                                        ),
-                                        const SizedBox(height: AppSpace.s12),
-                                        AppText(
-                                          context.t('splash.tagline'),
-                                          style: AppType.sectionTitle,
-                                          color: ink.ink,
-                                          align: TextAlign.center,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
+                        _enter(
+                          0.1,
+                          0.3,
+                          rise: 24,
+                          child: SizedBox(width: skylineWidth, child: const LoginFooter()),
+                        ),
+                        const SizedBox(height: AppSpace.s24),
+                        _enter(
+                          0.2,
+                          0.32,
+                          child: _LoadingDots(animation: _dots, color: AppColors.ink),
+                        ),
+                        const SizedBox(height: AppSpace.s24),
+                      ],
                     ),
-                    _enter(
-                      0.1,
-                      0.3,
-                      rise: 24,
-                      child: SizedBox(
-                        width: skylineWidth,
-                        child: MirroredSkyline(cacheWidth: (skylineWidth * dpr).round()),
-                      ),
-                    ),
-                    const SizedBox(height: AppSpace.s24),
-                    _enter(
-                      0.2,
-                      0.32,
-                      child: _LoadingDots(animation: _dots, color: ink.ink),
-                    ),
-                    const SizedBox(height: AppSpace.s24),
-                  ],
-                ),
-              );
-            },
-          ),
+                  );
+                },
+              ),
+            ),
+          ],
         ),
       ),
     );
