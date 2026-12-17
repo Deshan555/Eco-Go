@@ -64,25 +64,21 @@ Address search  opened from Profile > Change address
 
 ### Screenshots
 
-Captured from the Android emulator (1080 x 2400, text scale 1.0) into `docs/screenshots/`, after the CMC One restyle.
+Every screen, captured on a real phone (Samsung Galaxy S20, Android 13, 1080 x 2400) from the build of 16–17 Dec 2026, in English, Sinhala and Tamil, each in light and dark mode: `docs/screenshots/<language>/<theme>/<screen>.webp` (225 files; maps once, in `en/light`). **Open `docs/screens.html`** for all of them on phone frames, with a language and light/dark switch and a note on every screen; `docs/screenshots/board.json` holds those notes.
 
-| Home, truck approaching | Track, live | Track, no live signal |
+To capture them again: `tool/screens.sh <device> <folder> [--dart-define=LANGS=en,si,ta]` (runs `integration_test/screens_test.dart`, which opens each screen and switches language and theme, and saves the phone's screen with adb; it signs in for the run and puts the session back), then `python3 tool/screens_export.py <folder>`, then `python3 tool/screens_board.py docs/screens.html`. `python3 tool/screens_board.py --embed <file>` writes a single self-contained page to share.
+
+| Home | Track, trip sheet | Schedule |
 |---|---|---|
-| ![Home approaching](screenshots/home-approaching.png) | ![Track live](screenshots/track-live.png) | ![Track stale](screenshots/track-stale.png) |
+| ![Home](screenshots/en/light/home.webp) | ![Track trip sheet](screenshots/en/light/track-sheet.webp) | ![Schedule](screenshots/en/light/schedule.webp) |
 
-| Home, collected | Home, delayed | Home, no collection |
+| Report | Alerts | Profile |
 |---|---|---|
-| ![Home completed](screenshots/home-completed.png) | ![Home delayed](screenshots/home-delayed.png) | ![Home none](screenshots/home-none.png) |
+| ![Report](screenshots/en/light/report.webp) | ![Alerts](screenshots/en/light/alerts.webp) | ![Profile](screenshots/en/light/profile.webp) |
 
-| Schedule | Report | Alerts |
-|---|---|---|
-| ![Schedule](screenshots/schedule.png) | ![Report](screenshots/report.png) | ![Alerts](screenshots/alerts.png) |
-
-| Alert-me sheet | Profile | Report sent |
-|---|---|---|
-| ![Reminders](screenshots/reminders.png) | ![Profile](screenshots/profile.png) | ![Report sent](screenshots/report-step3.png) |
-
-Also in the folder: `home-scheduled.png`, `home-stale.png`, `report-step1.png`, `report-step2.png`, `gallery.png`. Address search was not re-captured after the restyle.
+| Home, dark | App tour | Home, Sinhala | Home, Tamil |
+|---|---|---|---|
+| ![Home dark](screenshots/en/dark/home.webp) | ![App tour](screenshots/en/light/apptour-home.webp) | ![Home Sinhala](screenshots/si/light/home.webp) | ![Home Tamil](screenshots/ta/light/home.webp) |
 
 ---
 
@@ -905,7 +901,7 @@ The app reads the phone's location and shows the collection route and ward close
 - **Limits of the bound:** it is derived from the survey, not an official ward boundary. A convex hull covers gaps between roads, and neighbouring wards overlap. Replace the rings with council boundary polygons when they are available.
 - **Tests:** `test/data_test.dart` (group "nearest route") and `test/nearby_test.dart`.
 - **Limits:** the 20 unsurveyed roads have no geometry and can never be the nearest. The location is read once per request, not followed. Alerts still follow the saved address, not the phone.
-- **Screenshots:** `docs/screenshots/home-nearest.png`, `home-nearest-outside.png`, `track-coverage.png`.
+- **Screenshots:** not in the current set (`docs/screens.html`); Nearest to you is no longer on Home.
 
 ## Saved map: tile caching (added 2026-12-12)
 

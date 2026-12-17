@@ -1,0 +1,395 @@
+{
+ "meta": {
+  "title": "CMC: Eco Track — every screen, in three languages, light and dark",
+  "subtitle": "Citizen app · Captured on a Samsung Galaxy S20 · Android 13 · 16 Dec 2026",
+  "about": "Every screen of the CMC: Eco Track citizen app, captured on a real phone from the latest build in English, Sinhala and Tamil, each in light and dark mode. Use the switches at the top to pick the language and the mode. Status and navigation bars are the phone's own. The data is the app's sample data on this phone. Tap any screen to see it large; use ← and → to step through. The notes beside each screen are in English.",
+  "facts": [
+   "{icon:smartphone}<b>Device</b> Samsung Galaxy S20 5G (SM-G981N)",
+   "{icon:smartphone}<b>Android</b> 13",
+   "{icon:languages}<b>Languages</b> English · සිංහල · தமிழ்",
+   "{icon:package}<b>Build</b> debug, 16 Dec 2026",
+   "{icon:map}<b>Maps</b> OpenStreetMap (OpenFreeMap tiles)",
+   "{icon:type}<b>Font</b> Poppins"
+  ],
+  "footer": "Captured with integration_test/screens_test.dart through tool/screens.sh (adb screenshots of a real phone), copied into docs/screenshots by tool/screens_export.py, and laid out by tool/screens_board.py from docs/screenshots/board.json. To refresh: tool/screens.sh <device> <folder> [--dart-define=LANGS=en,si,ta], then python3 tool/screens_export.py <folder>, then python3 tool/screens_board.py docs/screens.html.",
+  "app": "CMC: Eco Track",
+  "icon": "assets/generated/icon.png",
+  "guide": {
+   "href": "CMC Citizen App - Standalone 1.html",
+   "label": "App design guide"
+  }
+ },
+ "sections": [
+  {
+   "name": "Getting started",
+   "about": "What a new citizen sees before Home: the splash, four welcome pages, then Log in or Create account. A new account then chooses its collection address, and the App tour follows. Signed-in citizens go straight from the splash to Home. Swiping between welcome pages gives a light haptic tick.",
+   "screens": [
+    {
+     "shot": "splash",
+     "title": "Splash.",
+     "caption": "The CMC: Eco Track logo, Colombo Municipal Council and the skyline drawing, with loading dots. It moves on by itself after 5 seconds and stays white in dark mode.",
+     "route": "/splash"
+    },
+    {
+     "shot": "intro-1",
+     "title": "Welcome page 1 of 4.",
+     "caption": "“See your truck live”: follow the waste truck on the map and know when it will reach your road. Swipe to the next page, tap a dot, or Skip.",
+     "route": "/onboarding"
+    },
+    {
+     "shot": "intro-2",
+     "title": "Welcome page 2 of 4.",
+     "caption": "“Know your collection days”: organic, recyclables and residual, your week in one place, with holiday changes."
+    },
+    {
+     "shot": "intro-3",
+     "title": "Welcome page 3 of 4.",
+     "caption": "“Get an alert before it arrives”: the app tells you when the truck is near, so your bag goes out at the right time."
+    },
+    {
+     "shot": "intro-4",
+     "title": "Welcome page 4 of 4.",
+     "caption": "“Report a problem in a minute”: a missed collection or something else, and follow the council's reply. Get started opens Log in, or Home when already signed in."
+    },
+    {
+     "shot": "login",
+     "title": "Log in.",
+     "caption": "Mobile number and password, Forgot password, Create account, or Use the demo account.",
+     "route": "/login"
+    },
+    {
+     "shot": "signup",
+     "title": "Create account.",
+     "caption": "Full name as on the NIC, mobile number, NIC number, optional email and a password of at least 8 characters.",
+     "route": "/signup"
+    }
+   ],
+   "icon": "log-in"
+  },
+  {
+   "name": "App tour",
+   "about": "The guided tour of the tabs. A new account sees it after choosing its collection address; Log in and the demo account see it on their first visit; Profile → Help and support → App tour replays it. A welcome card, then one stop per tab: the tab's page opens behind a dark veil, its button on the bar shows through a lit ring, and a card above the bar says what the page is for. Next, Back and Skip tour move through it, each with a light haptic tap; tapping the lit button is Next too, and Android back steps back. At the end you are back on the tab you started from.",
+   "screens": [
+    {
+     "shot": "apptour-welcome",
+     "title": "Welcome.",
+     "caption": "“Hi Nimal, let's show you around”: a quick look at each tab at the bottom of the screen, in under a minute. Show me around starts it; Not now ends it."
+    },
+    {
+     "shot": "apptour-home",
+     "title": "1 of 5 · Home: your day at a glance.",
+     "caption": "When your next collection is, how close the truck is, and your saved places. The bell at the top opens your alerts."
+    },
+    {
+     "shot": "apptour-track",
+     "title": "2 of 5 · Track: follow the truck live.",
+     "caption": "Watch the waste truck on the map on collection days and see when it will reach your road."
+    },
+    {
+     "shot": "apptour-schedule",
+     "title": "3 of 5 · Schedule: your collection week.",
+     "caption": "Which bag goes out on which day (organic, recyclables or residual), with holiday changes and sorting tips."
+    },
+    {
+     "shot": "apptour-report",
+     "title": "4 of 5 · Report: tell the council.",
+     "caption": "Missed collection, an overflowing bin or illegal dumping? Send a report with a photo and follow the reply."
+    },
+    {
+     "shot": "apptour-profile",
+     "title": "5 of 5 · Profile: your account and settings.",
+     "caption": "Your details, collection address, alert preferences and language. Done ends the tour; it can be taken again from Help and support."
+    }
+   ],
+   "icon": "compass"
+  },
+  {
+   "name": "Home",
+   "about": "The answer to “when is the truck coming?” first. The greeting, skyline and alerts bell stay fixed; the live card, road line, places and notices scroll under them.",
+   "screens": [
+    {
+     "shot": "home",
+     "title": "Home, live.",
+     "caption": "The collection address, the live card with the countdown, the steps On route → Near you → Here → Completed and the estimated time, then the road line: the roads before and after yours, with the truck's road and your own marked.",
+     "route": "/home"
+    },
+    {
+     "shot": "home-more",
+     "title": "Home, scrolled.",
+     "caption": "My places as cards: the address in use has a small green dot; tap another place to switch to it, hold one to edit it. Then Notices & tips.",
+     "route": "/home"
+    },
+    {
+     "shot": "reminders",
+     "title": "Alert me.",
+     "caption": "The one reminders sheet: the evening before (6, 8 or 9 PM), when the truck is near (5, 10 or 15 minutes before), when the route starts, and after the truck has been. Opens from Home, Track, Schedule, Alerts and Profile."
+    }
+   ],
+   "icon": "house"
+  },
+  {
+   "name": "Track the truck",
+   "about": "Maps are OpenStreetMap throughout, drawn with MapLibre from OpenFreeMap tiles; Mapbox is not used. The map style follows Profile → Map style.",
+   "screens": [
+    {
+     "shot": "track",
+     "title": "Track.",
+     "caption": "The truck on the map with your address pin, the 3D, zoom and camera buttons, and the trip card: the truck's road, your address, the progress steps and the estimated arrival. Tap the card to open the trip sheet.",
+     "route": "/track"
+    },
+    {
+     "shot": "track-sheet",
+     "title": "Trip sheet, half open.",
+     "caption": "Tapping the trip card grows it into this sheet over the map: live state and when it last updated, the countdown and steps, Follow truck and Notify me, and the truck itself (type, crew, truck number, plate)."
+    },
+    {
+     "shot": "track-sheet-full",
+     "title": "Trip sheet, full height.",
+     "caption": "Drag the sheet up for Roads on this trip: every road with its time, the road the truck is on and yours marked. Drag it down to close it and bring the card back; Android Back closes it too."
+    },
+    {
+     "shot": "fleet",
+     "title": "Live trucks.",
+     "caption": "Every truck on the road, in numbered groups that split as you zoom in, with the count of live trucks and trucks with no signal.",
+     "route": "/fleet"
+    }
+   ],
+   "icon": "truck"
+  },
+  {
+   "name": "Maps",
+   "icon": "map",
+   "about": "Every map in the app draws OpenStreetMap data, through MapLibre and OpenFreeMap tiles; Mapbox is not used. Profile → Map style picks the look for all of them: Automatic (light or dark with the app), Light, Dark, Streets, Outdoors or Satellite. The Track map can lean over in 3D or lie flat, and its automatic camera can follow the truck in three ways. Captured once, in English with the app in light mode, so these show in every mode and language. Streets, Outdoors and Satellite on the Track and Live trucks maps, and the flat Dark map, are left out until their map tiles show correctly.",
+   "screens": [
+    {
+     "shot": "map-light",
+     "single": true,
+     "label": "Track · Light",
+     "title": "Light: Track.",
+     "caption": "The light OpenFreeMap map (OpenStreetMap data) with 3D buildings: the look of Automatic in light mode. The truck, its route and your address pin, with the 3D, zoom, camera and north buttons.",
+     "route": "/track"
+    },
+    {
+     "shot": "fleet-light",
+     "single": true,
+     "label": "Live trucks · Light",
+     "title": "Light: Live trucks.",
+     "caption": "Every truck on the road in the same style, in numbered groups that split as you zoom in.",
+     "route": "/fleet"
+    },
+    {
+     "shot": "route-light",
+     "single": true,
+     "label": "Route · Light",
+     "title": "Light: a route.",
+     "caption": "A collection route and its stops on the flat map, in the same style.",
+     "route": "/profile/routes/RD0020"
+    },
+    {
+     "shot": "map-dark",
+     "single": true,
+     "label": "Track · Dark",
+     "title": "Dark: Track.",
+     "caption": "The dark OpenFreeMap map: the look of Automatic in dark mode, and a choice of its own. The truck, its route and your address pin, with the 3D, zoom, camera and north buttons.",
+     "route": "/track"
+    },
+    {
+     "shot": "fleet-dark",
+     "single": true,
+     "label": "Live trucks · Dark",
+     "title": "Dark: Live trucks.",
+     "caption": "Every truck on the road in the same style, in numbered groups that split as you zoom in.",
+     "route": "/fleet"
+    },
+    {
+     "shot": "route-satellite",
+     "single": true,
+     "label": "Route · Satellite",
+     "title": "Satellite: a route.",
+     "caption": "A collection route and its stops on the flat map, in the same style.",
+     "route": "/profile/routes/RD0020"
+    },
+    {
+     "shot": "map-2d",
+     "single": true,
+     "label": "Track · flat",
+     "title": "Seen from straight above.",
+     "caption": "The 3D button off: the Track map lies flat, buildings drawn flat, north up unless the camera turns it.",
+     "route": "/track"
+    },
+    {
+     "shot": "map-camera-sheet",
+     "single": true,
+     "label": "Automatic camera",
+     "title": "Automatic camera.",
+     "caption": "The camera button opens this sheet: Off (you move the map yourself), Follow truck, Drive view, or Truck and my address."
+    },
+    {
+     "shot": "map-cam-truck",
+     "single": true,
+     "label": "Camera · Follow truck",
+     "title": "Follow truck.",
+     "caption": "The camera keeps the truck in the middle of the map as it moves."
+    },
+    {
+     "shot": "map-cam-drive",
+     "single": true,
+     "label": "Camera · Drive view",
+     "title": "Drive view.",
+     "caption": "The camera rides behind the truck, tilted, and turns with it along the road."
+    },
+    {
+     "shot": "map-cam-trip",
+     "single": true,
+     "label": "Camera · Truck and my address",
+     "title": "Truck and my address.",
+     "caption": "The camera keeps both the truck and your address in view, closing in as the truck gets nearer."
+    }
+   ]
+  },
+  {
+   "name": "Schedule",
+   "about": "The week at the citizen's address, with the same skyline header as Report and Profile.",
+   "screens": [
+    {
+     "shot": "schedule",
+     "title": "Schedule.",
+     "caption": "Tips for the next collection, the month and a week strip of days (dots mark collection days), the day's collection with what goes in the bag and its live state, and holiday changes.",
+     "route": "/schedule"
+    }
+   ],
+   "icon": "calendar"
+  },
+  {
+   "name": "Report a problem",
+   "about": "Six topics, a two-step report with photo and map pin, and each report's progress from Submitted to Resolved.",
+   "screens": [
+    {
+     "shot": "report",
+     "title": "Report.",
+     "caption": "The six topics as pastel cards, then My reports with a status chip on each.",
+     "route": "/report"
+    },
+    {
+     "shot": "report-new",
+     "title": "New report, step 1 of 2.",
+     "caption": "For a missed collection: a shortcut to Track, which collection, a photo, the location pin (drag the map to move it) and what happened.",
+     "route": "/report/new?topic=missed"
+    },
+    {
+     "shot": "report-view",
+     "title": "One report.",
+     "caption": "The reference number, when it was sent, location, note and how the reply comes, then the progress: Submitted, Received by CMC, Assigned to a crew, In progress, Resolved.",
+     "route": "/report/view"
+    }
+   ],
+   "icon": "flag"
+  },
+  {
+   "name": "Alerts",
+   "about": "Opened from the bell on Home. Truck, route and report alerts in one list, and their settings.",
+   "screens": [
+    {
+     "shot": "alerts",
+     "title": "Alerts.",
+     "caption": "A summary of your reminders, then today's and earlier alerts: the truck is near, the route has started, a report was resolved. The tick marks everything read.",
+     "route": "/alerts"
+    },
+    {
+     "shot": "alert-settings",
+     "title": "Alerts & settings.",
+     "caption": "Today's alerts, your details with Log out, the collection address with Change, and each alert's switch and timing.",
+     "route": "/profile/alerts"
+    }
+   ],
+   "icon": "bell"
+  },
+  {
+   "name": "Profile",
+   "about": "The skyline header with the Edit profile button stays fixed with the picture and name; the sections scroll under them.",
+   "screens": [
+    {
+     "shot": "profile",
+     "title": "Profile.",
+     "caption": "Tap the picture to change the avatar; the pencil opens My details. Then Account, My places as a standard section (green dot = the address in use, Add a place) and Garbage collection.",
+     "route": "/profile"
+    },
+    {
+     "shot": "profile-more",
+     "title": "Profile, scrolled.",
+     "caption": "App settings: language, appearance (light, dark or the phone's), colour style, map style, the saved map, accessibility, privacy and help.",
+     "route": "/profile"
+    },
+    {
+     "shot": "avatar",
+     "title": "Choose an avatar.",
+     "caption": "25 built-in avatars, take a photo or choose one, or remove the picture."
+    },
+    {
+     "shot": "details",
+     "title": "My details.",
+     "caption": "Full name, mobile number, NIC (partly hidden) and email.",
+     "route": "/profile/details"
+    }
+   ],
+   "icon": "user"
+  },
+  {
+   "name": "Places and address",
+   "about": "My places are the citizen's collection addresses: up to 10, one in use at a time. The schedule, tracking and alerts follow the one in use.",
+   "screens": [
+    {
+     "shot": "place-new",
+     "title": "Add address.",
+     "caption": "A name (Home, Work or Other), the road by search or by this location, and the house number. The phone's location is read once and never kept.",
+     "route": "/profile/addresses/edit"
+    },
+    {
+     "shot": "address-first",
+     "title": "Choose your address (new account).",
+     "caption": "Right after Create account the app opens here, with the line “Choose your collection address first. Your collection days, the truck and your alerts follow it.” Choosing a road, the current location or a saved place closes it, and the App tour starts.",
+     "route": "/profile/address?first=1"
+    },
+    {
+     "shot": "address-search",
+     "title": "Collection address.",
+     "caption": "Search by house number and road, or use the current location; each road shows its ward.",
+     "route": "/profile/address"
+    }
+   ],
+   "icon": "map-pin"
+  },
+  {
+   "name": "Accessibility",
+   "about": "The app's own settings on top of the phone's.",
+   "screens": [
+    {
+     "shot": "accessibility",
+     "title": "Accessibility.",
+     "caption": "Text size from 80% to 150% with a live preview, bold text, wider spacing, high contrast, reduce motion, names under the bar icons, and messages that stay longer.",
+     "route": "/profile/accessibility"
+    }
+   ],
+   "icon": "accessibility"
+  },
+  {
+   "name": "Wards and routes",
+   "about": "Every ward and collection route from the CMC route data, on the map.",
+   "screens": [
+    {
+     "shot": "wards",
+     "title": "Wards & routes.",
+     "caption": "Search a road or ward. Each ward lists its routes with shift, stops and length; your ward is marked.",
+     "route": "/profile/routes"
+    },
+    {
+     "shot": "route",
+     "title": "One route.",
+     "caption": "The route and its stops on an OpenStreetMap map, the collection shift, stops, length and wards, and Make this my collection road.",
+     "route": "/profile/routes/RD0020"
+    }
+   ],
+   "icon": "route"
+  }
+ ]
+}

@@ -58,3 +58,6 @@ PROMPT.md
 /CMC stop viewer.html
 /cmc-data.js
 /reference/
+
+# Kotlin compiler cache
+android/.kotlin/
