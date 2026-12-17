@@ -6,7 +6,6 @@ import '../auth/auth_widgets.dart';
 
 import '../../config/app_config.dart';
 import '../../data/app_settings.dart';
-import '../../data/models.dart';
 import '../../data/providers.dart';
 import '../../data/stores/stores.dart';
 import '../../i18n/strings.dart';
@@ -24,7 +23,6 @@ import '../../ui/pressable.dart';
 import '../../ui/setting_row.dart';
 import '../../ui/toast.dart';
 import '../../widgets/avatar.dart';
-import '../debug/demo_controls.dart';
 import '../home/providers.dart';
 import '../home/sections/places_section.dart';
 import '../track/map_preview.dart';
@@ -90,68 +88,6 @@ class ProfileScreen extends ConsumerWidget {
       await Map3dCache.clear();
       ref.invalidate(mapCacheBytesProvider);
       toast.show(t.t('profile.row.map.cleared'));
-    }
-
-    void addSamples() {
-      final store = ref.read(reportsProvider.notifier), now = ref.read(clockProvider)();
-      final prefix = config.demo['refPrefix'] as String;
-      final first = int.parse(store.nextRef().substring(prefix.length));
-      const places = ['Ferguson Rd', 'Aluthmawatha Rd', 'St. Mary\'s Ln', 'Church Rd', 'Madampitiya Rd'];
-      store.addAll([
-        for (var i = 0; i < places.length; i++)
-          Report(
-            ref: '$prefix${first + places.length - 1 - i}',
-            topicId: config.topics[i % config.topics.length].id,
-            place: places[i],
-            createdAt: now.subtract(Duration(days: i, hours: i * 3)),
-            status: i % config.reportSteps.length,
-          ),
-      ]);
-      toast.show(t.t('profile.dev.added'));
-    }
-
-    // Sample citizens from demo.json: each one a different person, ward and road.
-    Future<void> pickSampleProfile() async {
-      final samples = [
-        for (final j in (config.demo['sampleProfiles'] as List? ?? const []))
-          Profile.fromJson(j as Map<String, dynamic>),
-      ];
-      // Road and ward names for each line; the route index is already loaded, so this is instant.
-      final repo = ref.read(routesRepositoryProvider);
-      final wards = {for (final w in await repo.wards()) w.code: w.name};
-      final roads = {for (final p in samples) p.roadId: (await repo.route(p.roadId))?.name ?? ''};
-      if (!context.mounted) return;
-      final picked = await showAppSheet<Profile>(
-        context,
-        title: t.t('profile.dev.profiles'),
-        builder: (context) => Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final p in samples)
-              SheetRow(
-                title: p.name,
-                subtitle: '${p.houseNo} ${roads[p.roadId]} · ${wards[p.wardCode] ?? p.wardCode}',
-                icon: 'user',
-                selected: p.name == profile.name && p.roadId == profile.roadId,
-                onTap: () => Navigator.of(context).pop(p),
-              ),
-          ],
-        ),
-      );
-      if (picked == null) return;
-      ref.read(profileProvider.notifier).load(picked);
-      toast.show(t.t('profile.dev.profiles.done', {'name': picked.name}));
-    }
-
-    Future<void> deleteReports() async {
-      final ok = await showConfirm(
-        context,
-        title: t.t('profile.dev.delete.ask', {'n': reports.length}),
-        body: t.t('profile.dev.delete.body'),
-        confirm: t.t('action.delete'),
-        cancel: t.t('action.cancel'),
-      );
-      if (ok) ref.read(reportsProvider.notifier).clear();
     }
 
     List<Widget> section(String titleKey, List<Widget> rows) => [
@@ -220,6 +156,13 @@ class ProfileScreen extends ConsumerWidget {
                   AppText(profile.phone, style: AppType.rowValue, color: AppColors.muted, maxLines: 1),
                 ],
               ),
+            ),
+            const SizedBox(width: AppSpace.s12),
+            // Log out, at the right of the citizen's picture and name.
+            CircleButton(
+              onTap: () => logOut(context, ref),
+              label: context.t('profile.signOut'),
+              child: const AppIcon('signOut'),
             ),
           ],
         ),
@@ -392,59 +335,17 @@ class ProfileScreen extends ConsumerWidget {
               ),
             ),
           ]),
-          if (demoControls) ...[
+          // Every developer option, the collection state among them, is on its own page.
+          if (demoControls)
             ...section('profile.dev', [
               SettingRow(
-                icon: 'database',
-                title: context.t('profile.dev.add'),
-                subtitle: context.t('profile.dev.add.sub'),
-                onTap: addSamples,
-              ),
-              SettingRow(
-                icon: 'users',
-                title: context.t('profile.dev.profiles'),
-                subtitle: context.t('profile.dev.profiles.sub'),
-                onTap: pickSampleProfile,
-              ),
-              SettingRow(
-                icon: 'trash',
-                title: context.t('profile.dev.delete'),
-                subtitle: context.t('profile.dev.delete.sub', {'n': reports.length}),
-                enabled: reports.isNotEmpty,
-                onTap: deleteReports,
-              ),
-              SettingRow(
-                icon: 'refresh',
-                title: context.t('profile.dev.tour'),
-                subtitle: context.t('profile.dev.tour.sub'),
-                onTap: () => context.push('/onboarding'),
+                icon: 'sliders',
+                title: context.t('dev.title'),
+                subtitle: context.t('profile.row.dev.sub'),
+                onTap: () => context.push('/profile/developer'),
               ),
             ]),
-            const SizedBox(height: AppSpace.cardGap),
-            const DemoControls(),
-          ],
           const SizedBox(height: AppSpace.s26),
-          Center(
-            child: Pressable(
-              onTap: () => logOut(context, ref),
-              semanticLabel: context.t('profile.signOut'),
-              child: Container(
-                constraints: const BoxConstraints(minWidth: 160, minHeight: 42),
-                padding: const EdgeInsets.symmetric(horizontal: AppSpace.s20),
-                decoration: BoxDecoration(color: AppColors.glass, borderRadius: BorderRadius.circular(AppRadius.pill)),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const AppIcon('signOut', size: 18),
-                    const SizedBox(width: AppSpace.s8),
-                    AppText(context.t('profile.signOut'), style: AppType.button),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: AppSpace.s12),
           AppText(
             context.t('profile.version'),
             style: AppType.caption,

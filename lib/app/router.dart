@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../config/app_config.dart' show TabSpec;
+import '../data/live_trip.dart';
 import '../data/providers.dart';
 import '../data/stores/stores.dart' show Session, sessionProvider;
 import '../features/alerts/alerts_screen.dart';
@@ -10,9 +11,10 @@ import '../features/auth/login_screen.dart';
 import '../features/auth/onboarding_screen.dart';
 import '../features/auth/signup_screen.dart';
 import '../features/auth/splash_screen.dart';
+import '../features/debug/developer_screen.dart';
 import '../features/debug/gallery_screen.dart';
 import '../features/home/home_screen.dart';
-import '../features/home/providers.dart' show collectionStatusProvider;
+import '../features/home/providers.dart' show collectionStatusProvider, liveTripSyncProvider;
 import '../features/home/status.dart' show CollectionState;
 import '../features/profile/accessibility_screen.dart';
 import '../features/profile/address_form_screen.dart';
@@ -136,6 +138,11 @@ GoRouter buildRouter(Session Function() session) => GoRouter(
                           _screen(state, AddressFormScreen(id: state.uri.queryParameters['id'])),
                     ),
                     GoRoute(
+                      path: 'developer',
+                      parentNavigatorKey: rootKey,
+                      pageBuilder: (context, state) => _screen(state, const DeveloperScreen()),
+                    ),
+                    GoRoute(
                       path: 'gallery',
                       parentNavigatorKey: rootKey,
                       pageBuilder: (context, state) => _screen(state, const GalleryScreen()),
@@ -231,6 +238,9 @@ bool _askedNotifications = false;
 /// Whether this run of the app has opened the address screen for a new account yet.
 bool _askedAddress = false;
 
+/// Whether taps on notifications (alerts, the live trip card) open their screen yet.
+bool _notificationTaps = false;
+
 /// One key per tab id on the navigation bar's items, so the app tour can find them.
 final _tabKeys = <String, GlobalKey>{};
 GlobalKey _tabKey(String id) => _tabKeys.putIfAbsent(id, () => GlobalKey(debugLabel: 'tab:$id'));
@@ -242,6 +252,19 @@ class TabShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // The live trip card on the lock screen follows today's collection while the app is signed in.
+    ref.watch(liveTripSyncProvider);
+    // A tapped alert or card opens its screen: Track, Home or the schedule.
+    if (!_notificationTaps) {
+      _notificationTaps = true;
+      void go(String route) {
+        final ctx = rootKey.currentContext;
+        if (ctx != null) GoRouter.of(ctx).go(route);
+      }
+
+      ref.read(reminderSchedulerProvider).onOpen(go);
+      ref.read(liveTripNotifierProvider).onOpen(go);
+    }
     // Once the citizen is in the app (signed in, on the tabs), ask for notification access, so
     // truck and collection alerts can reach them. Android asks again on a later run while it is
     // still undecided, and stays quiet once it is refused for good; already allowed, nothing shows.

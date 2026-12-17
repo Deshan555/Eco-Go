@@ -5,7 +5,8 @@
 // which are platform views, are in the picture too). Run it with tool/screens.sh.
 import 'package:dumpster/app/router.dart' show rootKey;
 import 'package:dumpster/data/app_settings.dart';
-import 'package:dumpster/data/providers.dart' show prefsProvider;
+import 'package:dumpster/data/providers.dart' show prefsProvider, simSettingsProvider;
+import 'package:dumpster/data/simulated_truck_source.dart' show SimScenario;
 import 'package:dumpster/features/auth/onboarding_screen.dart' show onboardingPages;
 import 'package:dumpster/data/stores/stores.dart';
 import 'package:dumpster/features/profile/picture_sheet.dart';
@@ -164,6 +165,7 @@ void main() {
         if (placeId.isNotEmpty) await page('/profile/addresses/edit?id=$placeId', 'place-edit');
         await page('/profile/details', 'details');
         await page('/profile/accessibility', 'accessibility');
+        await page('/profile/developer', 'developer');
         await page('/profile/alerts', 'alert-settings');
         await page('/profile/routes', 'wards', settle: 5000);
         await page('/profile/routes/RD0020?ward=ALM', 'route', settle: 5000);
@@ -244,6 +246,24 @@ void main() {
             }
             semantics.dispose();
           }
+        }
+
+        // The live trip card in the notification shade and on the lock screen (English, light, once):
+        // the truck is on its way in the demo, so the card is up while the app is signed in.
+        if (!dark && lang == 'en' && (want('notif-shade') || want('notif-lock'))) {
+          await go('/home');
+          // A fresh demo trip with the truck on its way, so there is a card whatever the time of day.
+          final sim = container.read(simSettingsProvider);
+          container
+              .read(simSettingsProvider.notifier)
+              .set(sim.copyWith(scenario: SimScenario.approaching, stale: false, run: sim.run + 1));
+          await wait(20000); // the card appears and follows the truck
+          // ignore: avoid_print
+          if (want('notif-shade')) print('SHADE:$theme-notif-shade');
+          await wait(7000);
+          // ignore: avoid_print
+          if (want('notif-lock')) print('LOCK:$theme-notif-lock');
+          await wait(9000);
         }
 
         if (want('reminders')) {

@@ -57,12 +57,9 @@ class AppScaffold extends StatelessWidget {
     if (below == null) return header;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      // The gap clears the skyline, which hangs below the title.
-      children: [
-        header,
-        const SizedBox(height: AppSpace.s12 + AppSpace.headerGap),
-        below!,
-      ],
+      // A small gap: [below] is part of the header. The skyline hangs 12 px below the title on the
+      // right, where [below]'s content starts lower (Profile's picture row is 88 px tall).
+      children: [header, const SizedBox(height: AppSpace.s4), below!],
     );
   }
 }
