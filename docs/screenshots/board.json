@@ -1,13 +1,13 @@
 {
  "meta": {
   "title": "CMC: Eco Track — every screen, in three languages, light and dark",
-  "subtitle": "Citizen app · Captured on a Samsung Galaxy S20 · Android 13 · 16 Dec 2026",
+  "subtitle": "Citizen app · Captured on a Samsung Galaxy S20 · Android 13 · 16–17 Dec 2026",
   "about": "Every screen of the CMC: Eco Track citizen app, captured on a real phone from the latest build in English, Sinhala and Tamil, each in light and dark mode. Use the switches at the top to pick the language and the mode. Status and navigation bars are the phone's own. The data is the app's sample data on this phone. Tap any screen to see it large; use ← and → to step through. The notes beside each screen are in English.",
   "facts": [
    "{icon:smartphone}<b>Device</b> Samsung Galaxy S20 5G (SM-G981N)",
    "{icon:smartphone}<b>Android</b> 13",
    "{icon:languages}<b>Languages</b> English · සිංහල · தமிழ்",
-   "{icon:package}<b>Build</b> debug, 16 Dec 2026",
+   "{icon:package}<b>Build</b> debug, 16–17 Dec 2026",
    "{icon:map}<b>Maps</b> OpenStreetMap (OpenFreeMap tiles)",
    "{icon:type}<b>Font</b> Poppins"
   ],
@@ -27,7 +27,7 @@
     {
      "shot": "splash",
      "title": "Splash.",
-     "caption": "The CMC: Eco Track logo, Colombo Municipal Council and the skyline drawing, with loading dots. It moves on by itself after 5 seconds and stays white in dark mode.",
+     "caption": "The CMC: Eco Track logo, Colombo Municipal Council and the tagline over soft green washes, with thin collection-route lines, stops, faint rings and a dot grid kept to the edges; the Colombo skyline and loading dots below. The routes draw themselves as it opens, then hold still. It moves on by itself after 5 seconds.",
      "route": "/splash"
     },
     {
@@ -316,8 +316,8 @@
     },
     {
      "shot": "profile-more",
-     "title": "Profile, scrolled.",
-     "caption": "App settings: language, appearance (light, dark or the phone's), colour style, map style, the saved map, accessibility, privacy and help.",
+     "title": "Profile, scrolled to the end.",
+     "caption": "The rest of the App settings (font, map style, the saved map, accessibility, privacy and help), then, in demo builds, Developer options: a single row that opens Developer tools. The app version closes the page; Log out is the button beside the name.",
      "route": "/profile"
     },
     {
@@ -330,6 +330,12 @@
      "title": "My details.",
      "caption": "Full name, mobile number, NIC (partly hidden) and email.",
      "route": "/profile/details"
+    },
+    {
+     "shot": "developer",
+     "title": "Developer tools.",
+     "caption": "Demo builds only: every developer option on one page. Collection state: the simulated scenario (Approaching, Scheduled, Passed, Delayed, No collection), No live signal, Fast forward and Restart trip. Sample data: add sample reports, switch to a sample profile, delete all reports. Screens: replay the tour, open the design gallery.",
+     "route": "/profile/developer"
     }
    ],
    "icon": "user"
