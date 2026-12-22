@@ -8,7 +8,9 @@ import '../../lib_util/format.dart';
 import '../../theme/tokens.dart';
 import '../../theme/type.dart';
 import '../../ui/app_chip.dart';
+import '../../ui/app_icon.dart';
 import '../../ui/app_text.dart';
+import '../../ui/controls.dart';
 import '../../ui/states.dart';
 import '../../widgets/cards.dart';
 import '../../widgets/skyline_backdrop.dart';
@@ -17,6 +19,7 @@ import '../home/providers.dart';
 import 'day_card.dart';
 import 'providers.dart';
 import 'schedule_tips.dart';
+import '../../data/stores/stores.dart';
 import '../../ui/motion.dart';
 
 class ScheduleScreen extends ConsumerWidget {
@@ -26,11 +29,21 @@ class ScheduleScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final today = ref.watch(todayProvider);
     final selected = ref.watch(selectedDayProvider) ?? today;
-    final week = ref.watch(weekPlanProvider(mondayOf(selected)));
+    final month = DateTime(selected.year, selected.month);
+    // The week, or the whole month when the citizen chose that in Profile.
+    final monthly = ref.watch(settingsProvider.select((s) => s.monthSchedule));
+    final weeks = monthly
+        ? ref.watch(monthPlanProvider(month))
+        : ref.watch(weekPlanProvider(mondayOf(selected))).whenData((w) => [w]);
     final ward = ref.watch(userWardProvider).value;
     final address = ref.watch(addressLineProvider);
     final change = ref.watch(holidayChangesProvider).value?.firstOrNull;
-    void pick(DateTime d) => ref.read(selectedDayProvider.notifier).select(d);
+    void pick(DateTime? d) => ref.read(selectedDayProvider.notifier).select(d);
+    // Another month opens on its first day, this one on today.
+    void turn(int by) {
+      final to = DateTime(month.year, month.month + by);
+      pick(to.year == today.year && to.month == today.month ? null : to);
+    }
 
     // The same header as Home, and like Home it stays put while the rest scrolls under it.
     return Column(
@@ -63,51 +76,84 @@ class ScheduleScreen extends ConsumerWidget {
                 ),
                 sliver: SliverList.list(
                   children: staggered(start: 1, [
-                    // Tips from the user's own schedule: the next collection, this week, what goes
-                    // in the bag. They scroll with the page.
-                    const ScheduleTips(),
-                    const SizedBox(height: AppSpace.s20),
-                    // Then the dates: the month, the week, and a strip of its days to pick one.
-                    Row(
-                      children: [
-                        Expanded(child: AppText(formatMonth(selected), style: AppType.sectionTitle)),
-                        StatusChip(label: formatWeekRange(mondayOf(selected))),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpace.s12),
-                    if (week.hasError)
-                      ErrorState(
-                        title: context.t('state.error.title'),
-                        body: context.t('state.error.body'),
-                        retryLabel: context.t('state.retry'),
-                        onRetry: () => ref.invalidate(weekPlanProvider),
-                      )
-                    else if (!week.hasValue) ...[
-                      const Skeleton(height: 84),
-                      const SizedBox(height: AppSpace.cardGap),
-                      const Skeleton(height: 200),
-                    ] else ...[
-                      WeekStrip(days: week.value!, today: today, selected: selected, onSelect: pick),
-                      const SizedBox(height: AppSpace.cardGap),
-                      // The selected day's card, then the holiday notice.
-                      FluidSwitcher(
-                        child: DayCard(
-                          key: ValueKey(selected),
-                          day: week.value!.firstWhere((d) => sameDay(d.date, selected)),
-                          today: today,
-                        ),
+                    ...[
+                      // Tips from the user's own schedule: the next collection, this week, what goes
+                      // in the bag. They scroll with the page.
+                      const ScheduleTips(),
+                      const SizedBox(height: AppSpace.s20),
+                      // Then the dates: the month, the week and a strip of its days to pick one; or, by choice,
+                      // all the month's days, with arrows to the months beside it.
+                      Row(
+                        children: [
+                          Expanded(child: AppText(formatMonth(selected), style: AppType.sectionTitle)),
+                          if (!monthly) StatusChip(label: formatWeekRange(mondayOf(selected))),
+                          if (monthly)
+                            for (final (icon, key, by) in const [
+                              ('back', 'schedule.month.prev', -1),
+                              ('forward', 'schedule.month.next', 1),
+                            ])
+                              CircleButton(
+                                label: context.t(key),
+                                onTap: () => turn(by),
+                                color: AppColors.surface,
+                                size: 36,
+                                child: AppIcon(icon, size: 18),
+                              ),
+                        ],
                       ),
-                      if (change != null) ...[
+                      const SizedBox(height: AppSpace.s12),
+                      if (weeks.hasError)
+                        ErrorState(
+                          title: context.t('state.error.title'),
+                          body: context.t('state.error.body'),
+                          retryLabel: context.t('state.retry'),
+                          onRetry: () => ref
+                            ..invalidate(weekPlanProvider)
+                            ..invalidate(monthPlanProvider),
+                        )
+                      else if (!weeks.hasValue) ...[
+                        Skeleton(height: monthly ? 300 : 84),
                         const SizedBox(height: AppSpace.cardGap),
-                        NoticeCard(
-                          icon: 'calendar',
-                          title: context.t('schedule.holiday'),
-                          body: context.t('schedule.holiday.body', {
-                            'category': context.t(categories[change.category]!.labelKey),
-                            'from': formatDayShort(change.date),
-                            'to': formatDayShort(change.movedTo),
-                          }),
+                        const Skeleton(height: 200),
+                      ] else ...[
+                        if (!monthly) ...[
+                          WeekStrip(days: weeks.value!.first, today: today, selected: selected, onSelect: pick),
+                          const SizedBox(height: AppSpace.cardGap),
+                        ] else ...[
+                          FluidSwitcher(
+                            child: MonthGrid(
+                              key: ValueKey(month),
+                              month: month,
+                              weeks: weeks.value!,
+                              today: today,
+                              selected: selected,
+                              onSelect: pick,
+                            ),
+                          ),
+                          const SizedBox(height: AppSpace.s12),
+                          const CategoryLegend(),
+                          const SizedBox(height: AppSpace.s14),
+                        ],
+                        // The selected day's card, then the holiday notice.
+                        FluidSwitcher(
+                          child: DayCard(
+                            key: ValueKey(selected),
+                            day: weeks.value!.expand((w) => w).firstWhere((d) => sameDay(d.date, selected)),
+                            today: today,
+                          ),
                         ),
+                        if (change != null) ...[
+                          const SizedBox(height: AppSpace.cardGap),
+                          NoticeCard(
+                            icon: 'calendar',
+                            title: context.t('schedule.holiday'),
+                            body: context.t('schedule.holiday.body', {
+                              'category': context.t(categories[change.category]!.labelKey),
+                              'from': formatDayShort(change.date),
+                              'to': formatDayShort(change.movedTo),
+                            }),
+                          ),
+                        ],
                       ],
                     ],
                   ]),

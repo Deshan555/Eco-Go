@@ -36,6 +36,64 @@ class WeekStrip extends StatelessWidget {
   );
 }
 
+/// A whole month in the same capsules, a week to a row under the names of the days. The days of the
+/// months beside it are left empty.
+class MonthGrid extends StatelessWidget {
+  const MonthGrid({
+    super.key,
+    required this.month,
+    required this.weeks,
+    required this.today,
+    required this.selected,
+    required this.onSelect,
+  });
+  final DateTime month; // any day in it
+  final List<List<DayPlan>> weeks; // full weeks, Monday to Sunday
+  final DateTime today, selected;
+  final ValueChanged<DateTime> onSelect;
+
+  Widget _row(List<Widget> cells) => Row(
+    children: [
+      for (final (i, c) in cells.indexed) ...[if (i > 0) const SizedBox(width: 6), Expanded(child: c)],
+    ],
+  );
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      // Each day says its own name to screen readers.
+      ExcludeSemantics(
+        child: _row([
+          for (final d in weeks.first)
+            AppText(
+              formatWeekday(d.date),
+              style: AppType.caption,
+              color: AppColors.muted,
+              maxLines: 1,
+              align: TextAlign.center,
+            ),
+        ]),
+      ),
+      for (final week in weeks) ...[
+        const SizedBox(height: 6),
+        _row([
+          for (final d in week)
+            d.date.month != month.month
+                ? const SizedBox()
+                : _DayCell(
+                    day: d,
+                    isToday: sameDay(d.date, today),
+                    past: d.date.isBefore(today),
+                    filled: sameDay(d.date, selected),
+                    showWeekday: false,
+                    onTap: () => onSelect(d.date),
+                  ),
+        ]),
+      ],
+    ],
+  );
+}
+
 class _DayCell extends StatelessWidget {
   const _DayCell({
     required this.day,
@@ -43,9 +101,11 @@ class _DayCell extends StatelessWidget {
     required this.past,
     required this.filled,
     required this.onTap,
+    this.showWeekday = true,
   });
   final DayPlan day;
   final bool isToday, past, filled;
+  final bool showWeekday; // false in a month, which names the days once at the top
   final VoidCallback onTap;
 
   @override
@@ -64,7 +124,7 @@ class _DayCell extends StatelessWidget {
       child: AnimatedContainer(
         duration: AppMotion.base,
         curve: AppMotion.curve,
-        padding: const EdgeInsets.symmetric(vertical: AppSpace.s12),
+        padding: EdgeInsets.symmetric(vertical: showWeekday ? AppSpace.s12 : AppSpace.s8),
         decoration: BoxDecoration(
           color: filled
               ? AppColors.ink
@@ -75,22 +135,26 @@ class _DayCell extends StatelessWidget {
         ),
         child: Column(
           children: [
-            AppText(
-              formatWeekday(day.date),
-              style: AppType.caption,
-              color: filled ? AppColors.onInk : AppColors.muted,
-              maxLines: 1,
-            ),
-            const SizedBox(height: AppSpace.s4),
+            if (showWeekday) ...[
+              AppText(
+                formatWeekday(day.date),
+                style: AppType.caption,
+                color: filled ? AppColors.onInk : AppColors.muted,
+                maxLines: 1,
+              ),
+              const SizedBox(height: AppSpace.s4),
+            ],
             AppText('${day.date.day}', style: AppType.button, color: fg, maxLines: 1),
-            const SizedBox(height: 6),
+            SizedBox(height: showWeekday ? 6 : 2),
             AnimatedContainer(
               duration: AppMotion.base,
               width: 8,
               height: 8,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: cat == null ? AppColors.transparent : (filled ? AppColors.onInk : cat.dot),
+                color: cat == null
+                    ? AppColors.transparent
+                    : (filled ? Color.lerp(cat.dot, AppColors.onInk, 0.45) : cat.dot),
               ),
             ),
           ],
@@ -114,7 +178,9 @@ class CategoryLegend extends StatelessWidget {
           children: [
             CategoryDot(color: c.dot),
             const SizedBox(width: 5),
-            AppText(context.t(c.labelKey), style: AppType.caption, color: AppColors.muted),
+            Flexible(
+              child: AppText(context.t(c.labelKey), style: AppType.caption, color: AppColors.muted),
+            ),
           ],
         ),
     ],

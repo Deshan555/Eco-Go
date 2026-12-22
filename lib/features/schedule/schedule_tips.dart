@@ -11,6 +11,7 @@ import '../../lib_util/format.dart';
 import '../../ui/states.dart';
 import '../home/providers.dart';
 import '../home/sections/tips_section.dart';
+import 'simple_schedule.dart' show scheduleDecoOpacity;
 
 DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
@@ -47,6 +48,7 @@ class ScheduleTips extends ConsumerWidget {
     final shown = {for (final c in own) c.text};
     return TipSlider(
       large: true,
+      artOpacity: scheduleDecoOpacity,
       cards: [
         ...own,
         for (final i in tipsForDay(now, tips.length, dailyTips))

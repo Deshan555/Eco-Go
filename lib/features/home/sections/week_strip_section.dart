@@ -12,7 +12,7 @@ import '../../../widgets/week_strip.dart';
 import '../../schedule/providers.dart';
 import '../providers.dart';
 
-/// "This week": tap a day to open Schedule on that day.
+/// "This week", with the same day capsules as Schedule: tap a day to open Schedule on that day.
 class WeekStripSection extends ConsumerWidget {
   const WeekStripSection({super.key});
 
@@ -38,12 +38,23 @@ class WeekStripSection extends ConsumerWidget {
                   child: AppText(context.t('home.week'), style: AppType.sectionTitle, color: AppColors.ink),
                 ),
               ),
-              Pressable(
-                onTap: () => open(null),
-                child: SizedBox(
-                  height: kHit,
-                  child: Center(
-                    child: AppText(context.t('home.fullSchedule'), style: AppType.rowValue, color: AppColors.ink),
+              const SizedBox(width: AppSpace.s12),
+              // Wraps where the text is large or the language long, instead of running off the side.
+              Expanded(
+                child: Pressable(
+                  onTap: () => open(null),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: kHit),
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      heightFactor: 1,
+                      child: AppText(
+                        context.t('home.fullSchedule'),
+                        style: AppType.rowValue,
+                        color: AppColors.muted,
+                        align: TextAlign.end,
+                      ),
+                    ),
                   ),
                 ),
               ),

@@ -28,6 +28,16 @@ final weekPlanProvider = FutureProvider.family<List<DayPlan>, DateTime>((ref, an
   return ref.watch(scheduleRepositoryProvider).week(ward, anyDay);
 });
 
+/// The month of [anyDay] in full weeks, Monday to Sunday: the first and last hold days of the months beside it.
+final monthPlanProvider = FutureProvider.family<List<List<DayPlan>>, DateTime>((ref, anyDay) async {
+  final ward = ref.watch(profileProvider.select((p) => p.wardCode));
+  final repo = ref.watch(scheduleRepositoryProvider);
+  final first = DateTime(anyDay.year, anyDay.month), next = DateTime(anyDay.year, anyDay.month + 1);
+  return [
+    for (var d = mondayOf(first); d.isBefore(next); d = DateTime(d.year, d.month, d.day + 7)) await repo.week(ward, d),
+  ];
+});
+
 final todayPlanProvider = FutureProvider<DayPlan>((ref) {
   final ward = ref.watch(profileProvider.select((p) => p.wardCode));
   return ref.watch(scheduleRepositoryProvider).day(ward, ref.watch(todayProvider));

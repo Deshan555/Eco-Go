@@ -64,6 +64,7 @@ class AppSettings {
     this.longToasts = false,
     this.haptics = false,
     this.devBubble = false,
+    this.monthSchedule = false,
   });
 
   final Appearance appearance;
@@ -74,6 +75,7 @@ class AppSettings {
   final AutoCamera autoCamera;
   final double textScale; // one of [textScales]
   final bool boldText, wideSpacing, highContrast, reduceMotion, navLabels, longToasts, haptics;
+  final bool monthSchedule; // Schedule shows the whole month instead of the week
   final bool devBubble; // the developer circle over every screen (demo builds)
 
   static const textScales = [0.8, 0.9, 1.0, 1.25, 1.5];
@@ -94,6 +96,7 @@ class AppSettings {
     bool? longToasts,
     bool? haptics,
     bool? devBubble,
+    bool? monthSchedule,
   }) => AppSettings(
     appearance: appearance ?? this.appearance,
     colourStyle: colourStyle ?? this.colourStyle,
@@ -110,6 +113,7 @@ class AppSettings {
     longToasts: longToasts ?? this.longToasts,
     haptics: haptics ?? this.haptics,
     devBubble: devBubble ?? this.devBubble,
+    monthSchedule: monthSchedule ?? this.monthSchedule,
   );
 
   static T _pick<T extends Enum>(List<T> values, Object? name, T fallback) =>
@@ -133,6 +137,7 @@ class AppSettings {
       longToasts: j['longToasts'] == true,
       haptics: j['haptics'] == true,
       devBubble: j['devBubble'] == true,
+      monthSchedule: j['monthSchedule'] == true,
     );
   }
 
@@ -152,6 +157,7 @@ class AppSettings {
     'longToasts': longToasts,
     'haptics': haptics,
     'devBubble': devBubble,
+    'monthSchedule': monthSchedule,
   };
 }
 

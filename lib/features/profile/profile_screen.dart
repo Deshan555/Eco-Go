@@ -27,6 +27,7 @@ import '../home/providers.dart';
 import '../home/sections/places_section.dart';
 import '../track/map_preview.dart';
 import '../track/route_map.dart';
+import '../schedule/providers.dart';
 import 'picture_sheet.dart';
 
 /// Names of the choices shown as a row's value and in its sheet.
@@ -196,6 +197,16 @@ class ProfileScreen extends ConsumerWidget {
               on: address.isNotEmpty && reminders.isOn('near'),
               enabled: address.isNotEmpty,
               onTap: () => ref.read(remindersProvider.notifier).save(reminders.toggle('near')),
+            ),
+            SettingRow(
+              icon: 'calendar',
+              title: context.t('profile.row.month'),
+              subtitle: context.t('profile.row.month.sub'),
+              on: settings.monthSchedule,
+              onTap: () {
+                ref.read(selectedDayProvider.notifier).select(null); // Schedule starts from today again
+                set(settings.copyWith(monthSchedule: !settings.monthSchedule));
+              },
             ),
             SettingRow(
               icon: 'route',

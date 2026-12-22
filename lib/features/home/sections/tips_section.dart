@@ -102,7 +102,8 @@ class _TodaysTips extends ConsumerWidget {
 /// along the card's bottom show which one is up. [large] cards are taller, with bigger text and
 /// picture and no icon before the title: the lead card at the top of a page.
 class TipSlider extends StatefulWidget {
-  const TipSlider({super.key, required this.cards, this.large = false});
+  const TipSlider({super.key, required this.cards, this.large = false, this.artOpacity = tipArtOpacity});
+  final double artOpacity; // how strongly each card's picture shows
   final List<TipCardData> cards;
   final bool large;
   @override
@@ -156,7 +157,7 @@ class _TipSliderState extends State<TipSlider> {
     final today = widget.cards;
     if (today.isEmpty) return const SizedBox.shrink();
     final large = widget.large;
-    if (today.length == 1) return _TipCard(today.single, dots: false, large: large);
+    if (today.length == 1) return _TipCard(today.single, dots: false, large: large, artOpacity: widget.artOpacity);
     final shown = _page % today.length;
     return Stack(
       clipBehavior: Clip.none,
@@ -168,7 +169,7 @@ class _TipSliderState extends State<TipSlider> {
             maintainSize: true,
             maintainAnimation: true,
             maintainState: true,
-            child: _TipCard(tip, large: large),
+            child: _TipCard(tip, large: large, artOpacity: widget.artOpacity),
           ),
         // Wider than the card by the gap on each side, so the cards are full width at rest and
         // a gap shows between them only while one slides.
@@ -186,7 +187,7 @@ class _TipSliderState extends State<TipSlider> {
             },
             itemBuilder: (context, page) => Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpace.s6),
-              child: _TipCard(today[page % today.length], large: large),
+              child: _TipCard(today[page % today.length], large: large, artOpacity: widget.artOpacity),
             ),
           ),
         ),
@@ -221,13 +222,16 @@ class _TipSliderState extends State<TipSlider> {
   }
 }
 
+/// A background touch: the text over the picture stays easy to read.
+const tipArtOpacity = 0.16;
+
 class _TipCard extends StatelessWidget {
-  const _TipCard(this.tip, {this.dots = true, this.large = false});
+  const _TipCard(this.tip, {this.dots = true, this.large = false, this.artOpacity = tipArtOpacity});
+  final double artOpacity;
   final TipCardData tip;
   final bool dots; // leave room along the bottom for the slider's dots
   final bool large; // see [TipSlider.large]
 
-  static const _artOpacity = 0.16; // a background touch: the text over it stays easy to read
   Size get _artSize => large ? const Size(132, 108) : const Size(96, 78);
   static const _largeMinHeight = 150.0;
 
@@ -263,7 +267,7 @@ class _TipCard extends StatelessWidget {
           bottom: -12,
           child: ExcludeSemantics(
             child: Opacity(
-              opacity: _artOpacity,
+              opacity: artOpacity,
               child: Image.asset(tip.art, width: _artSize.width, height: _artSize.height, fit: BoxFit.contain),
             ),
           ),

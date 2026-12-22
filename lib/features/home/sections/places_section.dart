@@ -100,11 +100,22 @@ class PlacesSection extends ConsumerWidget {
                 child: Semantics(header: true, child: AppText(context.t('home.places'), style: AppType.sectionTitle)),
               ),
               if (canAdd)
-                Pressable(
-                  onTap: add,
-                  child: SizedBox(
-                    height: kHit,
-                    child: Center(child: AppText(context.t('home.places.add'), style: AppType.rowValue)),
+                Expanded(
+                  child: Pressable(
+                    onTap: add,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: kHit),
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        heightFactor: 1,
+                        child: AppText(
+                          context.t('home.places.add'),
+                          style: AppType.rowValue,
+                          color: AppColors.muted,
+                          align: TextAlign.end,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
             ],

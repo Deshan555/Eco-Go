@@ -16,6 +16,7 @@ import '../../ui/controls.dart';
 import '../home/providers.dart';
 import '../home/sections/tips_section.dart' show TipArt;
 import '../home/status.dart';
+import 'simple_schedule.dart' show binPicture, scheduleDecoOpacity;
 import '../reminders/reminders_sheet.dart';
 
 /// The selected day, on a card like the tips card above it: what is collected as the title with its
@@ -43,6 +44,7 @@ class DayCard extends ConsumerWidget {
       }),
       CollectionState.approaching => context.t('schedule.status.approaching'),
       CollectionState.delayed => context.t(homeStates[CollectionState.delayed]!.chipKey),
+      CollectionState.cancelled => context.t(homeStates[CollectionState.cancelled]!.chipKey),
       CollectionState.scheduled => context.t(homeStates[CollectionState.scheduled]!.chipKey),
       _ => isToday ? context.t('schedule.today') : null,
     };
@@ -55,7 +57,7 @@ class DayCard extends ConsumerWidget {
     // The actions: none on a past day; the reminders bell from today on; Track only on today's
     // collection, while there is a truck to follow.
     final showBell = !past;
-    final showTrack = isToday && cat != null;
+    final showTrack = isToday && cat != null && (status?.state.truckOut ?? true);
 
     final sub = cat == null
         ? (next == null
@@ -66,7 +68,7 @@ class DayCard extends ConsumerWidget {
                 }))
         : [context.t(cat.whatKey), if (day.movedHere) context.t('schedule.movedHere')].join(' ');
 
-    final bin = _binOf(day.category);
+    final bin = day.category == null ? null : binPicture(day.category!);
     final title = Semantics(
       header: true,
       child: AppText(context.t(cat?.labelKey ?? 'schedule.none.title'), style: AppType.sectionTitle, maxLines: 1),
@@ -102,7 +104,7 @@ class DayCard extends ConsumerWidget {
               bottom: -12,
               child: ExcludeSemantics(
                 child: Opacity(
-                  opacity: 0.2,
+                  opacity: scheduleDecoOpacity,
                   child: Image.asset(bin, width: _binSize, height: _binSize, fit: BoxFit.contain),
                 ),
               ),
@@ -114,7 +116,7 @@ class DayCard extends ConsumerWidget {
               bottom: -12,
               child: ExcludeSemantics(
                 child: Opacity(
-                  opacity: 0.16,
+                  opacity: scheduleDecoOpacity,
                   child: Image.asset(TipArt.calendar, width: 132, height: 108, fit: BoxFit.contain),
                 ),
               ),
@@ -127,7 +129,14 @@ class DayCard extends ConsumerWidget {
                 Row(
                   children: [
                     Expanded(child: title),
-                    if (corner != null) ...[const SizedBox(width: AppSpace.s8), StatusChip(label: corner)],
+                    if (corner != null) ...[
+                      const SizedBox(width: AppSpace.s8),
+                      // A long status in large text is cut short; it never runs off the card.
+                      ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.6),
+                        child: StatusChip(label: corner),
+                      ),
+                    ],
                   ],
                 ),
                 const SizedBox(height: AppSpace.s4),
@@ -174,10 +183,4 @@ class DayCard extends ConsumerWidget {
   static const _actionIcon = 18.0;
 
   /// The bin for a day's collection; a rest day has none.
-  static String? _binOf(CategoryId? category) => switch (category) {
-    CategoryId.org => 'assets/illustrations/bin_organic.webp',
-    CategoryId.rec => 'assets/illustrations/bin_recyclable.webp',
-    CategoryId.res => 'assets/illustrations/bin_residual.webp',
-    null => null,
-  };
 }
