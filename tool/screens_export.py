@@ -8,6 +8,7 @@ in docs/screenshots/board.json are copied, so stray or failed captures never rea
 """
 import json
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from PIL import Image
@@ -17,9 +18,14 @@ DOCS = ROOT / "docs" / "screenshots"
 LANGS = ("en", "si", "ta")
 
 
+def save(png: Path, out: Path) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    Image.open(png).convert("RGB").save(out, "WEBP", quality=88, method=6)
+
+
 def main(captures: Path) -> None:
     board = json.loads((DOCS / "board.json").read_text())
-    copied = 0
+    jobs = []
     for section in board["sections"]:
         for screen in section["screens"]:
             themes = ("light",) if screen.get("single") else ("light", "dark")
@@ -30,10 +36,10 @@ def main(captures: Path) -> None:
                     if not png.exists():
                         continue
                     out = DOCS / lang / theme / f"{screen['shot']}.webp"
-                    out.parent.mkdir(parents=True, exist_ok=True)
-                    Image.open(png).convert("RGB").save(out, "WEBP", quality=88, method=6)
-                    copied += 1
-    print(f"{copied} screenshots in {DOCS.relative_to(ROOT)}")
+                    jobs.append((png, out))
+    with ProcessPoolExecutor(4) as pool:
+        list(pool.map(save, *zip(*jobs)))
+    print(f"{len(jobs)} screenshots in {DOCS.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

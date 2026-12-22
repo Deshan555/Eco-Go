@@ -54,6 +54,8 @@ android {
 
     buildTypes {
         release {
+            // The screenshot run (tool/screens.sh) is an app of its own, beside the real one and its data.
+            if (project.hasProperty("shots")) applicationIdSuffix = ".shots"
             signingConfig = signingConfigs.getByName(if (signing.isEmpty) "debug" else "release")
         }
     }
