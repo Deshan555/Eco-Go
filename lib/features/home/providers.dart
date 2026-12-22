@@ -78,6 +78,15 @@ class TruckTrack {
   final DateTime? passedAt;
 }
 
+/// When the last "truck is near" alert went out. Simple mode shows it on the whole screen (main.dart).
+class NearAlert extends Notifier<DateTime?> {
+  @override
+  DateTime? build() => null;
+  void fire(DateTime at) => state = at;
+}
+
+final nearAlertProvider = NotifierProvider<NearAlert, DateTime?>(NearAlert.new);
+
 class TruckTracker extends Notifier<TruckTrack> {
   int? _lastEta;
 
@@ -124,6 +133,7 @@ class TruckTracker extends Notifier<TruckTrack> {
   void _event(String reminderId, String titleKey, String bodyKey, Map<String, String> params) {
     if (!ref.read(remindersProvider).isOn(reminderId)) return;
     final now = ref.read(clockProvider)();
+    if (reminderId == 'near') ref.read(nearAlertProvider.notifier).fire(now);
     ref
         .read(localAlertsProvider.notifier)
         .add(

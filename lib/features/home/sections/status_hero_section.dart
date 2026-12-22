@@ -137,6 +137,8 @@ class StatusHeroSection extends ConsumerWidget {
         AppAction.goSchedule => 'calendar',
         AppAction.goTrack => 'truck',
         AppAction.goReport || AppAction.startMissedReport => 'flag',
+        AppAction.photoReport => 'camera',
+        AppAction.callCouncil => 'call',
       },
       // The icon follows the truck with the sentence: on its way, one road away, on your road.
       infoIcon: s.state == CollectionState.cancelled

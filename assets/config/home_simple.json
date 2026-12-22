@@ -1,4 +1,5 @@
 [
   { "id": "hero", "type": "statusHero" },
+  { "id": "read", "type": "readAloud" },
   { "id": "simple", "type": "simpleActions" }
 ]

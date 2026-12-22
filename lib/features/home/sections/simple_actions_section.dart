@@ -16,7 +16,8 @@ import '../status.dart';
 
 /// The order of the rows in [state]: what the full Home's status card offers first and second
 /// ([homeStates]), then the rest. So: follow the truck while it is out, report once it has passed.
-/// Following the truck is only there with a truck to follow.
+/// Following the truck is only there with a truck to follow. The report with a photo comes right after
+/// the missed collection, and calling the council is always last.
 List<AppAction> simpleActionOrder(CollectionState? state) {
   final first = homeStates[state];
   return {
@@ -24,7 +25,9 @@ List<AppAction> simpleActionOrder(CollectionState? state) {
     AppAction.goSchedule,
     AppAction.openReminders,
     AppAction.startMissedReport,
-  }.toList();
+  }.expand((a) => a == AppAction.startMissedReport ? [a, AppAction.photoReport] : [a]).followedBy(const [
+    AppAction.callCouncil,
+  ]).toList();
 }
 
 /// Home in Simple mode: the few things people come for, one large row each, with an icon, the most
@@ -38,6 +41,8 @@ class SimpleActionsSection extends ConsumerWidget {
     AppAction.goSchedule: ('schedule', 'calendar'),
     AppAction.openReminders: ('remind', 'bell'),
     AppAction.startMissedReport: ('missed', 'flag'),
+    AppAction.photoReport: ('photo', 'camera'),
+    AppAction.callCouncil: ('call', 'call'),
   };
 
   @override

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -10,6 +12,7 @@ import 'data/providers.dart';
 import 'data/stores/stores.dart';
 import 'features/auth/auth_service.dart' show signupProvider;
 import 'features/debug/dev_bubble.dart';
+import 'features/home/providers.dart' show nearAlertProvider, truckTrackProvider;
 import 'features/reminders/reminders_sheet.dart' show scheduleEveningReminders;
 import 'i18n/strings.dart';
 import 'theme/tokens.dart';
@@ -66,6 +69,15 @@ class _AppState extends ConsumerState<App> {
   Widget build(BuildContext context) {
     ref.listen(profileProvider.select((p) => p.locale), (_, code) => _switchLanguage(code));
     final s = ref.watch(settingsProvider);
+    // In Simple mode, the truck being near fills the screen, whatever page is open. Listened to here
+    // because the pages under a pushed one are paused.
+    final session = ref.watch(sessionProvider);
+    if (s.simpleMode && session.signedIn && !session.tourPending && !session.addressPending) {
+      ref.listen(truckTrackProvider, (_, _) {}); // keeps following the truck
+      ref.listen(nearAlertProvider, (_, at) {
+        if (at != null && _router.state.uri.path != '/near') unawaited(_router.push<void>('/near'));
+      });
+    }
     final media = MediaQueryData.fromView(View.of(context));
     final dark = switch (s.appearance) {
       Appearance.system => media.platformBrightness == Brightness.dark,

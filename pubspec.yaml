@@ -48,6 +48,8 @@ dependencies:
   intl: ^0.20.3
   path_provider: ^2.1.6
   maplibre: ^0.4.1
+  flutter_tts: ^4.2.5
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:
@@ -72,6 +74,9 @@ flutter:
     - assets/images/simple_mode.webp
     - assets/images/onboarding/
     - assets/images/tips/
+    - assets/images/report/illustrations/collection_truck.webp
+    - assets/images/report/illustrations/three_bins.webp
+    - assets/images/report/illustrations/photo_upload.webp
     - assets/launcher/mark.svg
   fonts:
     - family: Poppins

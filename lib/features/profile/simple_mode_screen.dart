@@ -52,6 +52,7 @@ class SimpleModeScreen extends ConsumerWidget {
           for (final (icon, key) in const [
             ('home', 'simple.about.home'),
             ('type', 'simple.about.text'),
+            ('volume', 'simple.about.help'),
             ('check', 'simple.about.same'),
           ])
             Padding(

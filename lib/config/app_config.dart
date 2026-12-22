@@ -124,6 +124,7 @@ class AppConfig {
     required this.trips,
     required this.alerts,
     required this.demo,
+    this.callNumber = '',
   });
 
   final List<HomeSectionSpec> home, homeSimple; // homeSimple: Home in Simple mode
@@ -135,6 +136,7 @@ class AppConfig {
   final List<LanguageSpec> languages;
   final Map<String, dynamic> schedule, trips, demo;
   final List<Map<String, dynamic>> alerts;
+  final String callNumber; // the council's phone number, for Simple mode's call row; empty until it is known
 
   static const files = [
     'home', 'home_simple', 'tabs', 'report_topics', 'report_steps', 'contact_options', //
@@ -162,6 +164,7 @@ class AppConfig {
       trips: j['trips'] as Map<String, dynamic>,
       alerts: (j['alerts'] as List).cast<Map<String, dynamic>>(),
       demo: j['demo'] as Map<String, dynamic>,
+      callNumber: (j['profile'] as Map)['callNumber'] as String? ?? '',
     );
   }
 }

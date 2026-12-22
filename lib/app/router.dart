@@ -18,6 +18,7 @@ import '../features/auth/welcome_screen.dart';
 import '../features/debug/developer_screen.dart';
 import '../features/debug/gallery_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/home/near_alert_screen.dart';
 import '../features/home/providers.dart' show collectionStatusProvider, liveTripSyncProvider;
 import '../features/profile/accessibility_screen.dart';
 import '../features/profile/address_form_screen.dart';
@@ -30,6 +31,7 @@ import '../features/fleet/fleet_screen.dart';
 import '../features/routes/route_screen.dart';
 import '../features/routes/wards_screen.dart';
 import '../features/report/report_detail_screen.dart';
+import '../features/report/photo_report_screen.dart';
 import '../features/report/report_flow_screen.dart';
 import '../features/report/report_screen.dart';
 import '../features/schedule/schedule_screen.dart';
@@ -215,6 +217,18 @@ GoRouter buildRouter(Session Function() session, SignupDraft Function() signup) 
       parentNavigatorKey: rootKey,
       pageBuilder: (context, state) =>
           _screen(state, ReportFlowScreen(topicId: state.uri.queryParameters['topic'] ?? 'missed'), modal: true),
+    ),
+    // Simple mode: a report from one photo.
+    GoRoute(
+      path: '/report/photo',
+      parentNavigatorKey: rootKey,
+      pageBuilder: (context, state) => _screen(state, const PhotoReportScreen(), modal: true),
+    ),
+    // Simple mode: the truck is near, on the whole screen.
+    GoRoute(
+      path: '/near',
+      parentNavigatorKey: rootKey,
+      pageBuilder: (context, state) => _screen(state, const NearAlertScreen(), modal: true),
     ),
     // One report in full: from My reports on the Report tab and on Home.
     GoRoute(

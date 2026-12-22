@@ -5,7 +5,7 @@ import '../ui/app_chip.dart' show Tone;
 enum HeroValue { windowStart, eta, passedAt, delayStart, cancelled, noCollection }
 
 /// Named actions, resolved in one place (features/actions.dart), so config never holds closures.
-enum AppAction { openReminders, goSchedule, goTrack, goReport, startMissedReport }
+enum AppAction { openReminders, goSchedule, goTrack, goReport, startMissedReport, photoReport, callCouncil }
 
 class HomeStateConfig {
   const HomeStateConfig({

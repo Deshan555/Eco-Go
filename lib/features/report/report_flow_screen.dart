@@ -7,18 +7,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../config/app_config.dart';
-import '../../config/categories.dart';
 import '../../data/models.dart';
 import '../../data/providers.dart';
-import '../../data/stores/stores.dart';
 import '../../i18n/strings.dart';
-import '../../lib_util/format.dart';
 import '../../theme/tokens.dart';
 import '../../ui/app_button.dart';
 import '../../ui/app_icon.dart';
 import '../../ui/controls.dart';
-import '../home/providers.dart';
 import 'report_draft.dart';
+import 'send_report.dart';
 import 'step_details.dart';
 import 'step_review.dart';
 import 'step_sent.dart';
@@ -52,21 +49,8 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
     unawaited(_loadCollections());
   }
 
-  /// "Which collection?": today's (if any) and the one before it.
   Future<void> _loadCollections() async {
-    final repo = ref.read(scheduleRepositoryProvider), today = ref.read(todayProvider);
-    final ward = ref.read(profileProvider).wardCode, t = Strings.instance;
-    final out = <({String label, String review})>[];
-    for (var i = 0; i < 8 && out.length < 2; i++) {
-      final d = await repo.day(ward, today.subtract(Duration(days: i)));
-      if (d.category == null) continue;
-      final p = {'category': t.t(categories[d.category]!.labelKey), 'day': formatDayShort(d.date)};
-      out.add(
-        i == 0
-            ? (label: t.t('report.which.today', p), review: t.t('report.which.today.review', p))
-            : (label: t.t('report.which.day', p), review: t.t('report.which.day', p)),
-      );
-    }
+    final out = await recentCollections(ref);
     if (mounted) setState(() => _collections = out);
   }
 
@@ -78,38 +62,12 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
   void _next() {
     if (_step == 1) return _go(2);
     if (_step == 3) return context.pop();
-    final now = ref.read(clockProvider)();
-    final report = Report(
-      ref: ref.read(reportsProvider.notifier).nextRef(),
-      topicId: _topic.id,
-      place: _draft.source == LocationSource.address
-          ? (ref.read(userRoadProvider).value?.name ?? '')
-          : (_draft.place ?? ''),
-      createdAt: now,
-      status: 0,
-      collectionLabel: _missed && _collections.isNotEmpty ? _collections[_draft.collection].review : null,
-      photoPath: _draft.photo == PhotoState.done ? _draft.photoPath : null,
-      note: _draft.note.trim(),
-      contact: _draft.contact,
-      lat: _draft.lat,
-      lng: _draft.lng,
+    _sent = sendReport(
+      ref,
+      topic: _topic,
+      draft: _draft,
+      collection: _missed && _collections.isNotEmpty ? _collections[_draft.collection].review : null,
     );
-    ref.read(reportsProvider.notifier).add(report);
-    ref
-        .read(localAlertsProvider.notifier)
-        .add(
-          AlertItem(
-            id: 'report-${report.ref}',
-            at: now,
-            titleKey: 'alert.submitted.title',
-            bodyKey: 'alert.submitted.body',
-            params: {'ref': report.ref, 'topic': context.t(_topic.shortKey), 'place': report.place},
-            icon: 'flag',
-            tone: 'accent',
-            target: '/report',
-          ),
-        );
-    _sent = report;
     _go(3);
   }
 

@@ -44,13 +44,14 @@ void main() {
   test('the rows on Home follow the day: the most useful one first', () {
     const track = AppAction.goTrack, days = AppAction.goSchedule;
     const remind = AppAction.openReminders, missed = AppAction.startMissedReport;
-    expect(simpleActionOrder(CollectionState.approaching), [track, remind, days, missed]);
-    expect(simpleActionOrder(CollectionState.delayed), [track, remind, days, missed]);
-    expect(simpleActionOrder(CollectionState.scheduled), [remind, days, missed]);
-    expect(simpleActionOrder(CollectionState.completed), [missed, days, remind]);
-    expect(simpleActionOrder(CollectionState.cancelled), [days, remind, missed]);
-    expect(simpleActionOrder(CollectionState.none), [days, remind, missed]);
-    expect(simpleActionOrder(null), [days, remind, missed]);
+    const photo = AppAction.photoReport, call = AppAction.callCouncil;
+    expect(simpleActionOrder(CollectionState.approaching), [track, remind, days, missed, photo, call]);
+    expect(simpleActionOrder(CollectionState.delayed), [track, remind, days, missed, photo, call]);
+    expect(simpleActionOrder(CollectionState.scheduled), [remind, days, missed, photo, call]);
+    expect(simpleActionOrder(CollectionState.completed), [missed, photo, days, remind, call]);
+    expect(simpleActionOrder(CollectionState.cancelled), [days, remind, missed, photo, call]);
+    expect(simpleActionOrder(CollectionState.none), [days, remind, missed, photo, call]);
+    expect(simpleActionOrder(null), [days, remind, missed, photo, call]);
   });
 
   for (final code in Strings.supported) {

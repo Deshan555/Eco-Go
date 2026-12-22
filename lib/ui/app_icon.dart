@@ -44,6 +44,8 @@ const appIcons = <String, IconData>{
   'minus': LucideIcons.minus,
   'autoCamera': LucideIcons.video,
   'camera': LucideIcons.camera,
+  'volume': LucideIcons.volume2,
+  'stop': LucideIcons.circleStop,
   'verified': LucideIcons.badgeCheck,
   'signOut': LucideIcons.logOut,
   'offline': LucideIcons.wifiOff,

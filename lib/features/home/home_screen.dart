@@ -13,6 +13,7 @@ import 'sections/my_reports_section.dart';
 import 'sections/nearby_section.dart';
 import 'sections/notices_section.dart';
 import 'sections/places_section.dart';
+import 'sections/read_aloud_section.dart';
 import 'sections/road_line_section.dart';
 import 'sections/search_section.dart';
 import 'sections/simple_actions_section.dart';
@@ -31,6 +32,7 @@ final sectionRegistry = <String, SectionBuilder>{
   'statusHero': (p) => const StatusHeroSection(),
   'roadLine': (p) => RoadLineSection(before: p['before'] as int? ?? 1, after: p['after'] as int? ?? 2),
   'simpleActions': (p) => const SimpleActionsSection(),
+  'readAloud': (p) => const ReadAloudButton(),
   'search': (p) => const SearchSection(),
   'mapCard': (p) => const MapCardSection(),
   'places': (p) => const PlacesSection(),
