@@ -117,7 +117,47 @@ class _TopicCardState extends State<TopicCard> {
   }
 }
 
-/// Report landing: the topics from config and the user's reports.
+/// The topics Report shows in Simple mode, in this order of the config's list; "other" takes the rest.
+const simpleTopics = {'missed', 'dumping', 'roadside', 'other'};
+
+/// A topic as one large row, in Simple mode: its icon on its tint, its name and what it is for.
+class _SimpleTopicRow extends StatelessWidget {
+  const _SimpleTopicRow({required this.topic, required this.onTap});
+  final TopicSpec topic;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => AppCard(
+    onTap: onTap,
+    semanticLabel: '${context.t(topic.labelKey)}. ${context.t(topic.subKey)}',
+    child: Row(
+      children: [
+        Container(
+          width: 60,
+          height: 60,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(color: ReportArt.tintFor(topic.id), shape: BoxShape.circle),
+          child: AppIcon(topic.icon, size: 28),
+        ),
+        const SizedBox(width: AppSpace.s16),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppText(context.t(topic.labelKey), style: AppType.button),
+              const SizedBox(height: AppSpace.s2),
+              AppText(context.t(topic.subKey), style: AppType.support, color: AppColors.muted),
+            ],
+          ),
+        ),
+        const SizedBox(width: AppSpace.s8),
+        AppIcon('forward', color: AppColors.muted),
+      ],
+    ),
+  );
+}
+
+/// Report landing: the topics from config (the main ones as large rows in Simple mode) and the user's reports.
 class ReportScreen extends ConsumerWidget {
   const ReportScreen({super.key});
 
@@ -126,6 +166,7 @@ class ReportScreen extends ConsumerWidget {
     final config = ref.watch(configProvider);
     final reports = ref.watch(reportsProvider);
     final today = ref.watch(todayProvider);
+    final simple = ref.watch(settingsProvider.select((s) => s.simpleMode));
     // The same header as Schedule: it stays put while the rest scrolls under it.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -148,31 +189,39 @@ class ReportScreen extends ConsumerWidget {
                 padding: const EdgeInsets.fromLTRB(AppSpace.page, AppSpace.headerGap, AppSpace.page, 0),
                 sliver: SliverList.list(
                   children: staggered(start: 1, [
-                    // The topics, three to a row; the cards in a row share its height.
-                    for (var r = 0; r < config.topics.length; r += 3) ...[
-                      if (r > 0) const SizedBox(height: AppSpace.s10),
-                      IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            for (var i = r; i < r + 3; i++) ...[
-                              if (i > r) const SizedBox(width: AppSpace.s10),
-                              Expanded(
-                                child: i < config.topics.length
-                                    ? Reveal(
-                                        index: i + 2,
-                                        offset: 10,
-                                        child: TopicCard(
-                                          topic: config.topics[i],
-                                          onTap: () => context.push('/report/new?topic=${config.topics[i].id}'),
-                                        ),
-                                      )
-                                    : const SizedBox(),
-                              ),
+                    if (simple)
+                      for (final t in config.topics.where((t) => simpleTopics.contains(t.id)))
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: AppSpace.cardGap),
+                          child: _SimpleTopicRow(topic: t, onTap: () => context.push('/report/new?topic=${t.id}')),
+                        )
+                    else ...[
+                      // The topics, three to a row; the cards in a row share its height.
+                      for (var r = 0; r < config.topics.length; r += 3) ...[
+                        if (r > 0) const SizedBox(height: AppSpace.s10),
+                        IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              for (var i = r; i < r + 3; i++) ...[
+                                if (i > r) const SizedBox(width: AppSpace.s10),
+                                Expanded(
+                                  child: i < config.topics.length
+                                      ? Reveal(
+                                          index: i + 2,
+                                          offset: 10,
+                                          child: TopicCard(
+                                            topic: config.topics[i],
+                                            onTap: () => context.push('/report/new?topic=${config.topics[i].id}'),
+                                          ),
+                                        )
+                                      : const SizedBox(),
+                                ),
+                              ],
                             ],
-                          ],
+                          ),
                         ),
-                      ),
+                      ],
                     ],
                     const SizedBox(height: AppSpace.sectionTop),
                     SectionLabel(context.t('report.mine')),
@@ -188,7 +237,12 @@ class ReportScreen extends ConsumerWidget {
                 ),
               ),
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(AppSpace.page, 0, AppSpace.page, AppSpace.navClearance),
+                padding: EdgeInsets.fromLTRB(
+                  AppSpace.page,
+                  0,
+                  AppSpace.page,
+                  AppSpace.navClearance + (simple ? AppSpace.s18 : 0),
+                ),
                 sliver: SliverList.separated(
                   itemCount: reports.length,
                   separatorBuilder: (_, _) => const SizedBox(height: AppSpace.cardGap),

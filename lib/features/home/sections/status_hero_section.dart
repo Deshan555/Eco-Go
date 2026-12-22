@@ -41,6 +41,7 @@ class StatusHeroSection extends ConsumerWidget {
     final cfg = homeStates[s.state]!;
     final setup = ref.watch(tripSetupProvider).value;
     final next = ref.watch(nextCollectionProvider).value;
+    final simple = ref.watch(settingsProvider.select((s) => s.simpleMode));
     String cat(CategoryId? c) => c == null ? '' : context.t(categories[c]!.labelKey);
     final window = formatWindow(s.window.start, s.window.end);
     final staleLive = s.stale && s.state == CollectionState.approaching;
@@ -100,7 +101,9 @@ class StatusHeroSection extends ConsumerWidget {
       category: s.category == null ? null : cat(s.category),
       look: cfg.look,
       // The live card has no buttons: the card itself opens Track.
-      showActions: !approaching,
+      // In Simple mode neither do the others: the large rows under the card do it all.
+      showActions: !approaching && !simple,
+      large: simple,
       tappable: approaching,
       lead: context.t(staleLive ? 'home.lead.stale' : cfg.leadKey, params),
       sub: context.t(subKey, params),

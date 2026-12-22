@@ -19,6 +19,7 @@ import '../home/providers.dart';
 import 'day_card.dart';
 import 'providers.dart';
 import 'schedule_tips.dart';
+import 'simple_schedule.dart';
 import '../../data/stores/stores.dart';
 import '../../ui/motion.dart';
 
@@ -38,6 +39,7 @@ class ScheduleScreen extends ConsumerWidget {
     final ward = ref.watch(userWardProvider).value;
     final address = ref.watch(addressLineProvider);
     final change = ref.watch(holidayChangesProvider).value?.firstOrNull;
+    final simple = ref.watch(settingsProvider.select((s) => s.simpleMode));
     void pick(DateTime? d) => ref.read(selectedDayProvider.notifier).select(d);
     // Another month opens on its first day, this one on today.
     void turn(int by) {
@@ -68,15 +70,17 @@ class ScheduleScreen extends ConsumerWidget {
           child: CustomScrollView(
             slivers: [
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(
+                padding: EdgeInsets.fromLTRB(
                   AppSpace.page,
                   AppSpace.headerGap,
                   AppSpace.page,
-                  AppSpace.navClearance,
+                  AppSpace.navClearance + (simple ? AppSpace.s18 : 0), // the bar is taller with its names
                 ),
                 sliver: SliverList.list(
                   children: staggered(start: 1, [
-                    ...[
+                    if (simple)
+                      const SimpleSchedule()
+                    else ...[
                       // Tips from the user's own schedule: the next collection, this week, what goes
                       // in the bag. They scroll with the page.
                       const ScheduleTips(),

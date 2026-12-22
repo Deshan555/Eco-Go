@@ -76,13 +76,13 @@ class _AppState extends ConsumerState<App> {
     final base = dark ? AppPalette.night : AppPalette.light;
     final palette = contrast ? base.highContrast : base;
 
-    final look = (palette, s.wideSpacing, s.colourStyle, s.navLabels, s.font);
+    final look = (palette, s.wideSpacing, s.colourStyle, s.showNavLabels, s.font);
     AppColors.palette = palette;
     AppLook.wideSpacing = s.wideSpacing;
     AppLook.haptics = s.haptics;
     AppLook.longToasts = s.longToasts;
     AppLook.pastel = s.colourStyle == ColourStyle.pastel;
-    AppLook.navLabels = s.navLabels;
+    AppLook.navLabels = s.showNavLabels;
     AppLook.fontFamily = s.font.family;
     if (_applied != null && _applied != look) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -129,7 +129,7 @@ class _AppState extends ConsumerState<App> {
           final system = m.textScaler.scale(100) / 100;
           return MediaQuery(
             data: m.copyWith(
-              textScaler: TextScaler.linear(system.clamp(0.8, 1.3) * s.textScale),
+              textScaler: TextScaler.linear(system.clamp(0.8, 1.3) * s.appTextScale),
               boldText: m.boldText || s.boldText,
               disableAnimations: m.disableAnimations || s.reduceMotion,
               highContrast: contrast,

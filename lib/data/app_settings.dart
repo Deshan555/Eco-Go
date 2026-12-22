@@ -64,6 +64,7 @@ class AppSettings {
     this.longToasts = false,
     this.haptics = false,
     this.devBubble = false,
+    this.simpleMode = false,
     this.monthSchedule = false,
   });
 
@@ -75,8 +76,15 @@ class AppSettings {
   final AutoCamera autoCamera;
   final double textScale; // one of [textScales]
   final bool boldText, wideSpacing, highContrast, reduceMotion, navLabels, longToasts, haptics;
+  final bool simpleMode; // a short Home, larger text, and names on the bottom bar
   final bool monthSchedule; // Schedule shows the whole month instead of the week
   final bool devBubble; // the developer circle over every screen (demo builds)
+
+  /// The names under the bottom bar's icons: their own option, and part of Simple mode.
+  bool get showNavLabels => navLabels || simpleMode;
+
+  /// The app's own text size: Simple mode makes the chosen one a step larger.
+  double get appTextScale => simpleMode ? textScale * 1.15 : textScale;
 
   static const textScales = [0.8, 0.9, 1.0, 1.25, 1.5];
 
@@ -96,6 +104,7 @@ class AppSettings {
     bool? longToasts,
     bool? haptics,
     bool? devBubble,
+    bool? simpleMode,
     bool? monthSchedule,
   }) => AppSettings(
     appearance: appearance ?? this.appearance,
@@ -113,6 +122,7 @@ class AppSettings {
     longToasts: longToasts ?? this.longToasts,
     haptics: haptics ?? this.haptics,
     devBubble: devBubble ?? this.devBubble,
+    simpleMode: simpleMode ?? this.simpleMode,
     monthSchedule: monthSchedule ?? this.monthSchedule,
   );
 
@@ -137,6 +147,7 @@ class AppSettings {
       longToasts: j['longToasts'] == true,
       haptics: j['haptics'] == true,
       devBubble: j['devBubble'] == true,
+      simpleMode: j['simpleMode'] == true,
       monthSchedule: j['monthSchedule'] == true,
     );
   }
@@ -157,6 +168,7 @@ class AppSettings {
     'longToasts': longToasts,
     'haptics': haptics,
     'devBubble': devBubble,
+    'simpleMode': simpleMode,
     'monthSchedule': monthSchedule,
   };
 }

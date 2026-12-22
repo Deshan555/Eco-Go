@@ -112,6 +112,7 @@ class LanguageSpec {
 class AppConfig {
   const AppConfig({
     required this.home,
+    required this.homeSimple,
     required this.tabs,
     required this.topics,
     required this.reportSteps,
@@ -125,7 +126,7 @@ class AppConfig {
     required this.demo,
   });
 
-  final List<HomeSectionSpec> home;
+  final List<HomeSectionSpec> home, homeSimple; // homeSimple: Home in Simple mode
   final List<TabSpec> tabs;
   final List<TopicSpec> topics;
   final List<OptionSpec> reportSteps, contactOptions;
@@ -136,7 +137,7 @@ class AppConfig {
   final List<Map<String, dynamic>> alerts;
 
   static const files = [
-    'home', 'tabs', 'report_topics', 'report_steps', 'contact_options', //
+    'home', 'home_simple', 'tabs', 'report_topics', 'report_steps', 'contact_options', //
     'reminders', 'profile', 'schedule', 'trips', 'alerts', 'demo',
   ];
 
@@ -149,6 +150,7 @@ class AppConfig {
     ];
     return AppConfig(
       home: list('home', HomeSectionSpec.fromJson),
+      homeSimple: list('home_simple', HomeSectionSpec.fromJson),
       tabs: list('tabs', TabSpec.fromJson),
       topics: list('report_topics', TopicSpec.fromJson),
       reportSteps: list('report_steps', OptionSpec.fromJson),

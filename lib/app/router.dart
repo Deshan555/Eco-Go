@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../config/app_config.dart' show TabSpec;
 import '../data/live_trip.dart';
 import '../data/providers.dart';
-import '../data/stores/stores.dart' show Session, sessionProvider;
+import '../data/stores/stores.dart' show Session, sessionProvider, settingsProvider;
 import '../features/alerts/alerts_screen.dart';
 import '../features/auth/auth_service.dart' show SignupDraft;
 import '../features/auth/login_screen.dart';
@@ -25,6 +25,7 @@ import '../features/profile/address_search_screen.dart';
 import '../features/profile/alert_settings_screen.dart';
 import '../features/profile/details_screen.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/profile/simple_mode_screen.dart';
 import '../features/fleet/fleet_screen.dart';
 import '../features/routes/route_screen.dart';
 import '../features/routes/wards_screen.dart';
@@ -168,6 +169,11 @@ GoRouter buildRouter(Session Function() session, SignupDraft Function() signup) 
                       pageBuilder: (context, state) => _screen(state, const AccessibilityScreen()),
                     ),
                     GoRoute(
+                      path: 'simple',
+                      parentNavigatorKey: rootKey,
+                      pageBuilder: (context, state) => _screen(state, const SimpleModeScreen()),
+                    ),
+                    GoRoute(
                       path: 'alerts',
                       parentNavigatorKey: rootKey,
                       pageBuilder: (context, state) => _screen(state, const AlertSettingsScreen()),
@@ -296,9 +302,10 @@ class TabShell extends ConsumerWidget {
     final reduce = MediaQuery.disableAnimationsOf(context);
     final tabs = ref.watch(configProvider).tabs;
     final noTruck = ref.watch(collectionStatusProvider.select((s) => s.value?.state.truckOut == false));
+    final simple = ref.watch(settingsProvider.select((s) => s.simpleMode)); // Track is a large row on Home instead
     final shown = shownTabs(
       tabs,
-      hideTrack: noTruck && !touring /* the tour shows every tab */,
+      hideTrack: (noTruck || simple) && !touring /* the tour shows every tab */,
       current: shell.currentIndex,
     );
     final scaffold = Scaffold(

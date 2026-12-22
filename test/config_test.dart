@@ -48,7 +48,7 @@ void main() {
     final used = <String>{};
     final call = RegExp(r"""\bt\(\s*'([A-Za-z0-9._]+)'""");
     final literal = RegExp(
-      r"""'((?:a11y|auth|onboard|splash|access|action|addr|address|alert|alerts|alertset|cat|picture|privacy|details|contact|delay|demo|handover|home|lang|nearby|notice|profile|rem|report|road|schedule|state|tab|topic|tour|track)\.[A-Za-z0-9._]+)'""",
+      r"""'((?:a11y|auth|onboard|splash|access|action|addr|address|alert|alerts|alertset|cat|picture|privacy|details|contact|delay|demo|handover|home|lang|nearby|notice|profile|rem|report|road|schedule|simple|state|tab|topic|tour|track)\.[A-Za-z0-9._]+)'""",
     );
     for (final f in Directory(
       'lib',
@@ -80,7 +80,7 @@ void main() {
   });
 
   test('home sections are registered and their states exist', () {
-    expect(config.home.where((s) => !sectionRegistry.containsKey(s.type)), isEmpty);
+    expect([...config.home, ...config.homeSimple].where((s) => !sectionRegistry.containsKey(s.type)), isEmpty);
     final names = CollectionState.values.map((s) => s.name).toSet();
     expect(config.home.expand((s) => s.when ?? const <String>[]).where((n) => !names.contains(n)), isEmpty);
     expect(homeStates.keys.toSet(), CollectionState.values.toSet());

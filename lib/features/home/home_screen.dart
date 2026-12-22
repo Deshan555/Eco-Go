@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../config/app_config.dart';
 import '../../data/providers.dart';
+import '../../data/stores/stores.dart';
 import '../../theme/tokens.dart';
 import '../track/map_prefetch.dart';
 import 'address_header.dart';
@@ -14,6 +15,7 @@ import 'sections/notices_section.dart';
 import 'sections/places_section.dart';
 import 'sections/road_line_section.dart';
 import 'sections/search_section.dart';
+import 'sections/simple_actions_section.dart';
 import 'sections/status_hero_section.dart';
 import 'sections/tips_section.dart';
 import 'sections/week_strip_section.dart';
@@ -28,6 +30,7 @@ typedef SectionBuilder = Widget Function(Map<String, dynamic> props);
 final sectionRegistry = <String, SectionBuilder>{
   'statusHero': (p) => const StatusHeroSection(),
   'roadLine': (p) => RoadLineSection(before: p['before'] as int? ?? 1, after: p['after'] as int? ?? 2),
+  'simpleActions': (p) => const SimpleActionsSection(),
   'search': (p) => const SearchSection(),
   'mapCard': (p) => const MapCardSection(),
   'places': (p) => const PlacesSection(),
@@ -38,12 +41,14 @@ final sectionRegistry = <String, SectionBuilder>{
   'myReports': (p) => MyReportsSection(limit: p['limit'] as int? ?? 1),
 };
 
-/// Reads home.json and keeps the sections whose `when` matches the current state.
+/// Reads home.json (home_simple.json in Simple mode) and keeps the sections whose `when` matches the current state.
 final homeSectionsProvider = Provider<List<HomeSectionSpec>>((ref) {
   final state = ref.watch(collectionStatusProvider.select((s) => s.value?.state));
   final tracked = ref.watch(collectionStatusProvider.select((s) => s.value?.tracked ?? true));
+  final config = ref.watch(configProvider);
+  final simple = ref.watch(settingsProvider.select((s) => s.simpleMode));
   return [
-    for (final s in ref.watch(configProvider).home)
+    for (final s in simple ? config.homeSimple : config.home)
       if (sectionRegistry.containsKey(s.type) &&
           (s.when == null || (state != null && tracked && s.when!.contains(state.name))))
         s,
@@ -57,6 +62,9 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final sections = ref.watch(homeSectionsProvider);
     final pin = sections.indexWhere((s) => s.pinned);
+    // The bottom bar is 18 px taller with its names.
+    final labels = ref.watch(settingsProvider.select((s) => s.showNavLabels));
+    final clearance = AppSpace.navClearance + (labels ? AppSpace.s18 : 0);
     ref.watch(mapPrefetchProvider); // the Track map of today's trip, kept on the phone ahead of time
     // The header stays put; the sections scroll under it.
     return Column(
@@ -79,11 +87,11 @@ class HomeScreen extends ConsumerWidget {
             slivers: [
               const SliverToBoxAdapter(child: SizedBox(height: AppSpace.s4)),
               if (pin < 0)
-                _sectionList(sections, 0, sections.length, bottom: AppSpace.navClearance)
+                _sectionList(sections, 0, sections.length, bottom: clearance)
               else ...[
                 if (pin > 0) _sectionList(sections, 0, pin, bottom: AppSpace.cardGap),
                 StickyCard(child: _section(sections, pin)),
-                _sectionList(sections, pin + 1, sections.length, bottom: AppSpace.navClearance),
+                _sectionList(sections, pin + 1, sections.length, bottom: clearance),
               ],
             ],
           ),

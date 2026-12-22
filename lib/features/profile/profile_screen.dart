@@ -198,16 +198,18 @@ class ProfileScreen extends ConsumerWidget {
               enabled: address.isNotEmpty,
               onTap: () => ref.read(remindersProvider.notifier).save(reminders.toggle('near')),
             ),
-            SettingRow(
-              icon: 'calendar',
-              title: context.t('profile.row.month'),
-              subtitle: context.t('profile.row.month.sub'),
-              on: settings.monthSchedule,
-              onTap: () {
-                ref.read(selectedDayProvider.notifier).select(null); // Schedule starts from today again
-                set(settings.copyWith(monthSchedule: !settings.monthSchedule));
-              },
-            ),
+            // Simple mode has its own Schedule, with neither.
+            if (!settings.simpleMode)
+              SettingRow(
+                icon: 'calendar',
+                title: context.t('profile.row.month'),
+                subtitle: context.t('profile.row.month.sub'),
+                on: settings.monthSchedule,
+                onTap: () {
+                  ref.read(selectedDayProvider.notifier).select(null); // Schedule starts from today again
+                  set(settings.copyWith(monthSchedule: !settings.monthSchedule));
+                },
+              ),
             SettingRow(
               icon: 'route',
               title: context.t('profile.row.routes'),
@@ -228,6 +230,13 @@ class ProfileScreen extends ConsumerWidget {
             ),
           ]),
           ...section('profile.app', [
+            SettingRow(
+              icon: 'accessibility',
+              title: context.t('simple.title'),
+              subtitle: context.t('simple.row.sub'),
+              value: context.t(settings.simpleMode ? 'simple.on' : 'simple.off'),
+              onTap: () => context.push('/profile/simple'),
+            ),
             SettingRow(
               icon: 'globe',
               title: context.t('profile.row.language'),

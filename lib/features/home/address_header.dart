@@ -72,6 +72,8 @@ class HomeHeader extends ConsumerWidget {
         AppText(formatDayLong(today), style: AppType.support, color: AppColors.muted),
       ],
     );
+    // Simple mode: just the words, with no picture behind them.
+    if (ref.watch(settingsProvider.select((s) => s.simpleMode))) return content;
     return SkylineBackdrop(child: content);
   }
 }

@@ -69,6 +69,7 @@ flutter:
     - assets/config/
     - assets/i18n/
     - assets/illustrations/
+    - assets/images/simple_mode.webp
     - assets/images/onboarding/
     - assets/images/tips/
     - assets/launcher/mark.svg
