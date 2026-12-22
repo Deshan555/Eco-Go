@@ -53,6 +53,33 @@ void main() {
       expect((await routes.route('RD0074'))!.name, 'Church Rd');
     });
 
+    test('search finds a road however it is typed', () async {
+      Future<List<String>> names(String q) async => [for (final r in await routes.search(q)) r.name];
+      for (final (typed, road) in [
+        ('Church Road', 'Church Rd'),
+        ('42 church rd, Colombo 15', 'Church Rd'),
+        ('No 7/3 Mayfield Road', 'Mayfield Rd'),
+        ('Chruch', 'Church Rd'),
+        ('curch road', 'Church Rd'),
+        ('Malwatta', 'Malwaththa Rd'),
+        ('Muthuwella Mawatha', 'Muthuwella Mw'),
+        ('Jampetta Street', 'Jampettah St'),
+        ('Saint Marys Road', 'St Marys Rd'),
+        ("st mary's lane", "St. Mary's Ln"),
+        ('kcc perera', 'K.C.C. Perera Mw'),
+        ('16th lane', '16th Ln'),
+      ]) {
+        expect((await names(typed)).firstOrNull, road, reason: typed);
+      }
+      // A ward's name lists all its roads; nonsense and another script find nothing.
+      final ward = (await routes.wards()).firstWhere((w) => w.code == 'MTK');
+      final roads = await routes.search(ward.name, limit: 100);
+      expect(roads.map((r) => r.id), containsAll([...ward.routeIds, ...ward.unsurveyedIds]));
+      for (final q in ['xqzvbn', '99', 'Colombo 15', 'පාර', ',']) {
+        expect(await names(q), isEmpty, reason: q);
+      }
+    });
+
     test('there are 101 surveyed and 20 unsurveyed roads', () async {
       final all = await routes.search('', limit: 1000);
       expect(all, isEmpty); // empty query returns nothing

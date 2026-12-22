@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:latlong2/latlong.dart';
 
 import '../lib_util/geo.dart';
+import '../lib_util/road_search.dart';
 import 'models.dart';
 
 abstract interface class RoutesRepository {
@@ -15,6 +16,8 @@ abstract interface class RoutesRepository {
   Future<List<RouteSummary>> unsurveyedInWard(String code);
   Future<RouteSummary?> route(String id);
   Future<RouteGeometry?> geometry(String wardCode, String routeId);
+
+  /// Roads by name or ward, best match first, however they are spelled ([matchRoads]).
   Future<List<RouteSummary>> search(String query, {int limit = 20});
 
   /// The surveyed routes closest to [point], nearest first, each with its ward.
@@ -78,10 +81,16 @@ class AssetRoutesRepository implements RoutesRepository {
 
   @override
   Future<List<RouteSummary>> search(String query, {int limit = 20}) async {
-    final q = query.trim().toLowerCase();
-    if (q.isEmpty) return const [];
+    if (query.trim().isEmpty) return const [];
     final idx = await _loadIndex();
-    return idx.routes.values.where((r) => r.name.toLowerCase().contains(q)).take(limit).toList();
+    final wards = {for (final w in idx.wards) w.code: w.name};
+    return matchRoads(
+      query,
+      idx.routes.values,
+      name: (r) => r.name,
+      area: (r) => r.wards.map((c) => wards[c] ?? '').join(' '),
+      limit: limit,
+    );
   }
 
   @override

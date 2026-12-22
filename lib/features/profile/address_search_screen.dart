@@ -17,14 +17,15 @@ import '../../ui/app_input.dart';
 import '../../ui/app_scaffold.dart';
 import '../../ui/app_text.dart';
 import '../../ui/list_row.dart';
+import '../../ui/pressable.dart';
 import '../../ui/states.dart';
 import '../../ui/toast.dart';
 import '../home/sections/places_section.dart' show placeIcon, placeLine, placeTitle;
 import '../nearby/providers.dart';
 
-/// Roads whose name matches the query. Nothing is listed until something is typed.
+/// Roads whose name or ward matches the query. None are listed until something is typed or an area is chosen.
 final _roadResultsProvider = FutureProvider.autoDispose.family<List<RouteSummary>, String>(
-  (ref, query) => ref.watch(routesRepositoryProvider).search(query, limit: 40),
+  (ref, query) => ref.watch(routesRepositoryProvider).search(query, limit: 60), // a whole ward's roads
 );
 
 final _wardNamesProvider = FutureProvider<Map<String, String>>(
@@ -33,7 +34,8 @@ final _wardNamesProvider = FutureProvider<Map<String, String>>(
 
 /// Choosing the collection address (from Home's search bar, Profile and Alerts). First the
 /// citizen's own places, to switch to with one tap, and "Use my current location"; typing searches
-/// those places and then the council's roads.
+/// those places and then the council's roads. A new account has no places yet: it sees the areas
+/// instead, and tapping one lists its roads.
 class AddressSearchScreen extends ConsumerStatefulWidget {
   const AddressSearchScreen({super.key, this.first = false});
 
@@ -45,7 +47,21 @@ class AddressSearchScreen extends ConsumerStatefulWidget {
 }
 
 class _AddressSearchScreenState extends ConsumerState<AddressSearchScreen> {
+  final _text = TextEditingController();
   String _query = '';
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  /// Fills the search: an area's name lists its roads; nothing goes back to the start.
+  void _search(String text) {
+    FocusManager.instance.primaryFocus?.unfocus();
+    _text.text = text;
+    setState(() => _query = text);
+  }
 
   void _choose(RouteSummary road, {String? wardCode}) {
     final current = ref.read(profileProvider).wardCode;
@@ -88,7 +104,8 @@ class _AddressSearchScreenState extends ConsumerState<AddressSearchScreen> {
     final canAdd = ref.watch(addressesProvider.select((l) => l.length)) < AddressesStore.max;
     final q = query.toLowerCase();
     final places = [
-      for (final p in ref.watch(placesProvider))
+      // What is saved here before a new account chooses is not its own address.
+      for (final p in widget.first ? const <SavedAddress>[] : ref.watch(placesProvider))
         if (q.isEmpty || '${placeTitle(context, p)} ${placeLine(p, names)}'.toLowerCase().contains(q)) p,
     ];
 
@@ -111,9 +128,21 @@ class _AddressSearchScreenState extends ConsumerState<AddressSearchScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(AppSpace.page, AppSpace.s4, AppSpace.page, AppSpace.s12),
             child: AppInput(
-              hint: context.t('address.hint'),
+              hint: context.t(widget.first ? 'address.hint.first' : 'address.hint'),
+              controller: _text,
               action: TextInputAction.search,
               onChanged: (v) => setState(() => _query = v),
+              suffix: _query.isEmpty
+                  ? null
+                  : Pressable(
+                      onTap: () => _search(''),
+                      semanticLabel: context.t('address.clear'),
+                      child: SizedBox(
+                        width: kHit,
+                        height: kHit,
+                        child: Center(child: AppIcon('close', color: AppColors.muted)),
+                      ),
+                    ),
             ),
           ),
           Expanded(
@@ -127,7 +156,8 @@ class _AddressSearchScreenState extends ConsumerState<AddressSearchScreen> {
               children: query.isEmpty
                   ? [
                       _LocateButton(onLocate: _useGps),
-                      if (placeCards.isNotEmpty || canAdd) ...[
+                      if (widget.first) _Areas(onChoose: _search),
+                      if (!widget.first && (placeCards.isNotEmpty || canAdd)) ...[
                         const SizedBox(height: AppSpace.s20),
                         SectionLabel(context.t('home.places')),
                         const SizedBox(height: AppSpace.sectionBottom),
@@ -153,7 +183,7 @@ class _AddressSearchScreenState extends ConsumerState<AddressSearchScreen> {
                       ],
                       _RoadResults(
                         query: query,
-                        selected: profile.roadId,
+                        selected: widget.first ? '' : profile.roadId,
                         anyPlace: placeCards.isNotEmpty,
                         onChoose: _choose,
                       ),
@@ -162,6 +192,30 @@ class _AddressSearchScreenState extends ConsumerState<AddressSearchScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// The wards the council's roads are in, for someone who has not typed anything yet.
+class _Areas extends ConsumerWidget {
+  const _Areas({required this.onChoose});
+  final ValueChanged<String> onChoose;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final names = [...?ref.watch(_wardNamesProvider).value?.values]..sort();
+    if (names.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: AppSpace.s20),
+        SectionLabel(context.t('address.areas')),
+        const SizedBox(height: AppSpace.sectionBottom),
+        for (final name in names)
+          _Card(
+            child: ListRow(title: name, leading: const IconTile.row('pin'), onTap: () => onChoose(name)),
+          ),
+      ],
     );
   }
 }
