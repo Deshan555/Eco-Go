@@ -1,17 +1,17 @@
 {
  "meta": {
   "title": "CMC: Eco Track — every screen, in three languages, light and dark",
-  "subtitle": "Citizen app · Captured on a Samsung Galaxy S20 · Android 13 · 16–17 Dec 2026",
-  "about": "Every screen of the CMC: Eco Track citizen app, captured on a real phone from the latest build in English, Sinhala and Tamil, each in light and dark mode. Use the switches at the top to pick the language and the mode. Status and navigation bars are the phone's own. The data is the app's sample data on this phone. Tap any screen to see it large; use ← and → to step through. The notes beside each screen are in English.",
+  "subtitle": "Citizen app · Captured on a Samsung Galaxy S20 5G (SM-G981N, 1080 × 2400) · Android 13 · 22 Dec 2026",
+  "about": "Every screen of the CMC: Eco Track citizen app, from a release build of 22 Dec 2026, in English, Sinhala and Tamil, each in light and dark mode: every page, every state of a collection day, the popups and Simple mode. Use the switches at the top to pick the language and the mode. The app's clock is set for each state, so the same minute shows in every language; the data is the app's sample data. Tap any screen to see it large; use ← and → to step through. The notes beside each screen are in English.",
   "facts": [
-   "{icon:smartphone}<b>Device</b> Samsung Galaxy S20 5G (SM-G981N)",
+   "{icon:smartphone}<b>Device</b> Samsung Galaxy S20 5G (SM-G981N), 1080 × 2400",
    "{icon:smartphone}<b>Android</b> 13",
    "{icon:languages}<b>Languages</b> English · සිංහල · தமிழ்",
-   "{icon:package}<b>Build</b> debug, 16–17 Dec 2026",
+   "{icon:package}<b>Build</b> release, 22 Dec 2026",
    "{icon:map}<b>Maps</b> OpenStreetMap (OpenFreeMap tiles)",
    "{icon:type}<b>Font</b> Poppins"
   ],
-  "footer": "Captured with integration_test/screens_test.dart through tool/screens.sh (adb screenshots of a real phone), copied into docs/screenshots by tool/screens_export.py, and laid out by tool/screens_board.py from docs/screenshots/board.json. To refresh: tool/screens.sh <device> <folder> [--dart-define=LANGS=en,si,ta], then python3 tool/screens_export.py <folder>, then python3 tool/screens_board.py docs/index.html.",
+  "footer": "Captured with integration_test/screens_test.dart through tool/screens.sh (adb screenshots), copied into docs/screenshots by tool/screens_export.py, and laid out by tool/screens_board.py from docs/screenshots/board.json. To refresh: tool/screens.sh <device> <folder>, then python3 tool/screens_export.py <folder>, then python3 tool/screens_board.py docs/index.html.",
   "app": "CMC: Eco Track",
   "icon": "assets/generated/icon.png",
   "guide": {
@@ -22,12 +22,12 @@
  "sections": [
   {
    "name": "Getting started",
-   "about": "What a new citizen sees before Home: the splash, four welcome pages, then Log in or Create account. A new account then chooses its collection address, and the App tour follows. Signed-in citizens go straight from the splash to Home. Swiping between welcome pages gives a light haptic tick.",
+   "about": "What a new citizen sees before Home: the splash, four welcome pages, then Welcome with Sign up and Sign in. Both send a 6-digit code to the mobile number. A new account agrees to the terms, then chooses its collection address. Signed-in citizens go straight from the splash to Home.",
    "screens": [
     {
      "shot": "splash",
      "title": "Splash.",
-     "caption": "The CMC: Eco Track logo, Colombo Municipal Council and the tagline over soft green washes, with thin collection-route lines, stops, faint rings and a dot grid kept to the edges; the Colombo skyline and loading dots below. The routes draw themselves as it opens, then hold still. It moves on by itself after 5 seconds.",
+     "caption": "The app's mark and name, Colombo Municipal Council and the tagline over soft green washes, with the Colombo skyline and loading dots below. It moves on by itself.",
      "route": "/splash"
     },
     {
@@ -49,26 +49,55 @@
     {
      "shot": "intro-4",
      "title": "Welcome page 4 of 4.",
-     "caption": "“Report a problem in a minute”: a missed collection or something else, and follow the council's reply. Get started opens Log in, or Home when already signed in."
+     "caption": "“Report a problem in a minute”: a missed collection or something else, and follow the council's reply. Continue opens Welcome."
+    },
+    {
+     "shot": "welcome",
+     "title": "Welcome.",
+     "caption": "Where someone who is not signed in starts: Sign up or Sign in, on a dark panel that slides up from the foot.",
+     "route": "/welcome"
     },
     {
      "shot": "login",
-     "title": "Log in.",
-     "caption": "Mobile number and password, Forgot password, Create account, or Use the demo account.",
+     "title": "Sign in.",
+     "caption": "The mobile number a 6-digit code is sent to, and the way to Sign up.",
      "route": "/login"
     },
     {
+     "shot": "login-more",
+     "title": "Sign in, more options.",
+     "caption": "The three dots: use the demo account. Only while there is no council server."
+    },
+    {
+     "shot": "otp",
+     "title": "Enter the code.",
+     "caption": "The 6-digit code, checked as soon as the last digit is in. Change number, or ask for a new code after 30 seconds. The demo version shows its code here.",
+     "route": "/otp"
+    },
+    {
      "shot": "signup",
-     "title": "Create account.",
-     "caption": "Full name as on the NIC, mobile number, NIC number, optional email and a password of at least 8 characters.",
+     "title": "Create your account.",
+     "caption": "Step 1 of 2: first name, last name, mobile number and an optional email. Sign up sends the code.",
      "route": "/signup"
+    },
+    {
+     "shot": "signup-terms",
+     "title": "Terms and conditions.",
+     "caption": "Step 2 of 2: draft terms in short parts, and a box to tick. Agreeing creates the account.",
+     "route": "/signup/terms"
+    },
+    {
+     "shot": "address-first",
+     "title": "Choose your address (new account).",
+     "caption": "Right after sign-up: search a road, use the current location, or choose an area. Collection days, the truck and alerts follow it.",
+     "route": "/profile/address?first=1"
     }
    ],
    "icon": "log-in"
   },
   {
    "name": "App tour",
-   "about": "The guided tour of the tabs. A new account sees it after choosing its collection address; Log in and the demo account see it on their first visit; Profile → Help and support → App tour replays it. A welcome card, then one stop per tab: the tab's page opens behind a dark veil, its button on the bar shows through a lit ring, and a card above the bar says what the page is for. Next, Back and Skip tour move through it, each with a light haptic tap; tapping the lit button is Next too, and Android back steps back. At the end you are back on the tab you started from.",
+   "about": "The guided tour of the tabs. Someone who signs in sees it on their first visit; Profile → Help and support → App tour replays it. A welcome card, then one stop per tab: the tab's page opens behind a dark veil, its button on the bar shows through a lit ring, and a card above the bar says what the page is for. Next, Back and Skip tour move through it; at the end you are back on the tab you started from.",
    "screens": [
     {
      "shot": "apptour-welcome",
@@ -105,19 +134,64 @@
   },
   {
    "name": "Home",
-   "about": "The answer to “when is the truck coming?” first. The greeting, skyline and alerts bell stay fixed; the live card, road line, places and notices scroll under them.",
+   "about": "The answer to “when is the truck coming?” first. The greeting and the alerts bell stay fixed; the address, the status card, the week, places and notices scroll under them. The status card has its own colour and words for every state of a collection day. By the phone's clock, the truck sets off at its route's fixed start time.",
    "screens": [
     {
      "shot": "home",
-     "title": "Home, live.",
-     "caption": "The collection address, the live card with the countdown, the steps On route → Near you → Here → Completed and the estimated time, then the road line: the roads before and after yours, with the truck's road and your own marked.",
+     "title": "Truck on its way.",
+     "caption": "The collection address, then the card counting down to the truck, with a progress bar, the road it is on and the estimated time. Below it, this week with a dot for each collection.",
      "route": "/home"
     },
     {
      "shot": "home-more",
      "title": "Home, scrolled.",
-     "caption": "My places as cards: the address in use has a small green dot; tap another place to switch to it, hold one to edit it. Then Notices & tips.",
+     "caption": "My places as cards: the address in use has a green dot; tap another to switch to it. Then Notices & tips.",
      "route": "/home"
+    },
+    {
+     "shot": "home-scheduled",
+     "title": "Before the truck sets off.",
+     "caption": "A collection today, and the truck has not started: the planned time, with Remind me and Schedule."
+    },
+    {
+     "shot": "home-near",
+     "title": "Truck is near.",
+     "caption": "A few minutes away: the bar is almost full. The “truck is near” alert goes out at the time chosen in Alert me."
+    },
+    {
+     "shot": "home-here",
+     "title": "Truck is here.",
+     "caption": "The truck is on your road. A sheet to mark the bag as handed over opens by itself once that day."
+    },
+    {
+     "shot": "handover",
+     "title": "Hand over your bag.",
+     "caption": "That sheet: add up to three photos if wanted, then slide to mark the bag as handed to the truck. Saved on this phone."
+    },
+    {
+     "shot": "home-passed",
+     "title": "Truck has been.",
+     "caption": "When it passed your road, and Report missed if the bag is still there. The Track tab leaves the bar until the next trip."
+    },
+    {
+     "shot": "home-delayed",
+     "title": "Delayed.",
+     "caption": "The new time and why. The progress bar shows the delay in its own colour."
+    },
+    {
+     "shot": "home-stale",
+     "title": "No live signal.",
+     "caption": "The truck's position is old: the card says so instead of counting down."
+    },
+    {
+     "shot": "home-cancelled",
+     "title": "Cancelled.",
+     "caption": "No collection after all, and when the next one is."
+    },
+    {
+     "shot": "home-none",
+     "title": "No collection today.",
+     "caption": "When the next collection is."
     },
     {
      "shot": "reminders",
@@ -133,8 +207,8 @@
    "screens": [
     {
      "shot": "track",
-     "title": "Track.",
-     "caption": "The truck on the map with your address pin, the 3D, zoom and camera buttons, and the trip card: the truck's road, your address, the progress steps and the estimated arrival. Tap the card to open the trip sheet.",
+     "title": "Truck on its way.",
+     "caption": "The truck on the map with your address pin, the 3D, zoom and camera buttons, and the trip card: the truck's road, your address, the progress bar and the estimated arrival. Tap the card to open the trip sheet.",
      "route": "/track"
     },
     {
@@ -148,6 +222,36 @@
      "caption": "Drag the sheet up for Roads on this trip: every road with its time, the road the truck is on and yours marked. Drag it down to close it and bring the card back; Android Back closes it too."
     },
     {
+     "shot": "track-scheduled",
+     "title": "Not out yet.",
+     "caption": "Before the trip starts: the route and the planned time."
+    },
+    {
+     "shot": "track-near",
+     "title": "Truck is near.",
+     "caption": "One road away, minutes to go."
+    },
+    {
+     "shot": "track-here",
+     "title": "Truck is here.",
+     "caption": "On your road: the bar is full."
+    },
+    {
+     "shot": "track-passed",
+     "title": "Truck has been.",
+     "caption": "When it collected on your road. The truck goes on with its route."
+    },
+    {
+     "shot": "track-delayed",
+     "title": "Delayed.",
+     "caption": "The part of the bar the delay takes is in its own colour, and the time is the new one."
+    },
+    {
+     "shot": "track-stale",
+     "title": "No live signal.",
+     "caption": "The truck is grey, where it was last seen."
+    },
+    {
      "shot": "fleet",
      "title": "Live trucks.",
      "caption": "Every truck on the road, in numbered groups that split as you zoom in, with the count of live trucks and trucks with no signal.",
@@ -159,7 +263,7 @@
   {
    "name": "Maps",
    "icon": "map",
-   "about": "Every map in the app draws OpenStreetMap data, through MapLibre and OpenFreeMap tiles; Mapbox is not used. Profile → Map style picks the look for all of them: Automatic (light or dark with the app), Light, Dark, Streets, Outdoors or Satellite. The Track map can lean over in 3D or lie flat, and its automatic camera can follow the truck in three ways. Captured once, in English with the app in light mode, so these show in every mode and language. Streets, Outdoors and Satellite on the Track and Live trucks maps, and the flat Dark map, are left out until their map tiles show correctly.",
+   "about": "Every map in the app draws OpenStreetMap data, through MapLibre and OpenFreeMap tiles; Mapbox is not used. Profile → Map style picks the look for all of them: Automatic (light or dark with the app), Light, Dark, Streets, Outdoors or Satellite. The Track map can lean over in 3D or lie flat, and its automatic camera can follow the truck in three ways. Captured once, in English with the app in light mode, so these show in every mode and language. A route's flat map has no dark version: it stays light. The Streets map of a route is left out: its tile server was too slow to load in time.",
    "screens": [
     {
      "shot": "map-light",
@@ -199,6 +303,62 @@
      "label": "Live trucks · Dark",
      "title": "Dark: Live trucks.",
      "caption": "Every truck on the road in the same style, in numbered groups that split as you zoom in.",
+     "route": "/fleet"
+    },
+    {
+     "shot": "map-streets",
+     "title": "Streets: Track.",
+     "caption": "The Humanitarian OpenStreetMap style, with buildings standing on it. The truck, its route and your address pin.",
+     "single": true,
+     "label": "Track · Streets",
+     "route": "/track"
+    },
+    {
+     "shot": "fleet-streets",
+     "title": "Streets: Live trucks.",
+     "caption": "Every truck on the road in the same style, in numbered groups that split as you zoom in.",
+     "single": true,
+     "label": "Live trucks · Streets",
+     "route": "/fleet"
+    },
+    {
+     "shot": "map-outdoors",
+     "title": "Outdoors: Track.",
+     "caption": "OpenTopoMap: height and paths, with buildings standing on it. The truck, its route and your address pin.",
+     "single": true,
+     "label": "Track · Outdoors",
+     "route": "/track"
+    },
+    {
+     "shot": "fleet-outdoors",
+     "title": "Outdoors: Live trucks.",
+     "caption": "Every truck on the road in the same style, in numbered groups that split as you zoom in.",
+     "single": true,
+     "label": "Live trucks · Outdoors",
+     "route": "/fleet"
+    },
+    {
+     "shot": "route-outdoors",
+     "title": "Outdoors: a route.",
+     "caption": "A collection route and its stops on the flat map, in the same style.",
+     "single": true,
+     "label": "Route · Outdoors",
+     "route": "/profile/routes/RD0020"
+    },
+    {
+     "shot": "map-satellite",
+     "title": "Satellite: Track.",
+     "caption": "Aerial pictures from Esri, with buildings standing on them. The truck, its route and your address pin.",
+     "single": true,
+     "label": "Track · Satellite",
+     "route": "/track"
+    },
+    {
+     "shot": "fleet-satellite",
+     "title": "Satellite: Live trucks.",
+     "caption": "Every truck on the road in the same style, in numbered groups that split as you zoom in.",
+     "single": true,
+     "label": "Live trucks · Satellite",
      "route": "/fleet"
     },
     {
@@ -249,25 +409,46 @@
   },
   {
    "name": "Schedule",
-   "about": "The week at the citizen's address, with the same skyline header as Report and Profile.",
+   "about": "The week at the citizen's address, or the whole month when Profile → Monthly schedule is on. Dots mark the collection days.",
    "screens": [
     {
      "shot": "schedule",
-     "title": "Schedule.",
-     "caption": "Tips for the next collection, the month and a week strip of days (dots mark collection days), the day's collection with what goes in the bag and its live state, and holiday changes.",
+     "title": "Schedule, the week.",
+     "caption": "The next collection, this week, the chosen day's collection with what goes in the bag and its live state, and holiday changes.",
      "route": "/schedule"
+    },
+    {
+     "shot": "schedule-month",
+     "title": "Schedule, the month.",
+     "caption": "With Monthly schedule on in Profile: every week of the month, with arrows to the months beside it.",
+     "route": "/schedule"
+    },
+    {
+     "shot": "schedule-passed",
+     "title": "Truck has been.",
+     "caption": "Today's card says when it passed."
+    },
+    {
+     "shot": "schedule-delayed",
+     "title": "Delayed.",
+     "caption": "The new time on the card, marked as moved."
+    },
+    {
+     "shot": "schedule-cancelled",
+     "title": "Cancelled.",
+     "caption": "Today's card says the collection is cancelled."
     }
    ],
    "icon": "calendar"
   },
   {
    "name": "Report a problem",
-   "about": "Six topics, a two-step report with photo and map pin, and each report's progress from Submitted to Resolved.",
+   "about": "Six topics, a short report with a photo and a map pin, and each report's progress from Submitted to Resolved.",
    "screens": [
     {
      "shot": "report",
      "title": "Report.",
-     "caption": "The six topics as pastel cards, then My reports with a status chip on each.",
+     "caption": "The six topics as cards, then My reports with a status chip on each.",
      "route": "/report"
     },
     {
@@ -277,9 +458,56 @@
      "route": "/report/new?topic=missed"
     },
     {
+     "shot": "report-photo",
+     "title": "Add a photo.",
+     "caption": "From the camera or the gallery."
+    },
+    {
+     "shot": "report-road",
+     "title": "Choose a road.",
+     "caption": "Your collection address, the roads of your ward, or a search."
+    },
+    {
+     "shot": "report-other",
+     "title": "New report, another topic.",
+     "caption": "The same step without the question about which collection.",
+     "route": "/report/new?topic=roadside"
+    },
+    {
+     "shot": "report-review",
+     "title": "New report, step 2 of 2.",
+     "caption": "Check everything, and choose how the council should reply: SMS, a call, or not at all."
+    },
+    {
+     "shot": "report-sent",
+     "title": "Report sent.",
+     "caption": "The reference number and what happens next."
+    },
+    {
+     "shot": "report-submitted",
+     "title": "Submitted.",
+     "caption": "A report just sent, not yet seen by the council.",
+     "route": "/report/view"
+    },
+    {
+     "shot": "report-received",
+     "title": "Received by CMC.",
+     "caption": "The district office has it."
+    },
+    {
+     "shot": "report-assigned",
+     "title": "Assigned to a crew.",
+     "caption": "A crew has been given the job."
+    },
+    {
+     "shot": "report-progress",
+     "title": "In progress.",
+     "caption": "The crew is on it."
+    },
+    {
      "shot": "report-view",
-     "title": "One report.",
-     "caption": "The reference number, when it was sent, location, note and how the reply comes, then the progress: Submitted, Received by CMC, Assigned to a crew, In progress, Resolved.",
+     "title": "Resolved.",
+     "caption": "Every step done. It can be reopened if the problem remains.",
      "route": "/report/view"
     }
    ],
@@ -311,14 +539,26 @@
     {
      "shot": "profile",
      "title": "Profile.",
-     "caption": "Tap the picture to change the avatar; the pencil opens My details. Then Account, My places as a standard section (green dot = the address in use, Add a place) and Garbage collection.",
+     "caption": "Tap the picture to change the avatar; the pencil opens My details; the arrow logs out. Then Account, My places (green dot = the address in use) and Garbage collection.",
+     "route": "/profile"
+    },
+    {
+     "shot": "profile-app",
+     "title": "Profile, further down.",
+     "caption": "Garbage collection (near alert, monthly schedule, wards, live trucks, alerts) and the App settings, Simple mode first.",
      "route": "/profile"
     },
     {
      "shot": "profile-more",
      "title": "Profile, scrolled to the end.",
-     "caption": "The rest of the App settings (font, map style, the saved map, accessibility, privacy and help), then, in demo builds, Developer options: a single row that opens Developer tools. The app version closes the page; Log out is the button beside the name.",
+     "caption": "The rest of the App settings, then, in demo builds, Developer options: one row that opens Developer tools. The version closes the page.",
      "route": "/profile"
+    },
+    {
+     "shot": "details",
+     "title": "My details.",
+     "caption": "Full name, mobile number and email.",
+     "route": "/profile/details"
     },
     {
      "shot": "avatar",
@@ -326,19 +566,200 @@
      "caption": "25 built-in avatars, take a photo or choose one, or remove the picture."
     },
     {
-     "shot": "details",
-     "title": "My details.",
-     "caption": "Full name, mobile number, NIC (partly hidden) and email.",
-     "route": "/profile/details"
-    },
-    {
      "shot": "developer",
      "title": "Developer tools.",
-     "caption": "Demo builds only: every developer option on one page. Collection state: the simulated scenario (Approaching, Scheduled, Passed, Delayed, No collection), No live signal, Fast forward and Restart trip. Sample data: add sample reports, switch to a sample profile, delete all reports. Screens: replay the tour, open the design gallery.",
+     "caption": "Demo builds only. Collection state: the phone's clock (the default), or a state to play instead (Approaching, Scheduled, Passed, Delayed, Cancelled, No collection), No live signal, Fast forward and Restart trip. Then sample data and other screens.",
      "route": "/profile/developer"
     }
    ],
    "icon": "user"
+  },
+  {
+   "name": "Settings popups",
+   "icon": "images",
+   "about": "Choices from Profile open as sheets over the page.",
+   "screens": [
+    {
+     "shot": "pop-language",
+     "title": "Language.",
+     "caption": "Sinhala, Tamil or English, each in its own script. The whole app changes at once."
+    },
+    {
+     "shot": "pop-appearance",
+     "title": "Appearance.",
+     "caption": "The same as the phone, light or dark."
+    },
+    {
+     "shot": "pop-colour",
+     "title": "Colour style.",
+     "caption": "Monochrome, or a pastel colour for each service."
+    },
+    {
+     "shot": "pop-font",
+     "title": "Font.",
+     "caption": "Each name in its own typeface. SF Pro is for iPhones only."
+    },
+    {
+     "shot": "pop-map-style",
+     "title": "Map style.",
+     "caption": "Automatic, Light, Dark, Streets, Outdoors or Satellite."
+    },
+    {
+     "shot": "pop-privacy",
+     "title": "Privacy policy.",
+     "caption": "What is stored, in two short paragraphs."
+    },
+    {
+     "shot": "pop-help",
+     "title": "Help and support.",
+     "caption": "The App tour again, and ways to reach the council."
+    },
+    {
+     "shot": "pop-logout",
+     "title": "Log out.",
+     "caption": "Asks first."
+    }
+   ]
+  },
+  {
+   "name": "Simple mode",
+   "icon": "accessibility",
+   "about": "A shorter app in larger type, with names on the bottom bar, turned on in Profile → Simple mode. Home has today’s collection, a button that reads it aloud, and the main things to do, the most useful for the moment first.",
+   "screens": [
+    {
+     "shot": "simple-settings",
+     "title": "Simple mode, on or off.",
+     "caption": "What it changes, and the switch.",
+     "route": "/profile/simple"
+    },
+    {
+     "shot": "simple-home",
+     "title": "Home, truck on its way.",
+     "caption": "The same status card, larger. Read it to me says it aloud with the phone’s own voice.",
+     "route": "/home"
+    },
+    {
+     "shot": "simple-home-more",
+     "title": "Home, further down.",
+     "caption": "The things to do: see the truck, set a reminder, collection days, report a missed collection, report with a photo, call the council."
+    },
+    {
+     "shot": "simple-scheduled",
+     "title": "Before the truck sets off.",
+     "caption": "Set a reminder comes first."
+    },
+    {
+     "shot": "simple-near",
+     "title": "Truck is near.",
+     "caption": "Minutes to go."
+    },
+    {
+     "shot": "simple-near-alert",
+     "title": "Truck alert.",
+     "caption": "Fills the screen when the truck is near, whatever page is open, and vibrates. It closes by itself once the truck has been.",
+     "route": "/near"
+    },
+    {
+     "shot": "simple-here",
+     "title": "Truck is here.",
+     "caption": "On your road now."
+    },
+    {
+     "shot": "simple-passed",
+     "title": "Truck has been.",
+     "caption": "Report a missed collection comes first."
+    },
+    {
+     "shot": "simple-delayed",
+     "title": "Delayed.",
+     "caption": "The new time."
+    },
+    {
+     "shot": "simple-stale",
+     "title": "No live signal.",
+     "caption": "Says so instead of counting down."
+    },
+    {
+     "shot": "simple-cancelled",
+     "title": "Cancelled.",
+     "caption": "And when the next collection is."
+    },
+    {
+     "shot": "simple-none",
+     "title": "No collection today.",
+     "caption": "And when the next one is."
+    },
+    {
+     "shot": "simple-track",
+     "title": "Track.",
+     "caption": "The same map, opened from See where the truck is.",
+     "route": "/track"
+    },
+    {
+     "shot": "simple-schedule",
+     "title": "Schedule.",
+     "caption": "The next three collections as large cards.",
+     "route": "/schedule"
+    },
+    {
+     "shot": "simple-schedule-more",
+     "title": "Schedule, further down.",
+     "caption": "Holiday changes and one button for reminders."
+    },
+    {
+     "shot": "simple-report",
+     "title": "Report.",
+     "caption": "Four topics as large rows.",
+     "route": "/report"
+    },
+    {
+     "shot": "simple-photo",
+     "title": "Report with a photo.",
+     "caption": "The camera opens at once; this is the page behind it.",
+     "route": "/report/photo"
+    },
+    {
+     "shot": "simple-photo-taken",
+     "title": "Photo taken.",
+     "caption": "The address and time are filled in; choose what it is about and send."
+    },
+    {
+     "shot": "simple-photo-sent",
+     "title": "Report sent.",
+     "caption": "The reference number and what happens next."
+    },
+    {
+     "shot": "simple-profile",
+     "title": "Profile.",
+     "caption": "The same settings in larger type.",
+     "route": "/profile"
+    }
+   ]
+  },
+  {
+   "name": "Pastel colour style",
+   "icon": "contrast",
+   "about": "Profile → Colour style → Pastel gives each service its own soft colour. The rest of this board is in Monochrome, the default.",
+   "screens": [
+    {
+     "shot": "pastel-home",
+     "title": "Home.",
+     "caption": "In the pastel style.",
+     "route": "/home"
+    },
+    {
+     "shot": "pastel-schedule",
+     "title": "Schedule.",
+     "caption": "In the pastel style.",
+     "route": "/schedule"
+    },
+    {
+     "shot": "pastel-report",
+     "title": "Report.",
+     "caption": "Each topic in its own colour.",
+     "route": "/report"
+    }
+   ]
   },
   {
    "name": "Places and address",
@@ -351,15 +772,15 @@
      "route": "/profile/addresses/edit"
     },
     {
-     "shot": "address-first",
-     "title": "Choose your address (new account).",
-     "caption": "Right after Create account the app opens here, with the line “Choose your collection address first. Your collection days, the truck and your alerts follow it.” Choosing a road, the current location or a saved place closes it, and the App tour starts.",
-     "route": "/profile/address?first=1"
+     "shot": "place-edit",
+     "title": "Edit address.",
+     "caption": "A saved place: change its name, road or house number, or delete it (it asks first).",
+     "route": "/profile/addresses/edit?id=…"
     },
     {
      "shot": "address-search",
      "title": "Collection address.",
-     "caption": "Search by house number and road, or use the current location; each road shows its ward.",
+     "caption": "Search your places or a road, use the current location, or pick a saved place.",
      "route": "/profile/address"
     }
    ],
