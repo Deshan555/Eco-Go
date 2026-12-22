@@ -36,6 +36,20 @@ class TripPlan {
   final List<double> cum;
 
   double get lengthM => cum.isEmpty ? 0 : cum.last;
+
+  /// When the truck sets off on the day of [day].
+  DateTime startsOn(DateTime day) => DateTime(day.year, day.month, day.day, 0, trip.startMinute);
+
+  /// When it reaches the end of the trip that day, at [speedMps].
+  DateTime endsOn(DateTime day, double speedMps) => startsOn(day).add(Duration(seconds: (lengthM / speedMps).round()));
+
+  /// How far along the trip the truck is at [now], in metres, by the clock alone: null before it has set
+  /// off that day, and the whole length once it has finished.
+  double? metresAt(DateTime now, double speedMps) {
+    final since = now.difference(startsOn(now));
+    return since.isNegative ? null : (since.inMilliseconds / 1000 * speedMps).clamp(0.0, lengthM);
+  }
+
   LatLng positionAt(double m) => pointAt(path, cum, m);
   int indexOfRoad(String roadId) => roads.indexWhere((r) => r.route.id == roadId);
 
@@ -72,6 +86,12 @@ class ConfigTripsRepository implements TripsRepository {
   final RoutesRepository _routes;
   final _plans = <String, Future<TripPlan?>>{};
 
+  /// A trip's own start time ("07:00"), or its shift's.
+  int _startMinute(Object? own, String tag) {
+    final p = ((own ?? (_json['startTimes'] as Map<String, dynamic>)[tag]) as String).split(':');
+    return int.parse(p[0]) * 60 + int.parse(p[1]);
+  }
+
   @override
   Future<Trip?> tripFor(String wardCode, Shift shift, {String? roadId}) async {
     final tag = shift == Shift.night ? 'N' : 'D';
@@ -82,6 +102,7 @@ class ConfigTripsRepository implements TripsRepository {
         id: t['id'] as String,
         vehicle: Vehicle.fromJson(t['vehicle'] as Map<String, dynamic>),
         roadIds: (t['roadIds'] as List).cast<String>(),
+        startMinute: _startMinute(t['start'], tag),
       );
     }
     final roads = (await _routes.routesInWard(wardCode))
@@ -91,6 +112,7 @@ class ConfigTripsRepository implements TripsRepository {
       id: 'trip-${wardCode.toLowerCase()}-${tag.toLowerCase()}',
       vehicle: Vehicle.fromJson(_json['defaultVehicle'] as Map<String, dynamic>),
       roadIds: [for (final r in roads) r.id],
+      startMinute: _startMinute(null, tag),
     );
   }
 
@@ -113,6 +135,7 @@ class ConfigTripsRepository implements TripsRepository {
           id: t['id'] as String,
           vehicle: Vehicle.fromJson(t['vehicle'] as Map<String, dynamic>),
           roadIds: (t['roadIds'] as List).cast<String>(),
+          startMinute: _startMinute(t['start'], tag),
         ),
     ];
     final taken = {for (final t in configured) ...t.roadIds};
@@ -134,6 +157,7 @@ class ConfigTripsRepository implements TripsRepository {
             plate: '',
           ),
           roadIds: rest.sublist(i * perTruck, ((i + 1) * perTruck).clamp(0, rest.length)),
+          startMinute: _startMinute(null, tag),
         ),
     ];
   }

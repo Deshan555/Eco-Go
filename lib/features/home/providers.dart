@@ -73,12 +73,14 @@ class TruckTracker extends Notifier<TruckTrack> {
 
   @override
   TruckTrack build() {
-    // A new scenario or address starts a fresh trip.
+    // A new day, scenario or address starts a fresh trip.
+    ref.watch(todayProvider);
     ref.watch(simSettingsProvider.select((s) => (s.scenario, s.run)));
     ref.watch(profileProvider.select((p) => (p.wardCode, p.roadId)));
     _lastEta = null;
     ref.listen(truckFixProvider, (_, next) {
-      final fix = next.value;
+      // While it loads it still holds the last trip's position, which says nothing about this one.
+      final fix = next.isLoading ? null : next.value;
       if (fix != null) _onFix(fix);
     });
     return const TruckTrack();
@@ -88,20 +90,22 @@ class TruckTracker extends Notifier<TruckTrack> {
     final setup = ref.read(tripSetupProvider).value;
     var passedAt = state.passedAt;
     final fresh = ref.read(clockProvider)().difference(fix.at) <= staleAfter;
-    if (setup != null && setup.tracked && fresh) {
+    if (setup != null && setup.tracked) {
       final speed = ref.read(truckSpeedProvider) * ref.read(simSettingsProvider).speedFactor;
       final at = fix.progress * setup.plan.lengthM;
       if (passedAt == null && at >= setup.userEndM!) {
         final hadEarlierFix = state.fix != null;
         passedAt = fix.at.subtract(Duration(seconds: ((at - setup.userEndM!) / speed).round()));
-        if (hadEarlierFix) _event('passed', 'alert.passed.title', 'alert.passed.body', {'time': formatTime(passedAt)});
+        if (hadEarlierFix && fresh) {
+          _event('passed', 'alert.passed.title', 'alert.passed.body', {'time': formatTime(passedAt)});
+        }
       }
       final eta = at >= setup.userStartM! ? 0 : ((setup.userStartM! - at) / speed / 60).ceil();
       final near = int.tryParse(ref.read(remindersProvider).option['near'] ?? '') ?? 10;
-      if (_lastEta != null && _lastEta! > near && eta <= near && eta > 0) {
+      if (fresh && _lastEta != null && _lastEta! > near && eta <= near && eta > 0) {
         _event('near', 'alert.near.title', 'alert.near.body.short', {'min': '$eta'});
       }
-      _lastEta = eta;
+      if (fresh) _lastEta = eta;
     }
     state = TruckTrack(fix: fix, passedAt: passedAt);
   }
@@ -159,7 +163,12 @@ final collectionStatusProvider = Provider<AsyncValue<CollectionStatus>>((ref) {
     deriveStatus(
       StatusInput(
         now: ref.watch(clockProvider)(),
-        category: sim.scenario == SimScenario.none ? null : day.category,
+        // A scenario shows its state on any day, also one with no collection.
+        category: sim.byClock
+            ? day.category
+            : sim.scenario == SimScenario.none
+            ? null
+            : day.category ?? CategoryId.org,
         window: day.window,
         userRoadId: profile.roadId,
         tripRoadIds: trip?.plan.trip.roadIds ?? const [],

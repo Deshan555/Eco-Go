@@ -5,17 +5,21 @@ import 'package:flutter/foundation.dart';
 import 'trips_repository.dart';
 import 'truck_source.dart';
 
-enum SimScenario { approaching, scheduled, completed, delayed, none }
+/// What the truck does. [clock] is the app as it is: every trip sets off at its fixed time and the truck is
+/// where the phone's clock puts it. The others are played from Developer tools only, to see a state at any
+/// time of day, and take the place of the clock until [clock] is picked again or the app restarts.
+enum SimScenario { clock, approaching, scheduled, completed, delayed, none }
 
 @immutable
 class SimSettings {
-  const SimSettings({this.scenario = SimScenario.approaching, this.stale = false, this.fast = false, this.run = 0});
+  const SimSettings({this.scenario = SimScenario.clock, this.stale = false, this.fast = false, this.run = 0});
   final SimScenario scenario;
   final bool stale; // GPS frozen: the last fix is back-dated and no new ones arrive
   final bool fast; // 8x speed, for demos
   final int run; // bump to restart the scenario
 
-  double get speedFactor => fast ? 8 : 1;
+  bool get byClock => scenario == SimScenario.clock;
+  double get speedFactor => fast && !byClock ? 8 : 1; // the clock is never hurried
 
   SimSettings copyWith({SimScenario? scenario, bool? stale, bool? fast, int? run}) => SimSettings(
     scenario: scenario ?? this.scenario,
@@ -32,7 +36,8 @@ class SimSetup {
   final double userStartM, userEndM;
 }
 
-/// Walks the trip path at a steady speed and emits a fix every [tick].
+/// Emits a fix every [tick]: where the trip's start time and the clock put the truck, or, for a scenario of
+/// Developer tools, further along the path at a steady speed.
 /// Replace with a live feed by implementing [TruckSource].
 class SimulatedTruckSource implements TruckSource {
   SimulatedTruckSource({
@@ -42,6 +47,7 @@ class SimulatedTruckSource implements TruckSource {
     this.startMinutesAway = 12,
     this.staleMinutes = 14,
     this.tick = const Duration(seconds: 4),
+    this.collectsOn,
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
@@ -50,6 +56,7 @@ class SimulatedTruckSource implements TruckSource {
   final double speedMps;
   final int startMinutesAway, staleMinutes;
   final Duration tick;
+  final Future<bool> Function(DateTime day)? collectsOn; // no collection, no trip; null = every day
   final DateTime Function() _clock;
 
   @override
@@ -60,6 +67,8 @@ class SimulatedTruckSource implements TruckSource {
     SimSettings? applied;
     var distance = 0.0;
     var staleSent = false;
+    DateTime? day; // the day [collects] is about
+    var collects = false;
 
     TruckFix fixAt(DateTime at) {
       final plan = setup!.plan;
@@ -70,6 +79,20 @@ class SimulatedTruckSource implements TruckSource {
         roadId: plan.roads[plan.roadIndexAt(d)].route.id,
         progress: plan.lengthM == 0 ? 0 : d / plan.lengthM,
       );
+    }
+
+    void stepByClock(SimSettings s, TripPlan plan) {
+      final now = _clock(), today = DateTime(now.year, now.month, now.day);
+      final ends = plan.endsOn(now, speedMps);
+      // Without a signal the last fix is an old one, where the truck was then.
+      final seen = s.stale ? now.subtract(Duration(minutes: staleMinutes)) : now;
+      final m = !collects || seen.isBefore(today) ? null : plan.metresAt(seen, speedMps);
+      if (m == null || (s.stale && staleSent)) return;
+      distance = m;
+      // A finished trip keeps the time it ended.
+      out.add(fixAt(seen.isAfter(ends) ? ends : seen));
+      if (s.stale) out.add(null);
+      staleSent = s.stale;
     }
 
     void step({required bool advance}) {
@@ -86,7 +109,22 @@ class SimulatedTruckSource implements TruckSource {
         advance = false;
       }
       applied = s;
-      if (s.scenario == SimScenario.scheduled || s.scenario == SimScenario.none) return;
+      if (s.byClock) {
+        final now = _clock(), today = DateTime(now.year, now.month, now.day);
+        if (day == today) return stepByClock(s, su.plan);
+        // A new day: is there a collection?
+        day = today;
+        collects = false;
+        unawaited(
+          (collectsOn?.call(today) ?? Future.value(true)).then((yes) {
+            if (day != today) return;
+            collects = yes;
+            step(advance: false);
+          }),
+        );
+        return;
+      }
+      if (const {SimScenario.scheduled, SimScenario.none}.contains(s.scenario)) return;
       if (s.stale) {
         if (!staleSent) {
           staleSent = true;

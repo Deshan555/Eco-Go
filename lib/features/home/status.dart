@@ -78,7 +78,8 @@ CollectionStatus deriveStatus(StatusInput input) {
   if (input.category == null) {
     return CollectionStatus(state: CollectionState.none, window: input.window, tracked: tracked);
   }
-  final stale = fix != null && input.now.difference(fix.at) > staleAfter;
+  // Once the truck has been, it no longer matters how old its last position is.
+  final stale = fix != null && input.passedUserRoadAt == null && input.now.difference(fix.at) > staleAfter;
 
   double progress = 0;
   int? etaMin;
@@ -112,6 +113,7 @@ CollectionStatus deriveStatus(StatusInput input) {
 
   if (input.passedUserRoadAt != null) return build(CollectionState.completed, progressOverride: 1);
   if (input.delay != null) return build(CollectionState.delayed);
-  if (fix != null) return build(CollectionState.approaching, eta: true);
+  // For a road off the trip there is no passing to see: a finished trip leaves only the planned window.
+  if (fix != null && (tracked || fix.progress < 1)) return build(CollectionState.approaching, eta: true);
   return build(CollectionState.scheduled, progressOverride: 0);
 }

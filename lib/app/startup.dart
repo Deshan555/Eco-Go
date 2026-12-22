@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config/app_config.dart';
@@ -13,8 +14,9 @@ import '../data/stores/stores.dart';
 import '../i18n/strings.dart';
 
 /// Everything the first frame needs, loaded in parallel behind the native splash:
-/// the string table, config, the route index and saved preferences.
-Future<ProviderContainer> bootstrap() async {
+/// the string table, config, the route index and saved preferences. [overrides] are for the screenshot run,
+/// which sets the clock.
+Future<ProviderContainer> bootstrap({List<Override> overrides = const []}) async {
   final routes = AssetRoutesRepository();
   final (_, config, prefs, _, mapCache) = await (
     Strings.load('en'),
@@ -33,6 +35,7 @@ Future<ProviderContainer> bootstrap() async {
       if (!kIsWeb) reminderSchedulerProvider.overrideWithValue(LocalReminderScheduler()),
       if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
         liveTripNotifierProvider.overrideWithValue(AndroidLiveTripNotifier()),
+      ...overrides,
     ],
   );
 

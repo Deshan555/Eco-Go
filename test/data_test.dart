@@ -277,7 +277,7 @@ void main() {
   group('simulated truck', () {
     test('drives forward along the path, then freezes with a back-dated fix when stale', () async {
       final plan = (await ConfigTripsRepository(config.trips, routes).plan('MTK', Shift.day, roadId: 'RD0074'))!;
-      final settings = ValueNotifier(const SimSettings());
+      final settings = ValueNotifier(const SimSettings(scenario: SimScenario.approaching));
       final now = DateTime(2026, 12, 8, 8);
       final source = SimulatedTruckSource(
         resolve: (_) async => SimSetup(plan: plan, userStartM: plan.roads[3].startM, userEndM: plan.roads[3].endM),

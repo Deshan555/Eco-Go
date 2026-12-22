@@ -8,6 +8,7 @@ import '../../config/map_styles.dart';
 import '../../data/providers.dart';
 import '../../data/stores/stores.dart';
 import '../../i18n/strings.dart';
+import '../../lib_util/format.dart';
 import '../../theme/tokens.dart';
 import '../../theme/type.dart';
 import '../../ui/app_button.dart';
@@ -53,9 +54,12 @@ class _FleetScreenState extends ConsumerState<FleetScreen> {
     if (fleet == null || !mounted) return;
     final now = ref.read(clockProvider)();
     final speed = ref.read(truckSpeedProvider) * ref.read(simSettingsProvider).speedFactor;
+    final playing = !ref.read(simSettingsProvider).byClock;
     final fix = ref.read(truckTrackProvider).fix;
     final stale = ref.read(collectionStatusProvider).value?.stale ?? false;
-    _points.value = [for (final t in fleet) fleetPointAt(t, now, speed, mineAt: fix, mineStale: stale)];
+    _points.value = [
+      for (final t in fleet) fleetPointAt(t, now, speed, mineAt: fix, mineStale: stale, playing: playing),
+    ];
   }
 
   @override
@@ -68,7 +72,8 @@ class _FleetScreenState extends ConsumerState<FleetScreen> {
     if (trucks != null && _points.value.length != trucks.length) _move();
 
     final points = _points.value;
-    final live = points.where((p) => p.live).length, quiet = points.length - live;
+    final live = points.where((p) => p.state == FleetState.live).length;
+    final quiet = points.where((p) => p.state == FleetState.quiet).length;
     final picked = points.where((p) => p.truck.id == _selected).firstOrNull;
 
     return ColoredBox(
@@ -137,7 +142,14 @@ class _FleetScreenState extends ConsumerState<FleetScreen> {
                         ),
                         if (points.isNotEmpty)
                           AppText(
-                            context.t(quiet == 0 ? 'fleet.sub.allLive' : 'fleet.sub', {'live': live, 'quiet': quiet}),
+                            context.t(
+                              live + quiet == 0
+                                  ? 'fleet.sub.none'
+                                  : quiet == 0
+                                  ? 'fleet.sub.allLive'
+                                  : 'fleet.sub',
+                              {'live': live, 'quiet': quiet},
+                            ),
                             style: AppType.caption,
                             color: const Color(0xFF6C6D70),
                             maxLines: 1,
@@ -198,7 +210,8 @@ class _TruckCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = point.truck;
-    final percent = (point.progress * 100).round();
+    final percent = (point.progress * 100).round(), live = point.state == FleetState.live;
+    final start = formatPlanned(t.plan.startsOn(DateTime(2000)));
     return Semantics(
       liveRegion: true,
       child: Container(
@@ -220,7 +233,7 @@ class _TruckCard extends StatelessWidget {
                   height: AppSize.iconCircle,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: t.mine ? AppColors.deep : (point.live ? AppColors.leaf : const Color(0xFF8E9094)),
+                    color: t.mine ? AppColors.deep : (live ? AppColors.leaf : const Color(0xFF8E9094)),
                     shape: BoxShape.circle,
                     border: t.mine ? Border.all(color: AppColors.accent, width: 3) : null,
                   ),
@@ -256,10 +269,7 @@ class _TruckCard extends StatelessWidget {
             const SizedBox(height: AppSpace.s12),
             Row(
               children: [
-                StatusChip(
-                  label: context.t(point.live ? 'fleet.live' : 'fleet.quiet'),
-                  tone: point.live ? Tone.positive : Tone.neutral,
-                ),
+                StatusChip(label: context.t('fleet.${point.state.name}'), tone: live ? Tone.positive : Tone.neutral),
                 const SizedBox(width: AppSpace.s10),
                 Expanded(
                   child: AppText(context.t('fleet.on', {'road': point.road}), style: AppType.rowValue, maxLines: 1),
@@ -268,7 +278,9 @@ class _TruckCard extends StatelessWidget {
             ),
             const SizedBox(height: AppSpace.s6),
             AppText(
-              point.live ? context.t('fleet.progress', {'percent': percent}) : context.t('fleet.quiet.body'),
+              live
+                  ? context.t('fleet.progress', {'percent': percent})
+                  : context.t('fleet.${point.state.name}.body', {'time': start}),
               style: AppType.support,
               color: AppColors.muted,
             ),

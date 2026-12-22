@@ -3,10 +3,12 @@
     "D": [
       {
         "id": "trip-mtk-d1",
+        "start": "07:00",
         "vehicle": { "operator": "Carekleen", "name": "Truck 07", "plate": "WP LK-4821" },
         "roadIds": ["RD0063", "RD0092", "RD0076", "RD0074", "RD0069", "RD0071"]
       }
     ]
   },
+  "startTimes": { "D": "07:00", "N": "19:00" },
   "defaultVehicle": { "operator": "Carekleen", "name": "Truck", "plate": "" }
 }

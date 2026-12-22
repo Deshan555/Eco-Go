@@ -98,6 +98,7 @@ class SimSettingsNotifier extends Notifier<SimSettings> {
   @override
   SimSettings build() => const SimSettings();
   void set(SimSettings s) {
+    if (!demoControls) return; // only Developer tools may take the place of the clock
     state = s;
     ref.read(simListenableProvider).value = s;
   }
@@ -110,7 +111,7 @@ final simListenableProvider = Provider<ValueNotifier<SimSettings>>((ref) {
   return n;
 });
 
-/// Simulated in v1. Replace with a live feed by returning another [TruckSource].
+/// Worked out from the trips' start times and the phone's clock in v1. Replace with a live feed by returning another [TruckSource].
 final truckSourceProvider = Provider<TruckSource>((ref) {
   final demo = ref.watch(configProvider).demo;
   return SimulatedTruckSource(
@@ -119,6 +120,8 @@ final truckSourceProvider = Provider<TruckSource>((ref) {
     startMinutesAway: demo['startMinutesAway'] as int,
     staleMinutes: demo['staleMinutes'] as int,
     clock: ref.watch(clockProvider),
+    collectsOn: (day) async =>
+        (await ref.read(scheduleRepositoryProvider).day(ref.read(profileProvider).wardCode, day)).category != null,
     resolve: (tripId) async {
       final setup = await ref.read(tripSetupProvider.future);
       if (setup == null || setup.plan.trip.id != tripId) return null;
@@ -131,7 +134,9 @@ final truckSourceProvider = Provider<TruckSource>((ref) {
   );
 });
 
+/// A new scenario is a new trip, so its positions start afresh too; until the first one, this is loading.
 final truckFixProvider = StreamProvider<TruckFix?>((ref) async* {
+  ref.watch(simSettingsProvider.select((s) => (s.scenario, s.run)));
   final setup = await ref.watch(tripSetupProvider.future);
   if (setup == null) return;
   yield* ref.watch(truckSourceProvider).watch(setup.plan.trip.id);

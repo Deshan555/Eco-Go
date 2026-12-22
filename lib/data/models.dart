@@ -116,8 +116,9 @@ class Vehicle {
 }
 
 class Trip {
-  const Trip({required this.id, required this.vehicle, required this.roadIds});
+  const Trip({required this.id, required this.vehicle, required this.roadIds, this.startMinute = 7 * 60});
   final String id;
+  final int startMinute; // when the truck sets off, in minutes after midnight: the same on every collection day
   final Vehicle vehicle;
   final List<String> roadIds;
 }

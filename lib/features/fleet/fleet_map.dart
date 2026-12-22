@@ -86,7 +86,7 @@ class _FleetMapState extends State<FleetMap> {
           properties: {
             'id': p.truck.id,
             'name': p.truck.trip.vehicle.name,
-            'live': p.live ? 1 : 0,
+            'live': p.state == FleetState.live ? 1 : 0,
             'mine': p.truck.mine ? 1 : 0,
             'sel': p.truck.id == widget.selected ? 1 : 0,
           },

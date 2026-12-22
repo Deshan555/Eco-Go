@@ -92,7 +92,9 @@ void main() {
       (config.demo['user'] as Map)['roadId'] as String,
       for (final p in config.demo['sampleProfiles'] as List) (p as Map)['roadId'] as String,
       (config.demo['seedReport'] as Map)['roadId'] as String,
-      for (final ward in config.trips.entries.where((e) => e.value is Map && e.key != 'defaultVehicle'))
+      for (final ward in config.trips.entries.where(
+        (e) => e.value is Map && !const {'defaultVehicle', 'startTimes'}.contains(e.key),
+      ))
         for (final shift in (ward.value as Map).values)
           for (final trip in shift as List) ...((trip as Map)['roadIds'] as List).cast<String>(),
     ];
