@@ -6,16 +6,14 @@ import 'package:go_router/go_router.dart';
 import '../../data/stores/stores.dart';
 import '../../i18n/strings.dart';
 import '../../theme/tokens.dart';
-import '../../theme/type.dart';
 import '../../ui/app_button.dart';
 import '../../ui/app_input.dart';
-import '../../ui/app_text.dart';
-import '../../ui/pressable.dart';
+import '../../ui/app_sheet.dart';
 import '../../ui/toast.dart';
 import 'auth_service.dart';
 import 'auth_widgets.dart';
 
-/// Log in with a mobile number and password.
+/// Sign in: the mobile number a 6-digit code is sent to, and the way to Sign up.
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
   @override
@@ -23,42 +21,46 @@ class LoginScreen extends ConsumerStatefulWidget {
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
-  final _mobile = TextEditingController(), _password = TextEditingController();
-  bool _mobileError = false, _passwordError = false, _busy = false;
+  final _mobile = TextEditingController();
+  bool _error = false, _busy = false;
 
   @override
   void dispose() {
     _mobile.dispose();
-    _password.dispose();
     super.dispose();
   }
 
   Future<void> _submit() async {
     if (_busy) return;
     final mobile = normaliseMobile(_mobile.text);
-    setState(() {
-      _mobileError = mobile == null;
-      _passwordError = _password.text.isEmpty;
-    });
-    if (mobile == null || _passwordError) return;
+    setState(() => _error = mobile == null);
+    if (mobile == null) return;
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _busy = true);
-    final toast = ToastHost.of(context), router = GoRouter.of(context), failed = context.t('auth.failed');
+    final toast = ToastHost.of(context), router = GoRouter.of(context), failed = context.t('auth.code.failed');
     var ok = false;
     try {
-      ok = await ref.read(authServiceProvider).signIn(mobile: mobile, password: _password.text);
+      ok = await ref.read(authServiceProvider).sendCode(mobile: mobile);
     } on Object {
       ok = false;
     }
     if (!mounted) return;
     setState(() => _busy = false);
     if (!ok) return toast.show(failed);
-    ref.read(sessionProvider.notifier).signIn();
-    router.go('/home');
+    ref.read(signupProvider.notifier).start(mobile);
+    router.push('/otp');
   }
 
-  void _useDemo() {
+  /// The three dots: the demo account, straight in with the demo profile.
+  Future<void> _more() async {
     FocusManager.instance.primaryFocus?.unfocus();
+    final demo = await showAppSheet<bool>(
+      context,
+      title: context.t('auth.more'),
+      builder: (context) =>
+          SheetRow(icon: 'play', title: context.t('auth.demo'), onTap: () => Navigator.of(context).pop(true)),
+    );
+    if (demo != true || !mounted) return;
     ref.read(sessionProvider.notifier).signIn();
     context.go('/home');
   }
@@ -67,56 +69,34 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) => AuthPage(
     title: context.t('auth.login.title'),
     subtitle: context.t('auth.login.sub'),
+    // Only while there is no council server.
+    action: ref.watch(authServiceProvider) is DemoAuthService ? MoreButton(onTap: _busy ? null : _more) : null,
     children: [
       AuthField(
         label: context.t('auth.mobile'),
         required: true,
-        error: _mobileError ? context.t('auth.mobile.error') : null,
+        error: _error ? context.t('auth.mobile.error') : null,
         input: AppInput(
           hint: context.t('auth.mobile.hint'),
           controller: _mobile,
-          error: _mobileError,
+          onDeep: true,
+          error: _error,
           keyboard: TextInputType.phone,
-          action: TextInputAction.next,
+          action: TextInputAction.done,
           prefix: const DialCode(),
           formatters: [FilteringTextInputFormatter.allow(RegExp(r'[\d +]')), LengthLimitingTextInputFormatter(16)],
-          onChanged: (_) => _mobileError ? setState(() => _mobileError = false) : null,
+          onChanged: (_) => _error ? setState(() => _error = false) : null,
+          onSubmitted: (_) => _submit(),
         ),
       ),
-      AuthField(
-        label: context.t('auth.password'),
-        required: true,
-        error: _passwordError ? context.t('auth.password.error') : null,
-        input: PasswordInput(
-          controller: _password,
-          hint: context.t('auth.password.hint'),
-          error: _passwordError,
-          onSubmitted: _submit,
-        ),
-      ),
-      Align(
-        alignment: Alignment.centerRight,
-        child: Pressable(
-          onTap: () => ToastHost.of(context).show(context.t('profile.soon')),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpace.s4, vertical: AppSpace.s14),
-            child: AppText(context.t('auth.login.forgot'), style: AppType.rowValue, color: AppColors.muted),
-          ),
-        ),
-      ),
-      const SizedBox(height: AppSpace.s8),
-      AppButton(label: context.t('auth.login.action'), onTap: _busy ? null : _submit),
+      const SizedBox(height: AppSpace.s20),
+      AppButton(label: context.t('auth.login.action'), variant: ButtonVariant.deep, onTap: _busy ? null : _submit),
       const SizedBox(height: AppSpace.s12),
       AuthSwitch(
         question: context.t('auth.login.new'),
         action: context.t('auth.login.create'),
-        onTap: () => context.push('/signup'),
+        onTap: () => context.pushReplacement('/signup'), // back leads to the welcome
       ),
-      // Only while there is no council server: straight in with the demo profile.
-      if (ref.watch(authServiceProvider) is DemoAuthService) ...[
-        const SizedBox(height: AppSpace.s4),
-        DemoAccountButton(onTap: _busy ? null : _useDemo),
-      ],
     ],
   );
 }

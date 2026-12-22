@@ -143,7 +143,7 @@ void main() {
     final session = container.read(sessionProvider.notifier);
     expect(container.read(sessionProvider).tourPending, isFalse); // not signed in yet
 
-    session.signIn(); // Log in, Create account or the demo: all the same here
+    session.signIn(); // Sign in or the demo: the same here
     expect(container.read(sessionProvider).tourPending, isTrue);
     session.finishTour(); // Done, Skip or Not now
     expect(container.read(sessionProvider).toured, isTrue);
@@ -160,7 +160,7 @@ void main() {
     SharedPreferences.setMockInitialValues({
       SessionStore.key: jsonEncode({
         'v': 1,
-        'data': {'onboarded': true, 'signedIn': true, 'tourPending': false},
+        'data': {'signedIn': true, 'tourPending': false},
       }),
     });
     final container = await bootstrap();
@@ -170,5 +170,6 @@ void main() {
 
     final saved = (await SharedPreferences.getInstance()).getString(SessionStore.key)!;
     expect((jsonDecode(saved) as Map)['data'], containsPair('toured', true));
+    expect((jsonDecode(saved) as Map)['data'], containsPair('introSeen', true)); // not a fresh install
   });
 }

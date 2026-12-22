@@ -56,11 +56,14 @@ class ProfileStore extends Notifier<Profile> {
 
   /// Becomes [p] (a sample citizen from demo.json), keeping this phone's language.
   void load(Profile p) => _save(p.copyWith(locale: state.locale));
+
+  /// A new account: no house number left from whoever used this phone before. Its road is chosen next.
+  void startAddress() => _save(state.copyWith(houseNo: ''));
   void setHouseNo(String houseNo) => _move(state.copyWith(houseNo: houseNo));
   void setLocale(String locale) => _save(state.copyWith(locale: locale));
   void setPicture(String? picture) => _save(state.withPicture(picture));
-  void setIdentity({required String name, required String phone, String? nic, String? email}) =>
-      _save(state.withIdentity(name: name, phone: phone, nic: nic, email: email));
+  void setIdentity({required String name, required String phone, String? email}) =>
+      _save(state.withIdentity(name: name, phone: phone, email: email));
 }
 
 final profileProvider = NotifierProvider<ProfileStore, Profile>(ProfileStore.new);
@@ -163,27 +166,27 @@ class LocalAlertsStore extends Notifier<List<AlertItem>> {
 
 final localAlertsProvider = NotifierProvider<LocalAlertsStore, List<AlertItem>>(LocalAlertsStore.new);
 
-/// Whether the first-launch tour has been seen, whether someone is logged in, and the guided
-/// tour of the tabs: [toured] once this phone has been through it (or skipped it), and
-/// [tourPending] while it is to be shown. It shows the first time anyone reaches the tabs, by Create
-/// account, Log in or the demo, and again when "App tour" in Help is chosen. A new account first
-/// chooses its collection address ([addressPending]); the tour waits until it has. Key: session.v1
+/// Whether someone is signed in, and the guided tour of the tabs: [toured] once this phone has been
+/// through it (or skipped it), and [tourPending] while it is to be shown. It shows the first time
+/// someone with an account, or the demo, reaches the tabs, and again when "App tour" in Help is
+/// chosen. A new account first chooses its collection address ([addressPending]). [introSeen]: the
+/// onboarding, which opens the app after a fresh install, has been seen or skipped. Key: session.v1
 class Session {
   const Session({
-    this.onboarded = false,
     this.signedIn = false,
     this.tourPending = false,
     this.toured = false,
     this.addressPending = false,
+    this.introSeen = false,
   });
-  final bool onboarded, signedIn, tourPending, toured, addressPending;
+  final bool signedIn, tourPending, toured, addressPending, introSeen;
 
-  Session copyWith({bool? onboarded, bool? signedIn, bool? tourPending, bool? toured, bool? addressPending}) => Session(
-    onboarded: onboarded ?? this.onboarded,
+  Session copyWith({bool? signedIn, bool? tourPending, bool? toured, bool? addressPending, bool? introSeen}) => Session(
     signedIn: signedIn ?? this.signedIn,
     tourPending: tourPending ?? this.tourPending,
     toured: toured ?? this.toured,
     addressPending: addressPending ?? this.addressPending,
+    introSeen: introSeen ?? this.introSeen,
   );
 }
 
@@ -195,36 +198,37 @@ class SessionStore extends Notifier<Session> {
     if (saved is! Map<String, dynamic>) return const Session();
     final signedIn = saved['signedIn'] == true, toured = saved['toured'] == true;
     return Session(
-      onboarded: saved['onboarded'] == true,
       signedIn: signedIn,
       toured: toured,
       // Someone signed in before the tour existed has not seen it: it shows on their next visit.
       tourPending: saved['tourPending'] == true || (signedIn && !toured),
       addressPending: signedIn && saved['addressPending'] == true,
+      // Saved before this was kept: the app has been used here, so it is not a fresh install.
+      introSeen: saved['introSeen'] != false,
     );
   }
 
   void _save(Session s) {
     state = s;
     ref.read(jsonStoreProvider).write(key, {
-      'onboarded': s.onboarded,
       'signedIn': s.signedIn,
       'tourPending': s.tourPending,
       'toured': s.toured,
       'addressPending': s.addressPending,
+      'introSeen': s.introSeen,
     });
   }
 
-  void finishOnboarding() => _save(state.copyWith(onboarded: true));
-
   /// The tour of the tabs follows unless this phone has seen it already; [tour] shows it anyway.
-  void signIn({bool tour = false}) =>
-      _save(state.copyWith(onboarded: true, signedIn: true, tourPending: tour || !state.toured));
+  void signIn({bool tour = false}) => _save(state.copyWith(signedIn: true, tourPending: tour || !state.toured));
 
-  /// A new account: signed in, with its collection address to choose before the tour of the tabs.
-  void signUp() =>
-      _save(state.copyWith(onboarded: true, signedIn: true, tourPending: !state.toured, addressPending: true));
-  void signOut() => _save(Session(onboarded: true, toured: state.toured));
+  /// The onboarding was finished or skipped: it does not open the app again on this phone.
+  void finishIntro() => _save(state.copyWith(introSeen: true));
+
+  /// A new account: signed in, with its collection address to choose. The onboarding has shown what the
+  /// app does, so the tour of the tabs does not follow by itself; "App tour" in Help shows it.
+  void signUp() => _save(state.copyWith(signedIn: true, tourPending: false, toured: true, addressPending: true));
+  void signOut() => _save(Session(toured: state.toured, introSeen: state.introSeen));
 
   /// The new account's collection address is chosen: the tour can start.
   void addressChosen() {

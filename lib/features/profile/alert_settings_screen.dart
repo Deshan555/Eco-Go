@@ -145,11 +145,7 @@ class AlertSettingsScreen extends ConsumerWidget {
             row(
               leading: const IconTile('user'),
               title: profile.name,
-              subtitle: [
-                profile.phone,
-                if (profile.nic.isNotEmpty) context.t('alertset.nic', {'nic': profile.nic}),
-                if (profile.email.isNotEmpty) profile.email,
-              ].join('\n'),
+              subtitle: [profile.phone, if (profile.email.isNotEmpty) profile.email].join('\n'),
               trailing: textButton(context.t('profile.signOut'), () => logOut(context, ref)),
             ),
           ]),

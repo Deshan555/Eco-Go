@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../lib_util/name_gender.dart';
 import '../theme/tokens.dart';
 import '../ui/app_icon.dart';
 
@@ -10,6 +11,24 @@ import '../ui/app_icon.dart';
 const avatarCount = 25;
 
 String avatarId(int i) => 'avatar:$i';
+
+/// The built-in avatars by how they look: short hair, bald or a moustache; long, tied or bobbed hair;
+/// and the curly ones, which suit anyone.
+const maleAvatars = [0, 1, 7, 9, 10, 16, 18, 19, 24];
+const femaleAvatars = [4, 5, 11, 12, 13, 21, 22, 23];
+const neutralAvatars = [6, 15];
+
+/// The first avatar of a new account, from the citizen's name ([guessGender]); a neutral one when the
+/// name does not tell. The same name always gets the same avatar. They can change it in Profile.
+String avatarForName({required String firstName, required String lastName}) {
+  final from = switch (guessGender(firstName)) {
+    NameGender.male => maleAvatars,
+    NameGender.female => femaleAvatars,
+    NameGender.unknown => neutralAvatars,
+  };
+  final sum = '$firstName $lastName'.toLowerCase().runes.fold(0, (h, c) => (h * 31 + c) & 0xFFFFFF);
+  return avatarId(from[sum % from.length]);
+}
 
 /// The profile picture: a built-in avatar, a photo kept by the app, or a user icon when none is set.
 class ProfilePicture extends StatelessWidget {

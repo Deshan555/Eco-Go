@@ -18,12 +18,12 @@ class AppInput extends StatefulWidget {
     this.maxLines = 1,
     this.action,
     this.keyboard,
-    this.obscure = false,
     this.formatters,
     this.capitalization = TextCapitalization.none,
     this.prefix,
     this.suffix,
     this.onSubmitted,
+    this.onDeep = false,
   });
   final String hint;
   final ValueChanged<String>? onChanged;
@@ -32,11 +32,11 @@ class AppInput extends StatefulWidget {
   final int maxLines;
   final TextInputAction? action;
   final TextInputType? keyboard;
-  final bool obscure; // a password: dots instead of letters
   final List<TextInputFormatter>? formatters;
   final TextCapitalization capitalization;
   final Widget? prefix, suffix; // inside the field, before and after the text
   final ValueChanged<String>? onSubmitted;
+  final bool onDeep; // on the deep green panel: glass fill, white text
 
   @override
   State<AppInput> createState() => _AppInputState();
@@ -59,10 +59,11 @@ class _AppInputState extends State<AppInput> {
 
   @override
   Widget build(BuildContext context) {
+    final text = widget.onDeep ? AppColors.onDeep : AppColors.ink;
     final ring = widget.error
-        ? AppColors.missed
+        ? (widget.onDeep ? AppColors.onDeepDanger : AppColors.missed)
         : _focus.hasFocus
-        ? AppColors.ink
+        ? text
         : AppColors.transparent;
     final single = widget.maxLines == 1;
     return AnimatedContainer(
@@ -72,7 +73,7 @@ class _AppInputState extends State<AppInput> {
       padding: EdgeInsets.symmetric(horizontal: AppSpace.s20, vertical: single ? 0 : AppSpace.s6),
       alignment: Alignment.centerLeft,
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: widget.onDeep ? AppColors.deepGlass : AppColors.surface,
         borderRadius: BorderRadius.circular(single ? AppRadius.pill : AppRadius.card),
         border: Border.all(color: ring, width: 1.4),
       ),
@@ -86,19 +87,18 @@ class _AppInputState extends State<AppInput> {
               autofocus: widget.autofocus,
               maxLines: widget.maxLines,
               minLines: single ? 1 : 3,
-              style: AppType.body.copyWith(color: AppColors.ink),
-              cursorColor: AppColors.ink,
+              style: AppType.body.copyWith(color: text),
+              cursorColor: text,
               textInputAction: widget.action,
               onChanged: widget.onChanged,
               onSubmitted: widget.onSubmitted,
               keyboardType: widget.keyboard,
-              obscureText: widget.obscure,
               inputFormatters: widget.formatters,
               textCapitalization: widget.capitalization,
               decoration: InputDecoration(
                 border: InputBorder.none,
                 hintText: widget.hint,
-                hintStyle: AppType.body.copyWith(color: AppColors.muted),
+                hintStyle: AppType.body.copyWith(color: widget.onDeep ? AppColors.onDeepMuted : AppColors.muted),
               ),
             ),
           ),

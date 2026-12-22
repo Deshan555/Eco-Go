@@ -7,10 +7,14 @@ import '../data/live_trip.dart';
 import '../data/providers.dart';
 import '../data/stores/stores.dart' show Session, sessionProvider;
 import '../features/alerts/alerts_screen.dart';
+import '../features/auth/auth_service.dart' show SignupDraft;
 import '../features/auth/login_screen.dart';
 import '../features/auth/onboarding_screen.dart';
+import '../features/auth/otp_screen.dart';
 import '../features/auth/signup_screen.dart';
 import '../features/auth/splash_screen.dart';
+import '../features/auth/terms_screen.dart';
+import '../features/auth/welcome_screen.dart';
 import '../features/debug/developer_screen.dart';
 import '../features/debug/gallery_screen.dart';
 import '../features/home/home_screen.dart';
@@ -90,27 +94,34 @@ const _tabScreens = <String, Widget>{
   '/profile': ProfileScreen(),
 };
 
-/// The screens anyone can see; everything else needs a logged-in session.
-const _openPaths = {'/splash', '/onboarding', '/login', '/signup'};
-
 /// Every launch starts at the splash screen, which moves on by itself.
-/// [session] is read on each navigation: without a login, any other path leads to the tour or to Log in.
-GoRouter buildRouter(Session Function() session) => GoRouter(
+/// [session] and [signup] are read on each navigation: anyone can see the splash, the
+/// onboarding, the welcome, Sign in and Sign up; the code screen needs a number, the terms a confirmed
+/// one, and everything else a signed-in session.
+GoRouter buildRouter(Session Function() session, SignupDraft Function() signup) => GoRouter(
   navigatorKey: rootKey,
   initialLocation: '/splash',
   redirect: (context, state) {
-    if (_openPaths.contains(state.matchedLocation)) return null;
-    final s = session();
-    return s.signedIn ? null : (s.onboarded ? '/login' : '/onboarding');
+    final path = state.matchedLocation, draft = signup();
+    final open = switch (path) {
+      '/splash' || '/onboarding' || '/welcome' || '/login' || '/signup' => true,
+      '/otp' => draft.mobile != null,
+      '/signup/terms' => session().signedIn || draft.verified,
+      _ => session().signedIn,
+    };
+    return open ? null : '/welcome';
   },
   routes: [
     GoRoute(
       path: '/splash',
       pageBuilder: (context, state) => NoTransitionPage(key: state.pageKey, child: const SplashScreen()),
     ),
-    GoRoute(path: '/onboarding', pageBuilder: (context, state) => _screen(state, const OnboardingScreen())),
+    GoRoute(path: '/welcome', pageBuilder: (context, state) => _screen(state, const WelcomeScreen())),
     GoRoute(path: '/login', pageBuilder: (context, state) => _screen(state, const LoginScreen())),
+    GoRoute(path: '/otp', pageBuilder: (context, state) => _screen(state, const OtpScreen())),
     GoRoute(path: '/signup', pageBuilder: (context, state) => _screen(state, const SignupScreen())),
+    GoRoute(path: '/onboarding', pageBuilder: (context, state) => _screen(state, const OnboardingScreen())),
+    GoRoute(path: '/signup/terms', pageBuilder: (context, state) => _screen(state, const TermsScreen())),
     StatefulShellRoute(
       builder: (context, state, shell) => shell,
       // Keeps every visited tab alive and cross-fades between them.
@@ -268,9 +279,9 @@ class TabShell extends ConsumerWidget {
     // Once the citizen is in the app (signed in, on the tabs), ask for notification access, so
     // truck and collection alerts can reach them. Android asks again on a later run while it is
     // still undecided, and stays quiet once it is refused for good; already allowed, nothing shows.
-    // A new account's tour of the tabs runs first; the system's question waits until it ends.
+    // The first tour of the tabs runs first; the system's question waits until it ends.
     // A new account chooses its collection address first: the address screen opens over the tabs
-    // (once a run), and the tour waits until an address is chosen.
+    // (once a run), and the question and any tour wait until an address is chosen.
     final needsAddress = ref.watch(sessionProvider.select((s) => s.signedIn && s.addressPending));
     if (needsAddress && !_askedAddress) {
       _askedAddress = true;

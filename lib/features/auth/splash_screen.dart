@@ -11,18 +11,17 @@ import '../../i18n/strings.dart';
 import '../../theme/tokens.dart';
 import '../../theme/type.dart';
 import '../../ui/app_text.dart';
-import '../../widgets/deco_shapes.dart';
-import '../../widgets/login_footer.dart';
+import '../../widgets/colombo_skyline.dart';
 import '../../widgets/soft_backdrop.dart';
 import 'brand_mark.dart';
 
 /// The first screen of every launch, held for [hold]: the CMC: Eco Track logo, name, council and
-/// tagline in the middle; the Colombo skyline along the foot, mirrored as if in water; three dots
-/// pulsing under it. Then the app moves on to the tour (first launch), to Log in, or to Home.
+/// tagline in the middle; the Colombo skyline along the foot; three dots
+/// pulsing under it. Then the app moves on: after a fresh install to the
+/// onboarding, then to the welcome (Sign up or Sign in), or to Home.
 ///
 /// The page follows the app's light or dark mode, with soft round washes of colour behind it
-/// (SoftBackdrop, as on the tour), thin route lines and arcs around its edges (DecoShapes), and the
-/// Colombo footer along its foot (LoginFooter, as on Log in and Create account).
+/// (SoftBackdrop, as on the tour) and the Colombo skyline along its foot (ColomboSkyline).
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
   static const hold = Duration(seconds: 5);
@@ -56,13 +55,13 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with TickerProvider
   }
 
   void _leave() {
-    final s = ref.read(sessionProvider);
+    final session = ref.read(sessionProvider);
     context.go(
-      !s.onboarded
-          ? '/onboarding'
-          : s.signedIn
+      session.signedIn
           ? '/home'
-          : '/login',
+          : session.introSeen
+          ? '/welcome'
+          : '/onboarding',
     );
   }
 
@@ -106,13 +105,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with TickerProvider
         body: Stack(
           children: [
             const Positioned.fill(child: SoftBackdrop(inDark: true)),
-            Positioned.fill(child: DecoShapes(progress: _c)),
             SafeArea(
               child: LayoutBuilder(
                 builder: (context, box) {
                   // Small screens get a smaller logo and skyline, so everything fits.
                   final logo = (box.maxHeight * 0.24).clamp(96.0, SplashScreen.logoSize);
-                  final skylineWidth = math.min(box.maxWidth - 2 * AppSpace.page, box.maxHeight * 0.42);
+                  final skylineWidth = math.min(box.maxWidth, box.maxHeight * 0.6);
                   final brandWidth = box.maxWidth - 2 * AppSpace.page;
                   // Full width, so everything is centred on the screen (a Column is only as wide as its
                   // widest child). The logo and text sit in the room above the skyline and shrink to fit
@@ -183,7 +181,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with TickerProvider
                           0.1,
                           0.3,
                           rise: 24,
-                          child: SizedBox(width: skylineWidth, child: const LoginFooter()),
+                          child: SizedBox(width: skylineWidth, child: const ColomboSkyline()),
                         ),
                         const SizedBox(height: AppSpace.s24),
                         _enter(

@@ -8,6 +8,7 @@ import 'app/startup.dart';
 import 'data/app_settings.dart';
 import 'data/providers.dart';
 import 'data/stores/stores.dart';
+import 'features/auth/auth_service.dart' show signupProvider;
 import 'features/reminders/reminders_sheet.dart' show scheduleEveningReminders;
 import 'i18n/strings.dart';
 import 'theme/tokens.dart';
@@ -28,7 +29,7 @@ class App extends ConsumerStatefulWidget {
 }
 
 class _AppState extends ConsumerState<App> {
-  late final _router = buildRouter(() => ref.read(sessionProvider));
+  late final _router = buildRouter(() => ref.read(sessionProvider), () => ref.read(signupProvider));
   Object? _applied;
 
   /// Rebuilds every widget, so colours and type read from globals are picked up without losing any state.

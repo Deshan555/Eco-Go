@@ -12,7 +12,7 @@ import 'auth_test.dart' show settle;
 void main() {
   // Small and large phones, in logical pixels: every page fits, with its illustration and chip.
   for (final size in const [Size(320, 568), Size(360, 640), Size(390, 844), Size(430, 932)]) {
-    testWidgets('the tour fits a ${size.width.toInt()}x${size.height.toInt()} screen', (tester) async {
+    testWidgets('the onboarding fits a ${size.width.toInt()}x${size.height.toInt()} screen', (tester) async {
       SharedPreferences.setMockInitialValues({});
       tester.view.physicalSize = size * 3;
       tester.view.devicePixelRatio = 3;
@@ -24,7 +24,7 @@ void main() {
       await settle(tester);
       await tester.pump(SplashScreen.hold);
       await settle(tester);
-      expect(find.byType(OnboardingScreen), findsOneWidget);
+      expect(find.byType(OnboardingScreen), findsOneWidget); // the first thing after a fresh install
 
       for (var i = 0; i < onboardingPages.length; i++) {
         final (n, image) = onboardingPages[i];

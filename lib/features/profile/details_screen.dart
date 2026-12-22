@@ -9,7 +9,7 @@ import '../../ui/app_icon.dart';
 import '../../ui/app_scaffold.dart';
 import '../../ui/app_text.dart';
 
-/// My details: read-only. The citizen cannot change their name, mobile number, NIC or email in the app.
+/// My details: read-only. The citizen cannot change their name, mobile number or email in the app.
 class DetailsScreen extends ConsumerWidget {
   const DetailsScreen({super.key});
 
@@ -19,7 +19,6 @@ class DetailsScreen extends ConsumerWidget {
     final rows = [
       ('user', 'details.name', p.name),
       ('call', 'details.mobile', p.phone),
-      ('idCard', 'details.nic', p.nic),
       ('mail', 'details.email', p.email),
     ];
     return AppScaffold(

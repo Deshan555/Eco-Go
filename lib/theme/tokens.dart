@@ -196,6 +196,7 @@ abstract final class AppColors {
   static const onDeepMuted = Color(0xC7FFFFFF); // second lines on the status card
   static const deepGlass = Color(0x1AFFFFFF); // chips and the info row on the status card
   static const deepPanel = Color(0xD10D2716); // the sentence row: solid enough to read over the drawing
+  static const onDeepDanger = Color(0xFFFF8A84); // errors and required marks on the deep green
   static const deepLine = Color(0x33FFFFFF); // outlines and the progress track on the status card
   static const mapGlass = Color(0xE6FFFFFF); // chips and labels over the (always light) map
   static const onMap = Color(0xFF292A2C);

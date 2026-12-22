@@ -13,9 +13,8 @@ import '../../ui/app_text.dart';
 import '../../ui/pressable.dart';
 import '../../widgets/soft_backdrop.dart';
 
-/// The pages of the first-launch tour, in order: each one's number, which picks its strings
-/// (`onboard.N.title`, `.body`), and its illustration, 4:5 with a transparent background. Add a page
-/// here and its two strings in en.json.
+/// The pages in order: each one's number, which picks its strings (`onboard.N.title`, `.body`), and its
+/// illustration, 4:5 with a transparent background. Add a page here and its two strings in en.json.
 const onboardingPages = <(int, String)>[
   (1, 'assets/images/onboarding/1.webp'),
   (2, 'assets/images/onboarding/2.webp'),
@@ -23,8 +22,10 @@ const onboardingPages = <(int, String)>[
   (4, 'assets/images/onboarding/4.webp'),
 ];
 
-/// Shown once, on first launch: what the app does, one idea a page, on a light backdrop with soft
-/// green washes. Swipe from page to page; the last one has Get started. Skip leaves at once.
+/// The onboarding: everyone sees it once, when the app first opens after a fresh install, before Sign up
+/// and Sign in. What the app does, one idea a page, on a light backdrop with soft green washes. Swipe
+/// from page to page; the last has Continue. Skip leaves at once. Both lead to the welcome. The
+/// language is chosen in Profile, not here.
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
   @override
@@ -35,12 +36,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final _pages = PageController(keepPage: false); // always from page 1, also when replayed
   int _page = 0;
 
-  bool get _last => _page == onboardingPages.length - 1;
+  static final _count = onboardingPages.length;
+
+  bool get _last => _page == _count - 1;
 
   void _finish() {
-    ref.read(sessionProvider.notifier).finishOnboarding();
-    // Replayed from Developer options while logged in: back to the app, not to Log in.
-    context.go(ref.read(sessionProvider).signedIn ? '/home' : '/login');
+    ref.read(sessionProvider.notifier).finishIntro();
+    // Replayed from Developer options while signed in: back to the app.
+    context.go(ref.read(sessionProvider).signedIn ? '/home' : '/welcome');
   }
 
   void _goTo(int page) => MediaQuery.disableAnimationsOf(context)
@@ -102,12 +105,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     children: [
                       PageView.builder(
                         controller: _pages,
-                        itemCount: onboardingPages.length,
+                        itemCount: _count,
                         onPageChanged: (i) {
                           HapticFeedback.selectionClick(); // a tick as each page arrives, swiped or from a dot
                           setState(() => _page = i);
                         },
-                        itemBuilder: (context, i) => _Page(number: onboardingPages[i].$1, image: onboardingPages[i].$2),
+                        itemBuilder: (context, i) =>
+                            _Page(id: '${onboardingPages[i].$1}', image: onboardingPages[i].$2),
                       ),
                       // The dots stay put between the illustration and the text while the pages slide:
                       // the hidden copy of the text below them takes the same height as on the pages.
@@ -117,7 +121,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         bottom: 0,
                         child: Column(
                           children: [
-                            _Dots(page: _page, onTap: _goTo),
+                            _Dots(page: _page, count: _count, onTap: _goTo),
                             const SizedBox(height: _Page.dotsGap),
                             const Visibility(
                               visible: false,
@@ -136,7 +140,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   ),
                 ),
                 const SizedBox(height: AppSpace.s24),
-                // Room for the button on every page, so nothing moves when it shows on the last one.
+                // Room for the button on every page, so nothing moves when it comes and goes.
                 SizedBox(
                   height: AppSize.buttonHeight,
                   child: Center(
@@ -171,17 +175,17 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
 /// Which page is up. A dot can be tapped to go to its page.
 class _Dots extends StatelessWidget {
-  const _Dots({required this.page, required this.onTap});
-  final int page;
+  const _Dots({required this.page, required this.count, required this.onTap});
+  final int page, count;
   final ValueChanged<int> onTap;
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: context.t('onboard.step', {'n': page + 1, 'total': onboardingPages.length}),
+    label: context.t('onboard.step', {'n': page + 1, 'total': count}),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        for (var i = 0; i < onboardingPages.length; i++)
+        for (var i = 0; i < count; i++)
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => onTap(i),
@@ -205,8 +209,8 @@ class _Dots extends StatelessWidget {
 }
 
 class _Page extends StatelessWidget {
-  const _Page({required this.number, required this.image});
-  final int number;
+  const _Page({required this.id, required this.image});
+  final String id; // picks its strings
   final String image;
 
   static const dotsHeight = 8.0;
@@ -247,7 +251,7 @@ class _Page extends StatelessWidget {
               maintainState: true,
               child: ExcludeSemantics(child: _TallestText()),
             ),
-            _Text(number: number),
+            _Text(id: id),
           ],
         ),
       ],
@@ -260,13 +264,13 @@ class _TallestText extends StatelessWidget {
   const _TallestText();
 
   @override
-  Widget build(BuildContext context) => Stack(children: [for (final (n, _) in onboardingPages) _Text(number: n)]);
+  Widget build(BuildContext context) => Stack(children: [for (final (n, _) in onboardingPages) _Text(id: '$n')]);
 }
 
 /// A page's title and the sentence under it, centred.
 class _Text extends StatelessWidget {
-  const _Text({required this.number});
-  final int number;
+  const _Text({required this.id});
+  final String id;
 
   @override
   Widget build(BuildContext context) => SizedBox(
@@ -276,7 +280,7 @@ class _Text extends StatelessWidget {
         Semantics(
           header: true,
           child: AppText(
-            context.t('onboard.$number.title'),
+            context.t('onboard.$id.title'),
             style: AppType.onboardingTitle.copyWith(fontWeight: FontWeight.w600),
             align: TextAlign.center,
           ),
@@ -285,7 +289,7 @@ class _Text extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpace.s12),
           child: AppText(
-            context.t('onboard.$number.body'),
+            context.t('onboard.$id.body'),
             style: AppType.body,
             color: AppColors.muted,
             align: TextAlign.center,

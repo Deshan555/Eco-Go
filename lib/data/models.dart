@@ -148,11 +148,10 @@ class Profile {
     required this.roadId,
     required this.city,
     this.locale = 'en',
-    this.nic = '',
     this.email = '',
     this.picture,
   });
-  final String name, phone, houseNo, wardCode, roadId, city, locale, nic, email;
+  final String name, phone, houseNo, wardCode, roadId, city, locale, email;
 
   /// The profile picture: `avatar:N` for a built-in avatar, otherwise the path of a photo kept by the app.
   final String? picture;
@@ -165,7 +164,6 @@ class Profile {
     roadId: roadId,
     city: city,
     locale: locale,
-    nic: nic,
     email: email,
     picture: picture,
   );
@@ -178,12 +176,11 @@ class Profile {
     roadId: roadId ?? this.roadId,
     city: city,
     locale: locale ?? this.locale,
-    nic: nic,
     email: email,
     picture: picture,
   );
 
-  Profile withIdentity({required String name, required String phone, String? nic, String? email}) => Profile(
+  Profile withIdentity({required String name, required String phone, String? email}) => Profile(
     name: name,
     phone: phone,
     houseNo: houseNo,
@@ -191,7 +188,6 @@ class Profile {
     roadId: roadId,
     city: city,
     locale: locale,
-    nic: nic ?? this.nic,
     email: email ?? this.email,
     picture: picture,
   );
@@ -204,13 +200,12 @@ class Profile {
     roadId: j['roadId'] as String,
     city: j['city'] as String? ?? '',
     locale: j['locale'] as String? ?? 'en',
-    nic: j['nic'] as String? ?? '',
     email: j['email'] as String? ?? '',
     picture: j['picture'] as String?,
   );
   Map<String, dynamic> toJson() => {
     'name': name, 'phone': phone, 'houseNo': houseNo, 'wardCode': wardCode, //
-    'roadId': roadId, 'city': city, 'locale': locale, 'nic': nic, 'email': email, 'picture': picture,
+    'roadId': roadId, 'city': city, 'locale': locale, 'email': email, 'picture': picture,
   };
 }
 
