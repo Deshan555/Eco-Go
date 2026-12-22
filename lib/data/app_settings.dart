@@ -63,6 +63,7 @@ class AppSettings {
     this.navLabels = false,
     this.longToasts = false,
     this.haptics = false,
+    this.devBubble = false,
   });
 
   final Appearance appearance;
@@ -73,6 +74,7 @@ class AppSettings {
   final AutoCamera autoCamera;
   final double textScale; // one of [textScales]
   final bool boldText, wideSpacing, highContrast, reduceMotion, navLabels, longToasts, haptics;
+  final bool devBubble; // the developer circle over every screen (demo builds)
 
   static const textScales = [0.8, 0.9, 1.0, 1.25, 1.5];
 
@@ -91,6 +93,7 @@ class AppSettings {
     bool? navLabels,
     bool? longToasts,
     bool? haptics,
+    bool? devBubble,
   }) => AppSettings(
     appearance: appearance ?? this.appearance,
     colourStyle: colourStyle ?? this.colourStyle,
@@ -106,6 +109,7 @@ class AppSettings {
     navLabels: navLabels ?? this.navLabels,
     longToasts: longToasts ?? this.longToasts,
     haptics: haptics ?? this.haptics,
+    devBubble: devBubble ?? this.devBubble,
   );
 
   static T _pick<T extends Enum>(List<T> values, Object? name, T fallback) =>
@@ -128,6 +132,7 @@ class AppSettings {
       navLabels: j['navLabels'] == true,
       longToasts: j['longToasts'] == true,
       haptics: j['haptics'] == true,
+      devBubble: j['devBubble'] == true,
     );
   }
 
@@ -146,6 +151,7 @@ class AppSettings {
     'navLabels': navLabels,
     'longToasts': longToasts,
     'haptics': haptics,
+    'devBubble': devBubble,
   };
 }
 

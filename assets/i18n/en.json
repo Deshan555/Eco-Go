@@ -458,6 +458,8 @@
   "demo.gallery.sub": "Type, colours, icons and data check",
   "dev.title": "Developer tools",
   "dev.sub": "Test builds only: simulate states and fill in sample data.",
+  "dev.bubble": "Floating button",
+  "dev.bubble.sub": "A circle over every screen, to change the state from anywhere",
   "dev.data": "Sample data",
   "dev.screens": "Screens",
   "profile.row.dev.sub": "Collection state, sample data, tour and design gallery",

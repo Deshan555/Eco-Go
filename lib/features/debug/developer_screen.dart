@@ -4,18 +4,15 @@ import 'package:go_router/go_router.dart';
 
 import '../../data/models.dart';
 import '../../data/providers.dart';
-import '../../data/simulated_truck_source.dart';
 import '../../data/stores/stores.dart';
 import '../../i18n/strings.dart';
 import '../../theme/tokens.dart';
-import '../../theme/type.dart';
 import '../../ui/app_card.dart';
-import '../../ui/app_chip.dart';
 import '../../ui/app_scaffold.dart';
 import '../../ui/app_sheet.dart';
-import '../../ui/app_text.dart';
 import '../../ui/setting_row.dart';
 import '../../ui/toast.dart';
+import 'sim_controls.dart';
 
 /// Developer tools, from Profile in demo builds: every developer option on one page. The collection
 /// state first (there is no backend in v1, so this is how every state is reached), then sample data,
@@ -29,8 +26,7 @@ class DeveloperScreen extends ConsumerWidget {
     final config = ref.watch(configProvider);
     final profile = ref.watch(profileProvider);
     final reports = ref.watch(reportsProvider);
-    final sim = ref.watch(simSettingsProvider);
-    final setSim = ref.read(simSettingsProvider.notifier).set;
+    final settings = ref.watch(settingsProvider);
     final toast = ToastHost.of(context);
 
     void addSamples() {
@@ -110,48 +106,13 @@ class DeveloperScreen extends ConsumerWidget {
         children: [
           // The collection state: which scenario the simulated truck plays, and how.
           ...section('demo.scenario', [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(AppSpace.s10, AppSpace.s8, AppSpace.s10, AppSpace.s4),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppText(context.t('demo.note'), style: AppType.caption, color: AppColors.muted),
-                  const SizedBox(height: AppSpace.s8),
-                  Wrap(
-                    spacing: AppSpace.s8,
-                    runSpacing: AppSpace.s8,
-                    children: [
-                      for (final s in SimScenario.values)
-                        AppChip(
-                          label: context.t('demo.scenario.${s.name}'),
-                          selected: sim.scenario == s,
-                          onTap: () => setSim(sim.copyWith(scenario: s, run: sim.run + 1)),
-                        ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
+            ...simControls(context, ref),
             SettingRow(
-              icon: 'offline',
-              title: context.t('demo.stale'),
-              subtitle: context.t('demo.stale.sub'),
-              on: sim.stale,
-              onTap: () => setSim(sim.copyWith(stale: !sim.stale)),
-            ),
-            SettingRow(
-              icon: 'clock',
-              title: context.t('demo.fast'),
-              subtitle: context.t('demo.fast.sub'),
-              on: sim.fast,
-              onTap: () => setSim(sim.copyWith(fast: !sim.fast)),
-            ),
-            SettingRow(
-              icon: 'refresh',
-              title: context.t('demo.restart'),
-              subtitle: context.t('demo.restart.sub'),
-              chevron: false,
-              onTap: () => setSim(sim.copyWith(run: sim.run + 1)),
+              icon: 'bug',
+              title: context.t('dev.bubble'),
+              subtitle: context.t('dev.bubble.sub'),
+              on: settings.devBubble,
+              onTap: () => ref.read(settingsProvider.notifier).set(settings.copyWith(devBubble: !settings.devBubble)),
             ),
           ]),
           ...section('dev.data', [

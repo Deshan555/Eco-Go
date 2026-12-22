@@ -9,6 +9,7 @@ import 'data/app_settings.dart';
 import 'data/providers.dart';
 import 'data/stores/stores.dart';
 import 'features/auth/auth_service.dart' show signupProvider;
+import 'features/debug/dev_bubble.dart';
 import 'features/reminders/reminders_sheet.dart' show scheduleEveningReminders;
 import 'i18n/strings.dart';
 import 'theme/tokens.dart';
@@ -142,7 +143,7 @@ class _AppState extends ConsumerState<App> {
                   // Toasts sit over the pages, outside any page's Material: this one gives them text styles.
                   child: Material(
                     type: MaterialType.transparency,
-                    child: ToastHost(child: child!),
+                    child: ToastHost(child: DevBubble(child: child!)),
                   ),
                 ),
               ),
