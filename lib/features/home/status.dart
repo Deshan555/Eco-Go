@@ -2,7 +2,17 @@ import '../../config/categories.dart';
 import '../../data/models.dart';
 import '../../data/truck_source.dart';
 
-enum CollectionState { scheduled, approaching, completed, delayed, none }
+enum CollectionState {
+  scheduled,
+  approaching,
+  completed,
+  delayed,
+  cancelled,
+  none;
+
+  /// Whether there is a truck out to follow: on its way, or late.
+  bool get truckOut => this == approaching || this == delayed;
+}
 
 class StatusInput {
   const StatusInput({
@@ -11,6 +21,7 @@ class StatusInput {
     required this.window,
     required this.userRoadId,
     required this.tripRoadIds,
+    this.cancelled = false,
     this.delay,
     this.delayReasonKey,
     this.fix,
@@ -22,6 +33,7 @@ class StatusInput {
   final DateTime now;
   final CategoryId? category; // null = no collection today
   final TimeWindow window;
+  final bool cancelled; // the council called today's collection off
   final TimeWindow? delay;
   final String? delayReasonKey;
   final TruckFix? fix; // last known fix, even if old
@@ -71,7 +83,7 @@ class CollectionStatus {
 const staleAfter = Duration(minutes: 5);
 
 /// Pure function. First matching rule wins:
-/// no category -> none; passed -> completed; delay -> delayed; any fix -> approaching; else scheduled.
+/// no category -> none; passed -> completed; cancelled; delay -> delayed; any fix -> approaching; else scheduled.
 CollectionStatus deriveStatus(StatusInput input) {
   final fix = input.fix;
   final tracked = input.userRoadProgress != null && input.tripRoadIds.contains(input.userRoadId);
@@ -112,6 +124,7 @@ CollectionStatus deriveStatus(StatusInput input) {
   );
 
   if (input.passedUserRoadAt != null) return build(CollectionState.completed, progressOverride: 1);
+  if (input.cancelled) return build(CollectionState.cancelled, progressOverride: 0);
   if (input.delay != null) return build(CollectionState.delayed);
   // For a road off the trip there is no passing to see: a finished trip leaves only the planned window.
   if (fix != null && (tracked || fix.progress < 1)) return build(CollectionState.approaching, eta: true);

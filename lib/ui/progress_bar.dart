@@ -2,117 +2,74 @@ import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter/widgets.dart';
 
 import '../theme/tokens.dart';
-import '../theme/type.dart';
-import 'app_icon.dart';
-import 'app_text.dart';
 
-/// The status card's live tracker: named steps on one line. A step that has been reached is a green
-/// disc with a tick and the line up to it is green; the steps still to come are rings.
-class StepTracker extends StatefulWidget {
-  const StepTracker({
+/// How far the truck is on its way to the citizen's road: one bar that fills up. When it is late, the
+/// delay is a stretch in its own colour after the part already done.
+class TripBar extends StatefulWidget {
+  const TripBar({
     super.key,
-    required this.labels,
-    required this.reached,
-    this.vibrateAt = const {},
+    required this.value,
+    required this.step,
+    required this.label,
     this.onSurface = false,
+    this.color = AppColors.accent,
+    this.height = 6,
+    this.delay = 0,
   });
-  final List<String> labels;
-  final int reached; // how many steps, from the first, have been reached
+
+  static final delayColor = StatusLook.delayed.accent;
+
+  final double value; // 0 at the start of the trip, 1 on the citizen's road
+
+  /// Where the trip is: 1 on route, 2 near, 3 here, 4 done. The phone vibrates once as it becomes 2, and 3.
+  final int step;
+  final String label; // that step's name, for screen readers
+  final Color color; // of the filled part
+  final double height;
+  final double delay; // how much of the bar the delay takes, 0 to 1; 0 = on time
   final bool onSurface; // drawn on a light sheet instead of the deep green card
 
-  /// Step counts that make the phone vibrate once, at the moment the tracker advances to them.
-  final Set<int> vibrateAt;
-
   @override
-  State<StepTracker> createState() => _StepTrackerState();
+  State<TripBar> createState() => _TripBarState();
 }
 
-class _StepTrackerState extends State<StepTracker> {
-  List<String> get labels => widget.labels;
-  int get reached => widget.reached;
-
+class _TripBarState extends State<TripBar> {
   @override
-  void didUpdateWidget(StepTracker old) {
+  void didUpdateWidget(TripBar old) {
     super.didUpdateWidget(old);
-    if (reached > old.reached && widget.vibrateAt.contains(reached)) HapticFeedback.vibrate();
+    if (widget.step > old.step && (widget.step == 2 || widget.step == 3)) HapticFeedback.vibrate();
   }
+
+  /// A part of the bar from its left end to [to].
+  Widget _part(double to, Color color) => AnimatedFractionallySizedBox(
+    duration: MediaQuery.disableAnimationsOf(context) ? AppMotion.reduced : AppMotion.progress,
+    curve: AppMotion.curve,
+    alignment: Alignment.centerLeft,
+    widthFactor: to.clamp(0.0, 1.0),
+    heightFactor: 1,
+    child: DecoratedBox(
+      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(AppRadius.pill)),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: [
-      for (final (i, l) in labels.indexed)
-        if (i < reached) l,
-    ].join(', '),
-    child: ExcludeSemantics(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    label: widget.label,
+    child: Container(
+      height: widget.height,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: widget.onSurface ? AppColors.line : AppColors.deepLine,
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+      ),
+      child: Stack(
+        fit: StackFit.expand,
         children: [
-          for (final (i, label) in labels.indexed)
-            Expanded(
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      // The line arrives lit when this step is reached, and leaves lit when the next one is.
-                      Expanded(
-                        child: _Line(show: i > 0, lit: i < reached, onSurface: widget.onSurface),
-                      ),
-                      _Dot(done: i < reached, onSurface: widget.onSurface),
-                      Expanded(
-                        child: _Line(show: i < labels.length - 1, lit: i + 1 < reached, onSurface: widget.onSurface),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: AppSpace.s6),
-                  AppText(
-                    label,
-                    style: AppType.tag,
-                    color: widget.onSurface
-                        ? (i < reached ? AppColors.ink : AppColors.muted)
-                        : (i < reached ? AppColors.onDeep : AppColors.onDeepMuted),
-                    align: TextAlign.center,
-                    maxLines: 2,
-                  ),
-                ],
-              ),
-            ),
+          // The delay lies under the part done, and shows past its end.
+          if (widget.delay > 0) _part(widget.value + widget.delay, TripBar.delayColor),
+          _part(widget.step >= 3 ? 1 : widget.value, widget.color),
         ],
       ),
     ),
-  );
-}
-
-class _Line extends StatelessWidget {
-  const _Line({required this.show, required this.lit, required this.onSurface});
-  final bool show, lit, onSurface;
-  @override
-  Widget build(BuildContext context) => AnimatedContainer(
-    duration: MediaQuery.disableAnimationsOf(context) ? AppMotion.reduced : AppMotion.base,
-    height: 3,
-    color: !show
-        ? AppColors.transparent
-        : lit
-        ? AppColors.accent
-        : onSurface
-        ? AppColors.line
-        : AppColors.deepLine,
-  );
-}
-
-class _Dot extends StatelessWidget {
-  const _Dot({required this.done, required this.onSurface});
-  final bool done, onSurface;
-  @override
-  Widget build(BuildContext context) => AnimatedContainer(
-    duration: MediaQuery.disableAnimationsOf(context) ? AppMotion.reduced : AppMotion.base,
-    width: 28,
-    height: 28,
-    alignment: Alignment.center,
-    decoration: BoxDecoration(
-      color: done ? AppColors.accent : (onSurface ? AppColors.surface : AppColors.deep),
-      shape: BoxShape.circle,
-      border: Border.all(color: done ? AppColors.accent : (onSurface ? AppColors.line : AppColors.deepLine), width: 2),
-    ),
-    child: done ? const AppIcon('check', size: 16, color: AppColors.onAccent) : null,
   );
 }

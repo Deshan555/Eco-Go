@@ -10,6 +10,8 @@ import 'package:dumpster/config/categories.dart';
 import 'package:dumpster/data/models.dart';
 import 'package:dumpster/data/routes_repository.dart';
 import 'package:dumpster/data/schedule_repository.dart';
+import 'package:dumpster/features/home/status.dart';
+import 'package:dumpster/features/track/trip_sheet.dart';
 import 'package:dumpster/data/simulated_truck_source.dart';
 import 'package:dumpster/data/trips_repository.dart';
 import 'package:dumpster/data/truck_source.dart';
@@ -250,6 +252,21 @@ void main() {
       final alm = (await trips.tripFor('ALM', Shift.day))!;
       expect(alm.id, 'trip-alm-d');
       expect(alm.roadIds, isNotEmpty);
+    });
+
+    test('a delay is a stretch of the route after the truck, before the citizen\'s road', () async {
+      final plan = (await trips.plan('MTK', Shift.day, roadId: 'RD0074'))!;
+      final setup = TripSetup(plan: plan, userIndex: 3);
+      final window = (start: DateTime(2026, 12, 8, 7), end: DateTime(2026, 12, 8, 10));
+      final delay = (start: DateTime(2026, 12, 8, 10), end: DateTime(2026, 12, 8, 13));
+      CollectionStatus late(CollectionState state) =>
+          CollectionStatus(state: state, window: window, delay: delay, progress: 0.2);
+      // Half of the time from 7 to 13 is lost, so half of the way left: from 20% to 60%.
+      final path = tripDelayPath(late(CollectionState.delayed), setup), target = setup.userStartM!;
+      expect(metresBetween(path.first, plan.positionAt(target * 0.2)), lessThan(1));
+      expect(metresBetween(path.last, plan.positionAt(target * 0.6)), lessThan(1));
+      expect(tripDelayPath(late(CollectionState.approaching), setup), isEmpty);
+      expect(tripDelayPath(late(CollectionState.delayed), TripSetup(plan: plan)), isEmpty);
     });
 
     test('road line marks passed, now and ahead around the fix', () async {

@@ -17,6 +17,7 @@ void main() {
     TruckFix? fix,
     DateTime? passedAt,
     TimeWindowOrNull delay,
+    bool cancelled = false,
     double? userRoadProgress = 0.5,
     String userRoadId = 'B',
   }) => StatusInput(
@@ -27,6 +28,7 @@ void main() {
     tripRoadIds: roads,
     fix: fix,
     passedUserRoadAt: passedAt,
+    cancelled: cancelled,
     delay: delay,
     delayReasonKey: delay == null ? null : 'delay.repair',
     userRoadProgress: userRoadProgress,
@@ -94,6 +96,15 @@ void main() {
     expect(s.delayReasonKey, 'delay.repair');
     expect(s.etaMin, isNull);
     expect(s.progress, closeTo(0.22, 1e-9));
+  });
+
+  test('cancelled wins over a delay and a fix, but not over a truck that has been', () {
+    final s = deriveStatus(input(cancelled: true, fix: fix(), delay: (start: now, end: now)));
+    expect(s.state, CollectionState.cancelled);
+    expect(s.etaMin, isNull);
+    expect(s.progress, 0);
+    expect(deriveStatus(input(cancelled: true, passedAt: now)).state, CollectionState.completed);
+    expect(deriveStatus(input(cancelled: true, category: null)).state, CollectionState.none);
   });
 
   test('a delay without any fix is still delayed', () {

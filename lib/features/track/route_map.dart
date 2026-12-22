@@ -291,6 +291,7 @@ class RouteMap extends StatefulWidget {
     required this.look,
     required this.cacheBytes,
     required this.homeLabel,
+    this.delayed = const [],
     this.initialFocus = const [],
     this.coverage = const [],
     this.roadNames = const [],
@@ -314,6 +315,7 @@ class RouteMap extends StatefulWidget {
   final Map3d look; // what the map draws, from app config, never hard-coded
   final int cacheBytes; // largest size of the map kept on the phone
   final String homeLabel;
+  final List<LatLng> delayed; // the stretch of the route held up by a delay; empty = on time
   final double topInset; // where the map's own controls start, below the bars laid over it
   final double bottomInset; // part of the map hidden by the sheet at its resting size
   final List<List<LatLng>> coverage; // outer bound of each covered ward, drawn under the route
@@ -672,6 +674,17 @@ class _RouteMapState extends State<RouteMap> {
             dashArray: widget.stale ? const .literal([0.4, 2.4]) : null,
             anchor: _ground,
           ),
+        // The delay: amber as on the trip's bar, and wider with a dark edge, so it shows on a route
+        // line of any ward's colour.
+        if (widget.delayed.length > 1) ...[
+          for (final (color, width) in [(StatusLook.delayed.start, 11.0), (StatusLook.delayed.accent, 7.0)])
+            PolylineLayer(
+              polylines: [_line(widget.delayed)],
+              color: .literal(color),
+              width: .literal(width),
+              anchor: _ground,
+            ),
+        ],
         if (widget.stops.isNotEmpty)
           CircleLayer(
             points: [for (final s in widget.stops) Feature(geometry: Point(_geo(s)))],

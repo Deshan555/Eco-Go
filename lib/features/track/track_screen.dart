@@ -202,6 +202,7 @@ class _TrackScreenState extends ConsumerState<TrackScreen> with SingleTickerProv
     final setup = setupAsync.value;
     final fix = ref.watch(truckTrackProvider.select((t) => t.fix));
     final stale = ref.watch(collectionStatusProvider.select((s) => s.value?.stale ?? false));
+    final delayed = tripDelayPath(ref.watch(collectionStatusProvider).value, setup);
     final top = MediaQuery.paddingOf(context).top;
     final map = map3d(ref.watch(settingsProvider.select((s) => s.mapStyle)));
     final tilted = ref.watch(settingsProvider.select((s) => s.map3d));
@@ -267,6 +268,7 @@ class _TrackScreenState extends ConsumerState<TrackScreen> with SingleTickerProv
                   onReady: _mapReady,
                   passed: fix == null ? const [] : passed,
                   ahead: fix == null ? plan.path : ahead,
+                  delayed: delayed,
                   stops: plan.stops,
                   coverage: ref.watch(coverageProvider).value ?? const [],
                   roadNames: [

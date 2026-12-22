@@ -15,7 +15,7 @@ import '../home/providers.dart';
 import '../home/status.dart';
 import '../../ui/progress_bar.dart';
 import 'markers.dart';
-import 'trip_sheet.dart' show tripStepLabels, tripStepsReached;
+import 'trip_sheet.dart' show tripBarLabel, tripDelayShare, tripStepsReached;
 
 /// The trip at a glance, floating over the map: where the truck is now and the citizen's address,
 /// when it arrives, the trip's steps, and which truck it is. Tapping it
@@ -57,12 +57,15 @@ class TripCard extends ConsumerWidget {
     final vehicle = setup.plan.trip.vehicle;
     final cat = status.category == null ? null : categories[status.category]!;
 
+    final planned = status.delay ?? status.window;
     // At the bottom left: when it arrives, when it came, or the planned window.
     final (String whenLabel, String whenValue) = onWay
         ? (context.t('track.card.eta'), formatTime(status.etaAt!))
         : done && status.passedAt != null
         ? (context.t('track.card.done'), formatTime(status.passedAt!))
-        : (context.t('track.card.planned'), formatWindow(status.window.start, status.window.end));
+        : status.state == CollectionState.cancelled
+        ? (context.t('home.over.none'), context.t('home.chip.cancelled'))
+        : (context.t('track.card.planned'), formatWindow(planned.start, planned.end));
 
     return Pressable(
       onTap: onOpen,
@@ -90,10 +93,16 @@ class TripCard extends ConsumerWidget {
                 ),
               ],
             ),
-            // The trip's steps, as on the sheet: on route, near you, here, done.
+            // How far it is on its way, as on the sheet.
             if (reached != null) ...[
               const SizedBox(height: AppSpace.s16),
-              StepTracker(labels: tripStepLabels(context), reached: reached, onSurface: true),
+              TripBar(
+                value: status.progress,
+                step: reached,
+                delay: tripDelayShare(status),
+                label: tripBarLabel(context, status, reached),
+                onSurface: true,
+              ),
             ],
             const SizedBox(height: AppSpace.s12),
             // When it arrives, and which truck it is.

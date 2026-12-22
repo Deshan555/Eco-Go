@@ -8,7 +8,7 @@ import 'truck_source.dart';
 /// What the truck does. [clock] is the app as it is: every trip sets off at its fixed time and the truck is
 /// where the phone's clock puts it. The others are played from Developer tools only, to see a state at any
 /// time of day, and take the place of the clock until [clock] is picked again or the app restarts.
-enum SimScenario { clock, approaching, scheduled, completed, delayed, none }
+enum SimScenario { clock, approaching, scheduled, completed, delayed, cancelled, none }
 
 @immutable
 class SimSettings {
@@ -124,7 +124,7 @@ class SimulatedTruckSource implements TruckSource {
         );
         return;
       }
-      if (const {SimScenario.scheduled, SimScenario.none}.contains(s.scenario)) return;
+      if (const {SimScenario.scheduled, SimScenario.cancelled, SimScenario.none}.contains(s.scenario)) return;
       if (s.stale) {
         if (!staleSent) {
           staleSent = true;

@@ -170,6 +170,7 @@ final collectionStatusProvider = Provider<AsyncValue<CollectionStatus>>((ref) {
             ? null
             : day.category ?? CategoryId.org,
         window: day.window,
+        cancelled: sim.scenario == SimScenario.cancelled,
         userRoadId: profile.roadId,
         tripRoadIds: trip?.plan.trip.roadIds ?? const [],
         delay: delayed

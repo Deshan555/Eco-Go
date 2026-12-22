@@ -109,17 +109,25 @@ class _HandoverBodyState extends ConsumerState<_HandoverBody> {
                   semanticLabel: context.t('handover.photo.add'),
                   child: Container(
                     width: 96,
-                    height: 96,
+                    constraints: const BoxConstraints(minHeight: 96), // taller when large text wraps
+                    padding: const EdgeInsets.symmetric(vertical: AppSpace.s6),
                     decoration: BoxDecoration(
                       color: AppColors.chip,
                       borderRadius: BorderRadius.circular(AppRadius.row),
                     ),
                     child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         const AppIcon('camera', size: AppSize.iconAlone),
                         const SizedBox(height: AppSpace.s6),
-                        ExcludeSemantics(child: AppText(context.t('handover.photo.add'), style: AppType.caption)),
+                        ExcludeSemantics(
+                          child: AppText(
+                            context.t('handover.photo.add'),
+                            style: AppType.caption,
+                            align: TextAlign.center,
+                          ),
+                        ),
                       ],
                     ),
                   ),

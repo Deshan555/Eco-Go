@@ -218,12 +218,6 @@ abstract final class AppColors {
     Color(0xFFFBDDE8), Color(0xFFFFF4B8), Color(0xFFD3EFEE), Color(0xFFEDE5D6), Color(0xFFDDE2F8),
   ];
 
-  static const deepGradient = LinearGradient(
-    begin: Alignment.centerLeft,
-    end: Alignment.centerRight,
-    colors: [deepStart, deep, deepEnd],
-  );
-
   /// A top card (tips): the strong end of the light green at the top-left, paling to the bottom-right.
   static const topCardGradient = LinearGradient(
     begin: Alignment.topLeft,
@@ -283,6 +277,85 @@ abstract final class AppSize {
 }
 
 const double kHit = 44; // minimum touch target
+
+/// The colours of Home's status card in one state, the same in every theme: a deep gradient (left to
+/// right) under white text, one accent for the bar and the main button, and a light tint for
+/// the skyline. The state is always named in words too, never told by colour alone.
+class StatusLook {
+  const StatusLook(
+    this.start,
+    this.middle,
+    this.end, {
+    required this.accent,
+    required this.onAccent,
+    required this.tint,
+  });
+  final Color start, middle, end, accent, onAccent, tint;
+
+  LinearGradient get gradient => LinearGradient(colors: [start, middle, end]);
+
+  static const _ink = Color(0xFF16181A);
+
+  /// On its way: the app's own green.
+  static const approaching = StatusLook(
+    AppColors.deepStart,
+    AppColors.deep,
+    AppColors.deepEnd, //
+    accent: AppColors.accent,
+    onAccent: AppColors.onAccent,
+    tint: AppColors.accentLight,
+  );
+
+  /// Planned, not out yet: blue.
+  static const scheduled = StatusLook(
+    Color(0xFF1D3F66),
+    Color(0xFF11263F),
+    Color(0xFF0B1A2C), //
+    accent: Color(0xFF7DB5F5),
+    onAccent: _ink,
+    tint: Color(0xFFA9CEF8),
+  );
+
+  /// Late: amber.
+  static const delayed = StatusLook(
+    Color(0xFF58370D),
+    Color(0xFF3F270A),
+    Color(0xFF2A1906), //
+    accent: Color(0xFFF6B94A),
+    onAccent: _ink,
+    tint: Color(0xFFFBD48D),
+  );
+
+  /// The truck has been: teal.
+  static const passed = StatusLook(
+    Color(0xFF104A4C),
+    Color(0xFF0B3638),
+    Color(0xFF072527), //
+    accent: Color(0xFF54CFC0),
+    onAccent: _ink,
+    tint: Color(0xFF96E3D9),
+  );
+
+  /// Not coming today: red.
+  static const cancelled = StatusLook(
+    Color(0xFF6E2226),
+    Color(0xFF431316),
+    Color(0xFF2D0C0F), //
+    accent: Color(0xFFFF9C96),
+    onAccent: _ink,
+    tint: Color(0xFFFFBDB9),
+  );
+
+  /// Nothing planned: grey.
+  static const none = StatusLook(
+    Color(0xFF3B4046),
+    Color(0xFF2A2D31),
+    Color(0xFF1C1E21), //
+    accent: Color(0xFFE4E6E8),
+    onAccent: _ink,
+    tint: Color(0xFFD0D3D6),
+  );
+}
 
 /// Shadows belong only to things that float: over the map, and the navigation bar. Cards have none.
 abstract final class AppShadows {

@@ -21,7 +21,8 @@ const _regular = FontWeight.w400, _medium = FontWeight.w500, _semi = FontWeight.
 /// Emphasis comes from weight 500, not size. Use 600 only for the one thing that is live or reached.
 abstract final class AppType {
   // Titles
-  static TextStyle get brandTitle => _s(38, 44, _regular, -1.1); // the hero card's headline
+  static TextStyle get heroTitle => _s(46, 54, _semi, -1.5); // the hero card's headline: the countdown
+  static TextStyle get brandTitle => _s(38, 44, _regular, -1.1); // the app's name
   static TextStyle get onboardingTitle => _s(27, 34, _regular, -0.7); // a long hero headline
   static TextStyle get authTitle => _s(25, 32, _regular, -0.6);
   static TextStyle get pageTitle => _s(24, 31, _regular, -0.5);

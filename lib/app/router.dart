@@ -19,7 +19,6 @@ import '../features/debug/developer_screen.dart';
 import '../features/debug/gallery_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/home/providers.dart' show collectionStatusProvider, liveTripSyncProvider;
-import '../features/home/status.dart' show CollectionState;
 import '../features/profile/accessibility_screen.dart';
 import '../features/profile/address_form_screen.dart';
 import '../features/profile/address_search_screen.dart';
@@ -235,12 +234,12 @@ class _Pushed extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(backgroundColor: AppColors.bg, body: child);
 }
 
-/// The tabs on the bar, as indexes into [tabs]. Once today's collection is over there is no truck
-/// to follow, so Track leaves the bar; it stays while it is the [current] tab, and comes back with
-/// the next trip.
-List<int> shownTabs(List<TabSpec> tabs, {required bool trackEnded, required int current}) => [
+/// The tabs on the bar, as indexes into [tabs]. Without a truck to follow (scheduled, passed,
+/// cancelled or no collection) Track is not on the bar; it stays while it is the [current] tab, and
+/// comes back once the truck is out.
+List<int> shownTabs(List<TabSpec> tabs, {required bool hideTrack, required int current}) => [
   for (var i = 0; i < tabs.length; i++)
-    if (!(trackEnded && tabs[i].id == 'track' && i != current)) i,
+    if (!(hideTrack && tabs[i].id == 'track' && i != current)) i,
 ];
 
 /// Whether this run of the app has asked for notification access yet.
@@ -296,8 +295,12 @@ class TabShell extends ConsumerWidget {
     }
     final reduce = MediaQuery.disableAnimationsOf(context);
     final tabs = ref.watch(configProvider).tabs;
-    final ended = ref.watch(collectionStatusProvider.select((s) => s.value?.state == CollectionState.completed));
-    final shown = shownTabs(tabs, trackEnded: ended, current: shell.currentIndex);
+    final noTruck = ref.watch(collectionStatusProvider.select((s) => s.value?.state.truckOut == false));
+    final shown = shownTabs(
+      tabs,
+      hideTrack: noTruck && !touring /* the tour shows every tab */,
+      current: shell.currentIndex,
+    );
     final scaffold = Scaffold(
       backgroundColor: AppColors.bg,
       extendBody: true, // the page shows around and behind the floating bar

@@ -1,7 +1,8 @@
 import '../features/home/status.dart';
+import '../theme/tokens.dart' show StatusLook;
 import '../ui/app_chip.dart' show Tone;
 
-enum HeroValue { windowStart, eta, passedAt, delayStart, noCollection }
+enum HeroValue { windowStart, eta, passedAt, delayStart, cancelled, noCollection }
 
 /// Named actions, resolved in one place (features/actions.dart), so config never holds closures.
 enum AppAction { openReminders, goSchedule, goTrack, goReport, startMissedReport }
@@ -10,6 +11,8 @@ class HomeStateConfig {
   const HomeStateConfig({
     required this.chipKey,
     required this.tone,
+    required this.look,
+    required this.icon,
     required this.hero,
     required this.overKey,
     required this.leadKey,
@@ -19,19 +22,21 @@ class HomeStateConfig {
     required this.primaryAction,
     required this.secondaryKey,
     required this.secondaryAction,
-    this.showProgress = false,
   });
   final String chipKey, overKey, leadKey, subKey, primaryKey, primaryIcon, secondaryKey;
   final Tone tone;
+  final StatusLook look; // the status card's colours
+  final String icon; // on the developer circle
   final HeroValue hero;
   final AppAction primaryAction, secondaryAction;
-  final bool showProgress;
 }
 
 const homeStates = <CollectionState, HomeStateConfig>{
   CollectionState.scheduled: HomeStateConfig(
     chipKey: 'home.chip.scheduled',
     tone: Tone.neutral,
+    look: StatusLook.scheduled,
+    icon: 'clock',
     hero: HeroValue.windowStart, //
     overKey: 'home.over.today',
     leadKey: 'home.lead.scheduled',
@@ -45,6 +50,8 @@ const homeStates = <CollectionState, HomeStateConfig>{
   CollectionState.approaching: HomeStateConfig(
     chipKey: 'home.chip.approaching',
     tone: Tone.positive,
+    look: StatusLook.approaching,
+    icon: 'truck',
     hero: HeroValue.eta, //
     overKey: 'home.over.today',
     leadKey: 'home.lead.approaching',
@@ -54,11 +61,12 @@ const homeStates = <CollectionState, HomeStateConfig>{
     primaryAction: AppAction.goTrack,
     secondaryKey: 'action.notify',
     secondaryAction: AppAction.openReminders,
-    showProgress: true,
   ),
   CollectionState.completed: HomeStateConfig(
     chipKey: 'home.chip.passed',
     tone: Tone.positive,
+    look: StatusLook.passed,
+    icon: 'checkCircle',
     hero: HeroValue.passedAt, //
     overKey: 'home.over.today',
     leadKey: 'home.lead.completed',
@@ -72,6 +80,8 @@ const homeStates = <CollectionState, HomeStateConfig>{
   CollectionState.delayed: HomeStateConfig(
     chipKey: 'home.chip.delayed',
     tone: Tone.notice,
+    look: StatusLook.delayed,
+    icon: 'alert',
     hero: HeroValue.delayStart, //
     overKey: 'home.over.delayed',
     leadKey: 'home.lead.delayed',
@@ -81,11 +91,27 @@ const homeStates = <CollectionState, HomeStateConfig>{
     primaryAction: AppAction.goTrack,
     secondaryKey: 'action.notify',
     secondaryAction: AppAction.openReminders,
-    showProgress: true,
+  ),
+  CollectionState.cancelled: HomeStateConfig(
+    chipKey: 'home.chip.cancelled',
+    tone: Tone.notice,
+    look: StatusLook.cancelled,
+    icon: 'ban',
+    hero: HeroValue.cancelled, //
+    overKey: 'home.over.none',
+    leadKey: 'home.lead.cancelled',
+    subKey: 'home.sub.none',
+    primaryKey: 'action.schedule',
+    primaryIcon: 'calendar',
+    primaryAction: AppAction.goSchedule,
+    secondaryKey: 'action.remind',
+    secondaryAction: AppAction.openReminders,
   ),
   CollectionState.none: HomeStateConfig(
     chipKey: 'home.chip.none',
     tone: Tone.neutral,
+    look: StatusLook.none,
+    icon: 'calendar',
     hero: HeroValue.noCollection, //
     overKey: 'home.over.none',
     leadKey: 'home.lead.none',

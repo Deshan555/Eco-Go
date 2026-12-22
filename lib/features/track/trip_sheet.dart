@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:latlong2/latlong.dart' show LatLng;
 
 import '../../config/categories.dart';
 import '../../data/providers.dart';
@@ -167,13 +168,13 @@ class TripSheetContent extends ConsumerWidget {
   }
 }
 
-/// How many of the trip's steps (on route, near you, here, done) the truck has reached: on route
-/// once it is out, near you one road away, here on the citizen's road, then done. Null while it is
-/// not on its way, when the steps are not shown.
+/// How many of the trip's steps (on route, near you, here) the truck has reached: on route once it
+/// is out, near you one road away, here on the citizen's road. A late truck is still on route. Null
+/// before it is out and reporting, when it is cancelled, or once it has passed: the bar is not shown then.
 int? tripStepsReached(CollectionStatus s, TripSetup? setup) {
   final tracked = setup?.tracked ?? false;
-  if (s.state == CollectionState.completed && tracked) return 4;
   final onWay = s.state == CollectionState.approaching && tracked && !s.stale && s.etaAt != null;
+  if (tracked && s.state == CollectionState.delayed) return 1;
   if (!onWay) return null;
   final roads = setup!.plan.roads;
   final current = roads.indexWhere((r) => r.route.id == s.currentRoadId);
@@ -184,6 +185,33 @@ int? tripStepsReached(CollectionStatus s, TripSetup? setup) {
       ? 2
       : 1;
 }
+
+/// How much of the trip's bar the delay takes: its share of the time from the first planned start to the
+/// end of the new window, on the way that is left. 0 when the truck is not late.
+double tripDelayShare(CollectionStatus s) {
+  final delay = s.delay;
+  if (s.state != CollectionState.delayed || delay == null) return 0;
+  final all = delay.end.difference(s.window.start).inSeconds;
+  if (all <= 0) return 0;
+  return (1 - s.progress) * (delay.start.difference(s.window.start).inSeconds / all).clamp(0.0, 1.0);
+}
+
+/// The stretch of the trip's path that the delay takes, for the map: the same one as on the bar
+/// ([tripDelayShare]), on the way to the citizen's road. Empty when the truck is not late.
+List<LatLng> tripDelayPath(CollectionStatus? s, TripSetup? setup) {
+  if (s == null || setup == null || !setup.tracked) return const [];
+  final share = tripDelayShare(s);
+  if (share <= 0) return const [];
+  final target = setup.userStartM!;
+  return setup.plan.section(s.progress * target, (s.progress + share) * target);
+}
+
+/// What the trip's bar says to screen readers: the step reached, or that the truck is late.
+String tripBarLabel(BuildContext context, CollectionStatus s, int? reached) => reached == null
+    ? ''
+    : s.state == CollectionState.delayed
+    ? context.t('home.chip.delayed')
+    : tripStepLabels(context)[reached - 1];
 
 /// The names of the trip's steps, in order.
 List<String> tripStepLabels(BuildContext context) => [
@@ -232,6 +260,12 @@ class _TripHero extends ConsumerWidget {
         context.t('track.none.title'),
         context.t('track.none.body'),
         'calendar',
+      ),
+      CollectionState.cancelled => (
+        context.t('home.chip.cancelled'),
+        context.t('home.lead.cancelled'),
+        context.t('track.cancelled.body'),
+        'ban',
       ),
       _ when !tracked => (
         formatPlanned(s.window.start),
@@ -286,18 +320,19 @@ class _TripHero extends ConsumerWidget {
       ),
     };
 
+    final reached = tripStepsReached(s, setup);
     Widget hero(String big) => StatusHero(
       flat: true,
       big: big,
       steadyBig: onWay,
       category: s.category == null ? null : context.t(categories[s.category]!.labelKey),
-      art: 'assets/illustrations/colombo_skyline.webp',
-      artTint: AppColors.accentLight,
       lead: lead,
       sub: sub,
       infoIcon: icon,
-      steps: tripStepLabels(context),
-      reached: tripStepsReached(s, setup),
+      progress: s.progress,
+      delay: tripDelayShare(s),
+      stepLabel: tripBarLabel(context, s, reached),
+      reached: reached,
       sideLabel: context.t('home.hero.estimated'),
       sideValue: onWay ? formatTime(s.etaAt!) : null,
       primaryLabel: context.t(follow ? 'track.following' : 'track.follow'),

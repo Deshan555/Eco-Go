@@ -8,9 +8,13 @@ import '../ui/motion.dart';
 import '../ui/pressable.dart';
 import '../ui/progress_bar.dart';
 
-/// Home's status card: deep green in both themes, with a road drawn into its top-right corner.
-/// The headline and a line under it, the live step tracker when the truck is out, one sentence
-/// in a glass row (with the expected time beside it when there is one), then the two actions.
+/// The collection after today's, for the last row of the card.
+typedef NextCollection = ({Color dot, String text, VoidCallback onTap});
+
+/// Home's status card, in the colours of the collection's state ([StatusLook]), with the skyline along its foot.
+/// The headline and a line under it, a progress bar when the truck is out, one sentence
+/// in a glass row (with the expected time beside it when there is one), then the two actions, and
+/// the next collection under a line.
 class StatusHero extends StatelessWidget {
   const StatusHero({
     super.key,
@@ -23,33 +27,45 @@ class StatusHero extends StatelessWidget {
     required this.secondaryLabel,
     required this.onSecondary,
     required this.secondaryIcon,
-    this.art = 'assets/illustrations/hero_road.webp',
-    this.artTint,
+    this.look = StatusLook.approaching,
     this.showActions = true,
+    this.tappable = true,
     this.primaryArrow = true,
     this.steadyBig = false,
     this.category,
     this.infoIcon = 'info',
     this.sideLabel = '',
     this.sideValue,
-    this.steps = const [],
+    this.progress = 0,
+    this.delay = 0,
+    this.stepLabel = '',
     this.reached,
     this.flat = false,
+    this.large = false,
+    this.next,
   });
 
   final String big, lead, sub, primaryLabel, primaryIcon, secondaryLabel;
   final String secondaryIcon, infoIcon, sideLabel;
-  final String art; // the drawing in the top-right corner
-  final Color? artTint; // redraws a dark line drawing in one light colour
+  static const skylineOpacity = 0.2;
+  final StatusLook look; // the state's colours
   final bool showActions; // false: no buttons, and the whole card does [onPrimary]
+  final bool tappable; // false: without its buttons, the card only informs
   final bool primaryArrow; // false when the main action is a switch, not a way to another screen
   final bool steadyBig; // the headline changes every second: no cross-fade, no announcements
   final String? category; // today's waste type, in the top-right corner
   final String? sideValue; // null hides the slot beside the sentence
   final VoidCallback onPrimary, onSecondary;
-  final List<String> steps; // the live tracker's step names
-  final int? reached; // how many of them have been reached; null hides the tracker
+  final double progress; // how far the truck is on its way to the citizen's road, 0 to 1
+  final double delay; // how much of the bar the delay takes ([TripBar.delay])
+  final String stepLabel; // where the trip is, in words, for screen readers
+  final int? reached; // the trip's step ([TripBar.step]); null hides the bar
   final bool flat; // no card: the same content straight on a light sheet, in the page's own colours
+
+  final bool large; // Simple mode: the same card, a little bigger
+  static const largeScale = 1.12;
+
+  final NextCollection? next; // the last row, under a line; null hides it
 
   /// The colours of the text and lines: white on the deep card, or the page's ink when [flat].
   _Ink get _ink => flat
@@ -58,49 +74,57 @@ class StatusHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final card = _card(context);
-    return showActions ? card : Pressable(onTap: onPrimary, semanticLabel: primaryLabel, child: card);
+    var card = _card(context);
+    if (large) {
+      final scale = _largeTextScale(context);
+      card = MediaQuery(
+        data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
+        child: card,
+      );
+    }
+    return showActions || !tappable ? card : Pressable(onTap: onPrimary, semanticLabel: primaryLabel, child: card);
+  }
+
+  /// On top of the text size the user chose, unless that is very large already.
+  static double _largeTextScale(BuildContext context) {
+    final chosen = MediaQuery.textScalerOf(context).scale(1);
+    return chosen > 1.4 ? chosen : chosen * largeScale;
   }
 
   Widget _card(BuildContext context) {
     final ink = _ink;
-    return Container(
+    return AnimatedContainer(
+      duration: MediaQuery.disableAnimationsOf(context) ? AppMotion.reduced : AppMotion.base,
+      curve: AppMotion.curve,
       clipBehavior: flat ? Clip.none : Clip.antiAlias,
       decoration: flat
           ? null
-          : BoxDecoration(gradient: AppColors.deepGradient, borderRadius: BorderRadius.circular(AppRadius.card)),
+          : BoxDecoration(gradient: look.gradient, borderRadius: BorderRadius.circular(AppRadius.card)),
       child: Stack(
         children: [
           if (!flat) ...[
-            // The drawing. The road comes from the top-right corner and fades out towards the text;
-            // a tinted line drawing runs the full width along the bottom edge, very faint, under the content.
-            if (artTint == null)
-              Positioned(
-                top: AppSpace.s12,
-                right: 0,
-                left: 56,
-                child: ExcludeSemantics(
-                  child: Opacity(
-                    opacity: 0.3,
-                    child: Image.asset(art, fit: BoxFit.fitWidth, alignment: Alignment.topRight),
-                  ),
-                ),
-              )
-            else
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: ExcludeSemantics(
-                  child: Opacity(
-                    opacity: 0.12,
-                    child: Image.asset(art, fit: BoxFit.fitWidth, alignment: Alignment.bottomCenter, color: artTint),
+            // The skyline, faint, along the bottom edge under the content.
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: ExcludeSemantics(
+                child: Opacity(
+                  opacity: skylineOpacity,
+                  child: Image.asset(
+                    'assets/illustrations/colombo_skyline.webp',
+                    fit: BoxFit.fitWidth,
+                    alignment: Alignment.bottomCenter,
+                    color: look.tint,
                   ),
                 ),
               ),
+            ),
           ],
           Padding(
-            padding: flat ? const EdgeInsets.symmetric(vertical: AppSpace.s4) : const EdgeInsets.all(AppSpace.s18),
+            padding: flat
+                ? const EdgeInsets.symmetric(vertical: AppSpace.s4)
+                : EdgeInsets.symmetric(horizontal: AppSpace.s18, vertical: large ? AppSpace.s24 : AppSpace.s18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -115,17 +139,16 @@ class StatusHero extends StatelessWidget {
                     ),
                     if ((category ?? '').isNotEmpty) ...[
                       const SizedBox(width: AppSpace.s10),
-                      _CategoryChip(category!, color: ink.text),
+                      // A long name in large text wraps, and leaves the headline its room.
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 124),
+                        child: _CategoryChip(category!, color: ink.text),
+                      ),
                     ],
                   ],
                 ),
                 const SizedBox(height: AppSpace.s2),
-                // Kept to the left, clear of the drawing.
-                FractionallySizedBox(
-                  widthFactor: flat ? 1 : 0.66,
-                  alignment: Alignment.centerLeft,
-                  child: AppText(lead, style: AppType.body, color: ink.muted),
-                ),
+                AppText(lead, style: AppType.body, color: ink.muted),
                 AnimatedSize(
                   duration: MediaQuery.disableAnimationsOf(context) ? AppMotion.reduced : AppMotion.base,
                   curve: AppMotion.curve,
@@ -135,16 +158,28 @@ class StatusHero extends StatelessWidget {
                       : Padding(
                           padding: const EdgeInsets.only(top: AppSpace.s18),
                           // The phone vibrates when the truck gets near, and again when it is here.
-                          child: StepTracker(
-                            labels: steps,
-                            reached: reached!,
-                            vibrateAt: const {2, 3},
+                          child: TripBar(
+                            value: progress,
+                            step: reached!,
+                            label: stepLabel,
                             onSurface: flat,
+                            delay: delay,
+                            // On the amber card of a late truck, the part done stays green.
+                            color: delay > 0 ? AppColors.accent : look.accent,
+                            height: large ? 8 : 6,
                           ),
                         ),
                 ),
-                const SizedBox(height: AppSpace.s14),
-                _InfoRow(icon: infoIcon, text: sub, sideLabel: sideLabel, sideValue: sideValue, ink: ink),
+                SizedBox(height: large ? AppSpace.s18 : AppSpace.s14),
+                _InfoRow(
+                  icon: infoIcon,
+                  iconSize: large ? 24 : 20,
+                  stacked: large && _largeTextScale(context) > 1.4,
+                  text: sub,
+                  sideLabel: sideLabel,
+                  sideValue: sideValue,
+                  ink: ink,
+                ),
                 if (showActions) ...[
                   const SizedBox(height: AppSpace.s12),
                   Row(
@@ -158,6 +193,7 @@ class StatusHero extends StatelessWidget {
                           filled: true,
                           arrow: primaryArrow,
                           ink: ink,
+                          look: look,
                         ),
                       ),
                       const SizedBox(width: AppSpace.s10),
@@ -169,11 +205,13 @@ class StatusHero extends StatelessWidget {
                           onTap: onSecondary,
                           filled: false,
                           ink: ink,
+                          look: look,
                         ),
                       ),
                     ],
                   ),
                 ],
+                if (next case final n?) ...[const SizedBox(height: AppSpace.s14), _NextRow(n, ink: ink)],
               ],
             ),
           ),
@@ -181,6 +219,39 @@ class StatusHero extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The collection after this one, under a line: its waste type's colour, then the day, type and time.
+class _NextRow extends StatelessWidget {
+  const _NextRow(this.next, {required this.ink});
+  final NextCollection next;
+  final _Ink ink;
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+    onTap: next.onTap,
+    child: Column(
+      children: [
+        Container(height: 1, color: ink.line),
+        Padding(
+          padding: const EdgeInsets.only(top: AppSpace.s14),
+          child: Row(
+            children: [
+              Container(
+                width: 8,
+                height: 8,
+                decoration: BoxDecoration(color: next.dot, shape: BoxShape.circle),
+              ),
+              const SizedBox(width: AppSpace.s10),
+              Expanded(
+                child: AppText(next.text, style: AppType.support, color: ink.muted),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// Text and line colours of the status content, on the card or on a plain sheet.
@@ -195,7 +266,7 @@ class _CategoryChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: AppSpace.s12),
-    child: AppText(text, style: AppType.rowValue, color: color, maxLines: 1),
+    child: AppText(text, style: AppType.rowValue, color: color, maxLines: 2, align: TextAlign.end),
   );
 }
 
@@ -216,9 +287,7 @@ class _BigValue extends StatelessWidget {
         alignment: Alignment.centerLeft,
         child: AppText(
           text,
-          style: (text.length > 12 ? AppType.onboardingTitle : AppType.brandTitle).copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: text.length > 12 ? AppType.onboardingTitle.copyWith(fontWeight: FontWeight.w600) : AppType.heroTitle,
           color: color,
           maxLines: 1,
           tabular: true,
@@ -232,6 +301,8 @@ class _BigValue extends StatelessWidget {
 class _InfoRow extends StatelessWidget {
   const _InfoRow({
     required this.icon,
+    required this.iconSize,
+    required this.stacked,
     required this.text,
     required this.sideLabel,
     required this.sideValue,
@@ -239,6 +310,8 @@ class _InfoRow extends StatelessWidget {
   });
   final _Ink ink;
   final String icon, text, sideLabel;
+  final double iconSize;
+  final bool stacked; // very large text: the time goes under the sentence, which needs the whole width
   final String? sideValue;
 
   @override
@@ -248,28 +321,38 @@ class _InfoRow extends StatelessWidget {
     child: IntrinsicHeight(
       child: Row(
         children: [
-          AppIcon(icon, size: 20, color: ink.text),
+          AppIcon(icon, size: iconSize, color: ink.text),
           const SizedBox(width: AppSpace.s12),
           Expanded(
-            child: AppText(text, style: AppType.support, color: ink.text),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText(text, style: AppType.support, color: ink.text),
+                if (stacked && sideValue != null) ...[const SizedBox(height: AppSpace.s8), _side()],
+              ],
+            ),
           ),
-          if (sideValue != null) ...[
+          if (!stacked && sideValue != null) ...[
             const SizedBox(width: AppSpace.s12),
             Container(width: 1, color: ink.line),
             const SizedBox(width: AppSpace.s12),
-            MergeSemantics(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppText(sideLabel, style: AppType.caption, color: ink.muted, maxLines: 1),
-                  AppText(sideValue!, style: AppType.rowTitle, color: ink.text, maxLines: 1, tabular: true),
-                ],
-              ),
-            ),
+            // Large text or a long label wraps; it never pushes the sentence off the card.
+            ConstrainedBox(constraints: const BoxConstraints(maxWidth: 104), child: _side()),
           ],
         ],
       ),
+    ),
+  );
+
+  Widget _side() => MergeSemantics(
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AppText(sideLabel, style: AppType.caption, color: ink.muted, maxLines: 2),
+        AppText(sideValue!, style: AppType.rowTitle, color: ink.text, maxLines: 1, tabular: true),
+      ],
     ),
   );
 }
@@ -282,16 +365,18 @@ class _Action extends StatelessWidget {
     required this.onTap,
     required this.filled,
     required this.ink,
+    required this.look,
     this.arrow = true,
   });
   final _Ink ink;
+  final StatusLook look;
   final String label, icon;
   final VoidCallback onTap;
   final bool filled, arrow;
 
   @override
   Widget build(BuildContext context) {
-    final fg = filled ? AppColors.onAccent : ink.text;
+    final fg = filled ? look.onAccent : ink.text;
     return Pressable(
       onTap: onTap,
       haptic: filled,
@@ -300,7 +385,7 @@ class _Action extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 50),
         padding: const EdgeInsets.symmetric(horizontal: AppSpace.s12),
         decoration: BoxDecoration(
-          color: filled ? AppColors.accent : ink.glass,
+          color: filled ? look.accent : ink.glass,
           borderRadius: BorderRadius.circular(AppRadius.pill),
           border: filled ? null : Border.all(color: ink.line),
         ),
