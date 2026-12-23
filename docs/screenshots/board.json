@@ -1,13 +1,13 @@
 {
  "meta": {
   "title": "CMC: Eco Track — every screen, in three languages, light and dark",
-  "subtitle": "Citizen app · Captured on a Samsung Galaxy S20 5G (SM-G981N, 1080 × 2400) · Android 13 · 22 Dec 2026",
-  "about": "Every screen of the CMC: Eco Track citizen app, from a release build of 22 Dec 2026, in English, Sinhala and Tamil, each in light and dark mode: every page, every state of a collection day, the popups and Simple mode. Use the switches at the top to pick the language and the mode. The app's clock is set for each state, so the same minute shows in every language; the data is the app's sample data. Tap any screen to see it large; use ← and → to step through. The notes beside each screen are in English.",
+  "subtitle": "Citizen app · Captured on a Samsung Galaxy S20 5G (SM-G981N, 1080 × 2400) · Android 13 · 22–23 Dec 2026",
+  "about": "Every screen of the CMC: Eco Track citizen app, from release builds of 22 and 23 Dec 2026 (the maps and the Map style menu are the newest), in English, Sinhala and Tamil, each in light and dark mode: every page, every state of a collection day, the popups and Simple mode. Use the switches at the top to pick the language and the mode. The app's clock is set for each state, so the same minute shows in every language; the data is the app's sample data. Tap any screen to see it large; use ← and → to step through. The notes beside each screen are in English.",
   "facts": [
    "{icon:smartphone}<b>Device</b> Samsung Galaxy S20 5G (SM-G981N), 1080 × 2400",
    "{icon:smartphone}<b>Android</b> 13",
    "{icon:languages}<b>Languages</b> English · සිංහල · தமிழ்",
-   "{icon:package}<b>Build</b> release, 22 Dec 2026",
+   "{icon:package}<b>Build</b> release, 22–23 Dec 2026",
    "{icon:map}<b>Maps</b> OpenStreetMap (OpenFreeMap tiles)",
    "{icon:type}<b>Font</b> Poppins"
   ],
@@ -254,7 +254,7 @@
     {
      "shot": "fleet",
      "title": "Live trucks.",
-     "caption": "Every truck on the road, in numbered groups that split as you zoom in, with the count of live trucks and trucks with no signal.",
+     "caption": "Every truck on the road, in numbered groups that split as you zoom in, with the count of live trucks and trucks with no signal. From afar only your own truck's route is drawn; the others' routes appear as you zoom in.",
      "route": "/fleet"
     }
    ],
@@ -270,7 +270,7 @@
      "single": true,
      "label": "Track · Light",
      "title": "Light: Track.",
-     "caption": "The light OpenFreeMap map (OpenStreetMap data) with 3D buildings: the look of Automatic in light mode. The truck, its route and your address pin, with the 3D, zoom, camera and north buttons.",
+     "caption": "The app's own quiet light map (OpenStreetMap data): pale ground, water, green and street names, with no shops or bus stops, and faint 3D buildings, so the route stands out. The look of Automatic in light mode. The truck, its route and your address pin, with the 3D, zoom, camera and north buttons.",
      "route": "/track"
     },
     {
@@ -294,7 +294,7 @@
      "single": true,
      "label": "Track · Dark",
      "title": "Dark: Track.",
-     "caption": "The dark OpenFreeMap map: the look of Automatic in dark mode, and a choice of its own. The truck, its route and your address pin, with the 3D, zoom, camera and north buttons.",
+     "caption": "The app's own quiet dark map: the look of Automatic in dark mode, and a choice of its own. Buttons that are on are green here, so they show on the dark ground. The truck, its route and your address pin, with the 3D, zoom, camera and north buttons.",
      "route": "/track"
     },
     {
@@ -374,7 +374,7 @@
      "single": true,
      "label": "Track · flat",
      "title": "Seen from straight above.",
-     "caption": "The 3D button off: the Track map lies flat, buildings drawn flat, north up unless the camera turns it.",
+     "caption": "The 3D button off: the Track map lies flat, buildings are only a faint outline, north up unless the camera turns it.",
      "route": "/track"
     },
     {
@@ -602,7 +602,7 @@
     {
      "shot": "pop-map-style",
      "title": "Map style.",
-     "caption": "Automatic, Light, Dark, Streets, Outdoors or Satellite."
+     "caption": "A card with a small picture for each look: Automatic, Light, Dark, Streets, Outdoors or Satellite. A ring marks the one in use."
     },
     {
      "shot": "pop-privacy",
