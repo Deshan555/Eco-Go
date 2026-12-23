@@ -72,6 +72,7 @@ flutter:
     - assets/i18n/
     - assets/illustrations/
     - assets/images/simple_mode.webp
+    - assets/images/map_styles/
     - assets/images/onboarding/
     - assets/images/tips/
     - assets/images/report/illustrations/collection_truck.webp

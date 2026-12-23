@@ -292,7 +292,7 @@ class ProfileScreen extends ConsumerWidget {
               subtitle: context.t('profile.row.mapStyle.sub'),
               value: mapStyleNames(t)[settings.mapStyle],
               onTap: () async {
-                final v = await _pickMapStyle(context, settings.mapStyle);
+                final v = await pickMapStyle(context, settings.mapStyle);
                 if (v != null) set(settings.copyWith(mapStyle: v));
               },
             ),
@@ -407,43 +407,61 @@ Future<AppFont?> _pickFont(BuildContext context, AppFont current) => showAppShee
   ),
 );
 
-Future<MapStyle?> _pickMapStyle(BuildContext context, MapStyle current) => showAppSheet<MapStyle>(
+/// The map style sheet: six cards, three to a row.
+Future<MapStyle?> pickMapStyle(BuildContext context, MapStyle current) => showAppSheet<MapStyle>(
   context,
   title: context.t('profile.row.mapStyle'),
   builder: (context) {
     final names = mapStyleNames(Strings.instance);
+    // A card for each style: a small picture of it over its icon and name, ringed when it is the current one.
     Widget tile(MapStyle s) => Expanded(
       child: Pressable(
         onTap: () => Navigator.of(context).pop(s),
         selected: s == current,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              height: 92,
-              decoration: BoxDecoration(
-                color: AppColors.chip,
-                borderRadius: BorderRadius.circular(AppRadius.card),
-                border: Border.all(color: s == current ? AppColors.ink : AppColors.line, width: s == current ? 2.5 : 1),
+        child: Container(
+          padding: const EdgeInsets.all(AppSpace.s4),
+          decoration: BoxDecoration(
+            color: AppColors.chip,
+            borderRadius: BorderRadius.circular(AppRadius.row),
+            border: Border.all(color: s == current ? AppColors.ink : AppColors.transparent, width: 2.5),
+          ),
+          child: Column(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(AppRadius.row - AppSpace.s6),
+                child: AspectRatio(
+                  aspectRatio: 396 / 240,
+                  child: Image.asset(
+                    'assets/images/map_styles/${s.name}.webp',
+                    fit: BoxFit.cover,
+                    excludeFromSemantics: true, // the name says it
+                  ),
+                ),
               ),
-              alignment: Alignment.center,
-              child: AppIcon(
-                switch (s) {
-                  MapStyle.standard => 'phone',
-                  MapStyle.light => 'sun',
-                  MapStyle.dark => 'moon',
-                  MapStyle.streets => 'route',
-                  MapStyle.outdoors => 'pin',
-                  MapStyle.satellite => 'layers',
-                },
-                size: AppSize.iconAlone,
-                color: AppColors.muted,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(AppSpace.s4, AppSpace.s10, AppSpace.s4, AppSpace.s8),
+                // Three to a row: a long name, or large text, is drawn smaller rather than cut.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AppIcon(switch (s) {
+                        MapStyle.standard => 'phone',
+                        MapStyle.light => 'sun',
+                        MapStyle.dark => 'moon',
+                        MapStyle.streets => 'route',
+                        MapStyle.outdoors => 'pin',
+                        MapStyle.satellite => 'layers',
+                      }, size: AppSize.iconDense),
+                      const SizedBox(width: AppSpace.s6),
+                      AppText(names[s]!, style: AppType.rowValue, maxLines: 1),
+                    ],
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(height: AppSpace.s8),
-            // The ring marks the current one; three to a row leaves no room for a check as well.
-            AppText(names[s]!, style: AppType.rowValue, maxLines: 1),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -455,19 +473,19 @@ Future<MapStyle?> _pickMapStyle(BuildContext context, MapStyle current) => showA
           Row(
             children: [
               tile(MapStyle.standard),
-              const SizedBox(width: AppSpace.s12),
+              const SizedBox(width: AppSpace.s10),
               tile(MapStyle.light),
-              const SizedBox(width: AppSpace.s12),
+              const SizedBox(width: AppSpace.s10),
               tile(MapStyle.dark),
             ],
           ),
-          const SizedBox(height: AppSpace.s16),
+          const SizedBox(height: AppSpace.s10),
           Row(
             children: [
               tile(MapStyle.streets),
-              const SizedBox(width: AppSpace.s12),
+              const SizedBox(width: AppSpace.s10),
               tile(MapStyle.outdoors),
-              const SizedBox(width: AppSpace.s12),
+              const SizedBox(width: AppSpace.s10),
               tile(MapStyle.satellite),
             ],
           ),
