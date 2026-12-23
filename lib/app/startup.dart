@@ -14,12 +14,11 @@ import '../data/stores/stores.dart';
 import '../i18n/strings.dart';
 
 /// Everything the first frame needs, loaded in parallel behind the native splash:
-/// the string table, config, the route index and saved preferences. [overrides] are for the screenshot run,
+/// config, the route index and saved preferences, then the texts in the chosen language. [overrides] are for the screenshot run,
 /// which sets the clock.
 Future<ProviderContainer> bootstrap({List<Override> overrides = const []}) async {
   final routes = AssetRoutesRepository();
-  final (_, config, prefs, _, mapCache) = await (
-    Strings.load('en'),
+  final (config, prefs, _, mapCache) = await (
     AppConfig.load(),
     SharedPreferences.getInstance(),
     routes.wards(), // warms index.json
@@ -39,11 +38,11 @@ Future<ProviderContainer> bootstrap({List<Override> overrides = const []}) async
     ],
   );
 
-  // The language chosen in Profile (English was loaded above, as the base and for a first run).
-  final locale = container.read(profileProvider).locale;
-  if (locale != Strings.instance.locale) await Strings.load(locale);
+  // The language chosen in Profile (English on a first run), loaded once.
+  await Strings.load(container.read(profileProvider).locale);
 
-  // First run: one resolved report, as in the prototype.
+  // First run only: one resolved report, as in the prototype.
+  if (container.read(jsonStoreProvider).read(ReportsStore.key) != null) return container;
   final seed = config.demo['seedReport'] as Map<String, dynamic>;
   final road = await routes.route(seed['roadId'] as String);
   container
