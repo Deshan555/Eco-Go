@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' show kReleaseMode;
 import '../data/app_settings.dart';
 import '../theme/tokens.dart' show AppColors;
 import 'app_config.dart';
+import 'map_document.dart';
 
 /// Tiles for one map style: the URL template (empty = no map source) and the credit shown on the map.
 typedef MapTiles = ({String url, String credit});
@@ -39,16 +40,21 @@ MapTiles mapTiles(MapStyle style, {bool? dark}) {
   return chosen.url.isEmpty ? standard : chosen;
 }
 
-// The 3D map draws a MapLibre style document for the standard style, and lays the other styles'
-// pictures flat with buildings from a vector tile set standing on them. OpenFreeMap needs no key;
-// set these to move to another provider, and check its terms.
-const _styleUrl = String.fromEnvironment('MAP_STYLE_URL', defaultValue: 'https://tiles.openfreemap.org/styles/liberty');
-// The dark map: an OpenMapTiles style with flat buildings, which the app stands up itself from the
-// style's vector source named here (empty = flat buildings).
-const _darkStyleUrl = String.fromEnvironment(
-  'MAP_STYLE_URL_DARK',
-  defaultValue: 'https://tiles.openfreemap.org/styles/dark',
+// The 3D map draws the app's own quiet map (map_document.dart) for the light and dark styles, and
+// lays the other styles' pictures flat with buildings from a vector tile set standing on them.
+// OpenFreeMap needs no key; set these to move to another provider, and check its terms.
+const _vectorUrl = String.fromEnvironment('MAP_VECTOR_URL', defaultValue: 'https://tiles.openfreemap.org/planet');
+// A style document that uses the tiles of [_vectorUrl] and the letters of [_glyphsUrl]: the map engine
+// downloads an area ahead of time by a document's address, and the app's own map has none.
+const _keepUrl = String.fromEnvironment(
+  'MAP_KEEP_STYLE_URL',
+  defaultValue: 'https://tiles.openfreemap.org/styles/liberty',
 );
+// A provider's style document to draw instead of the app's own map (empty = the app's own).
+const _styleUrl = String.fromEnvironment('MAP_STYLE_URL');
+// The same for the dark map. Its flat buildings are stood up by the app from the style's vector
+// source named here (empty = flat buildings).
+const _darkStyleUrl = String.fromEnvironment('MAP_STYLE_URL_DARK');
 const _darkBuildingsSource = String.fromEnvironment('MAP_STYLE_DARK_BUILDINGS_SOURCE', defaultValue: 'openmaptiles');
 const _styleCredit = String.fromEnvironment(
   'MAP_STYLE_ATTRIBUTION',
@@ -67,14 +73,17 @@ const _glyphsUrl = String.fromEnvironment(
   defaultValue: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
 );
 
-/// What the 3D map draws: a style document at [styleUrl], or, when that is empty, the pictures
-/// at [tilesUrl] with the buildings of the tile set at [buildingsUrl] (empty = none). Labels the
+/// What the 3D map draws: the app's own map in [document], a style document at [styleUrl], or, when
+/// both are empty, the pictures at [tilesUrl] with the buildings of the tile set at [buildingsUrl] (empty = none). Labels the
 /// app writes on the map use [labelFont], from [glyphsUrl] when the map is pictures. [dark] maps
 /// get light labels on dark halos. [extrudeFrom] names the style's vector source whose flat
-/// buildings the app stands up in 3D (empty = the style has its own, or none).
+/// buildings the app stands up in 3D (empty = the style has its own, or none). [keepUrl] is the style
+/// document whose map data is downloaded ahead of time (empty = none).
 typedef Map3d = ({
   bool dark,
   String extrudeFrom,
+  String document,
+  String keepUrl,
   String styleUrl,
   String tilesUrl,
   String buildingsUrl,
@@ -84,14 +93,32 @@ typedef Map3d = ({
   String glyphsUrl,
 });
 
+Map3d _ownMap(bool dark) => (
+  dark: dark,
+  extrudeFrom: '',
+  document: mapDocument(dark: dark, tiles: _vectorUrl, glyphs: _glyphsUrl),
+  keepUrl: _keepUrl,
+  styleUrl: '',
+  tilesUrl: '',
+  buildingsUrl: '',
+  buildingsLayer: standingBuildings,
+  credit: _styleCredit,
+  labelFont: _labelFont,
+  glyphsUrl: _glyphsUrl,
+);
+final _ownLight = _ownMap(false), _ownDark = _ownMap(true); // written once
+
 /// The 3D map for [style], in the app's mode when it is [MapStyle.standard]. A style with no pictures
 /// of its own uses the light map.
 Map3d map3d(MapStyle style, {bool? dark}) {
   final look = resolveMapStyle(style, dark: dark);
-  if (look == MapStyle.dark && _darkStyleUrl.isNotEmpty) {
+  if (look == MapStyle.dark) {
+    if (_darkStyleUrl.isEmpty) return _ownDark;
     return (
       dark: true,
       extrudeFrom: _darkBuildingsSource,
+      document: '',
+      keepUrl: _darkStyleUrl,
       styleUrl: _darkStyleUrl,
       tilesUrl: '',
       buildingsUrl: '',
@@ -102,10 +129,14 @@ Map3d map3d(MapStyle style, {bool? dark}) {
     );
   }
   final tiles = mapTiles(look);
-  return look == MapStyle.light || tiles.url == mapTiles(MapStyle.light).url
+  final light = look == MapStyle.light || tiles.url == mapTiles(MapStyle.light).url;
+  if (light && _styleUrl.isEmpty) return _ownLight;
+  return light
       ? (
           dark: false,
           extrudeFrom: '',
+          document: '',
+          keepUrl: _styleUrl,
           styleUrl: _styleUrl,
           tilesUrl: '',
           buildingsUrl: '',
@@ -115,12 +146,14 @@ Map3d map3d(MapStyle style, {bool? dark}) {
           glyphsUrl: _glyphsUrl,
         )
       : (
-          dark: look == MapStyle.dark,
+          dark: false,
           extrudeFrom: '',
+          document: '',
+          keepUrl: '',
           styleUrl: '',
           tilesUrl: tiles.url,
           buildingsUrl: _buildingsUrl,
-          buildingsLayer: _buildingsUrl.isEmpty ? '' : 'buildings',
+          buildingsLayer: _buildingsUrl.isEmpty ? '' : standingBuildings,
           credit: '${tiles.credit} © OpenMapTiles',
           labelFont: _labelFont,
           glyphsUrl: _glyphsUrl,

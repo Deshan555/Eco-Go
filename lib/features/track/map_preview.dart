@@ -4,6 +4,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../config/map_styles.dart';
+import '../../data/app_settings.dart' show MapStyle;
 import '../../data/map_cache.dart';
 import '../../theme/tokens.dart';
 
@@ -49,6 +51,33 @@ class _SavedMap implements MapCachingProvider {
       MapTileCache._open(settings).putTile(url: url, metadata: metadata, bytes: bytes);
 }
 
+/// The map's pictures. Those of the light map are softened towards the 3D map's quiet greys, so what
+/// is drawn on them (the pin, the route) stands out; every other style is shown as it is.
+class _Ground extends StatelessWidget {
+  const _Ground(this.tileUrl, this.cache);
+  final String tileUrl;
+  final MapCacheSettings cache;
+
+  /// Two fifths of the colour, and paler: 0.8 of the strength, lifted by 48 of 255.
+  static const _soft = ColorFilter.matrix([
+    0.422, 0.343, 0.035, 0, 48, //
+    0.102, 0.663, 0.035, 0, 48, //
+    0.102, 0.343, 0.355, 0, 48, //
+    0, 0, 0, 1, 0, //
+  ]);
+
+  @override
+  Widget build(BuildContext context) {
+    final tiles = TileLayer(
+      urlTemplate: tileUrl,
+      userAgentPackageName: 'com.eimsky.dumpster',
+      maxNativeZoom: 19,
+      tileProvider: MapTileCache.provider(cache),
+    );
+    return tileUrl == mapTiles(MapStyle.light).url ? ColorFiltered(colorFilter: _soft, child: tiles) : tiles;
+  }
+}
+
 /// A still map centred on [point] with [pin] over it: no panning, no zooming.
 /// With no map source the pin sits on the plain map-placeholder colour.
 class MapPreview extends StatelessWidget {
@@ -77,13 +106,7 @@ class MapPreview extends StatelessWidget {
       interactionOptions: const InteractionOptions(flags: InteractiveFlag.none),
     ),
     children: [
-      if (tileUrl.isNotEmpty)
-        TileLayer(
-          urlTemplate: tileUrl,
-          userAgentPackageName: 'com.eimsky.dumpster',
-          maxNativeZoom: 19,
-          tileProvider: MapTileCache.provider(cache),
-        ),
+      if (tileUrl.isNotEmpty) _Ground(tileUrl, cache),
       MarkerLayer(
         markers: [Marker(point: point, width: 40, height: 40, child: pin)],
       ),
@@ -127,13 +150,7 @@ class RoutePreview extends StatelessWidget {
         interactionOptions: const InteractionOptions(flags: InteractiveFlag.all & ~InteractiveFlag.rotate),
       ),
       children: [
-        if (tileUrl.isNotEmpty)
-          TileLayer(
-            urlTemplate: tileUrl,
-            userAgentPackageName: 'com.eimsky.dumpster',
-            maxNativeZoom: 19,
-            tileProvider: MapTileCache.provider(cache),
-          ),
+        if (tileUrl.isNotEmpty) _Ground(tileUrl, cache),
         if (path.length > 1)
           PolylineLayer(
             polylines: [Polyline(points: path, color: color, strokeWidth: 4.5)],
@@ -209,14 +226,6 @@ class _PinPickerMapState extends State<PinPickerMap> {
       interactionOptions: const InteractionOptions(flags: InteractiveFlag.all & ~InteractiveFlag.rotate),
       onPositionChanged: (camera, byUser) => widget.onMoved(camera.center, byUser),
     ),
-    children: [
-      if (widget.tileUrl.isNotEmpty)
-        TileLayer(
-          urlTemplate: widget.tileUrl,
-          userAgentPackageName: 'com.eimsky.dumpster',
-          maxNativeZoom: 19,
-          tileProvider: MapTileCache.provider(widget.cache),
-        ),
-    ],
+    children: [if (widget.tileUrl.isNotEmpty) _Ground(widget.tileUrl, widget.cache)],
   );
 }

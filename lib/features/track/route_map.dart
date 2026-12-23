@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import 'package:latlong2/latlong.dart' show LatLng;
 import 'package:maplibre/maplibre.dart';
 
+import '../../config/map_document.dart';
 import '../../config/map_styles.dart';
 import '../../config/ward_colors.dart';
 import '../../data/app_settings.dart' show AutoCamera;
@@ -110,9 +111,11 @@ Geographic _geo(LatLng p) => Geographic(lon: p.longitude, lat: p.latitude);
 
 Feature<LineString> _line(List<LatLng> points) => Feature(geometry: LineString.from(points.map(_geo)));
 
-/// The style document for [look]: the vector map as it is, or a picture map laid flat with
-/// grey 3D buildings standing on it.
-MapStyle mapStyleOf(Map3d look) => look.styleUrl.isNotEmpty
+/// The style document for [look]: the app's own map, a provider's as it is, or a picture map laid
+/// flat with grey 3D buildings standing on it.
+MapStyle mapStyleOf(Map3d look) => look.document.isNotEmpty
+    ? MapStyle.json(look.document)
+    : look.styleUrl.isNotEmpty
     ? MapStyle.url(look.styleUrl)
     : MapStyle.json(
         jsonEncode({
@@ -129,28 +132,7 @@ MapStyle mapStyleOf(Map3d look) => look.styleUrl.isNotEmpty
           },
           'layers': [
             {'id': 'base', 'type': 'raster', 'source': 'base'},
-            if (look.buildingsUrl.isNotEmpty)
-              {
-                'id': 'buildings',
-                'type': 'fill-extrusion',
-                'source': 'buildings',
-                'source-layer': 'building',
-                'minzoom': 14,
-                'paint': {
-                  'fill-extrusion-color': look.dark ? '#2C2E32' : '#DAD6CF',
-                  'fill-extrusion-height': [
-                    'coalesce',
-                    ['get', 'render_height'],
-                    4,
-                  ],
-                  'fill-extrusion-base': [
-                    'coalesce',
-                    ['get', 'render_min_height'],
-                    0,
-                  ],
-                  'fill-extrusion-opacity': 0.82,
-                },
-              },
+            if (look.buildingsUrl.isNotEmpty) buildingsLayerJson(source: 'buildings', color: '#DAD6CF'),
           ],
         }),
       );
@@ -167,11 +149,20 @@ const _standingBuildings = 'app-buildings-3d';
     ? (text: const Color(0xFFD6D7D3), halo: const Color(0xE6151617))
     : (text: const Color(0xFF3A3C40), halo: const Color(0xF2FFFFFF));
 
-/// Makes the map's own labels serve the trip: street names larger, on a firmer halo and from
+/// Shows the app's layer of standing buildings only on a map that leans over ([tilted]): seen from
+/// straight above they hide streets, and they are the costliest part of the map to draw.
+void showBuildings(StyleController style, {required bool tilted}) => style.batch(() {
+  for (final layer in style.layers) {
+    if (layer.id == standingBuildings && layer.visible != tilted) layer.visible = tilted;
+  }
+});
+
+/// Makes a provider's own labels serve the trip: street names larger, on a firmer halo and from
 /// further out, and the icons of shops, schools and bus stops only close up, where they no longer
 /// crowd the route. On a map whose buildings lie flat ([Map3d.extrudeFrom]), stands them up. Works
 /// by the layers' kind of data, so any OpenMapTiles style is handled.
 Future<void> tuneMapStyle(StyleController style, Map3d look) async {
+  if (look.styleUrl.isEmpty) return; // the app's own map is written this way already
   final ink = _labelInk(look.dark);
   String? firstLabel; // the buildings stand under the labels, so names stay readable
   style.batch(() {
@@ -235,14 +226,14 @@ class _RoadNameLayer extends Layer<Feature<LineString>> {
   StyleLayer createStyleLayer({required String id, required String sourceId}) => SymbolStyleLayer(
     id: id,
     sourceId: sourceId,
-    minZoom: 13.5,
+    minZoom: 14.5,
     placement: const .literal(SymbolPlacement.line),
-    spacing: const .literal(320),
+    spacing: const .literal(480),
     textField: Expression.get('name').asString(),
     textFont: .literal([font]),
-    textSize: _textSize(12, 16),
+    textSize: _textSize(11, 14),
     textMaxAngle: const .literal(35),
-    textPadding: const .literal(8),
+    textPadding: const .literal(14),
     textLetterSpacing: const .literal(0.03),
     textColor: .literal(color),
     textHaloColor: .literal(halo),
@@ -344,6 +335,7 @@ class RouteMap extends StatefulWidget {
 
 class _RouteMapState extends State<RouteMap> {
   MapController? _map;
+  StyleController? _ground3d; // the loaded style, whose buildings stand while the map is tilted
   late MapStyle _style = mapStyleOf(widget.look);
   CameraUpdate? _start; // set once the map's size is known
 
@@ -403,6 +395,7 @@ class _RouteMapState extends State<RouteMap> {
     super.didUpdateWidget(old);
     if (old.look != widget.look) {
       _style = mapStyleOf(widget.look);
+      _ground3d = null;
       _plain = false;
       _loaded = false;
       _retry?.cancel();
@@ -412,6 +405,7 @@ class _RouteMapState extends State<RouteMap> {
       widget.truck.addListener(_onTruck);
       _anchor = _heading = null;
     }
+    if (widget.tilted != old.tilted) _showBuildings();
     if (widget.auto != old.auto && widget.auto != null) {
       _engage();
     } else if (widget.tilted != old.tilted) {
@@ -428,6 +422,16 @@ class _RouteMapState extends State<RouteMap> {
           _glide,
         );
       }
+    }
+  }
+
+  void _showBuildings() {
+    final style = _ground3d;
+    if (style == null || _plain) return;
+    try {
+      showBuildings(style, tilted: widget.tilted);
+    } on Object {
+      // The style went away while a new one loads: it sets its own buildings.
     }
   }
 
@@ -505,9 +509,9 @@ class _RouteMapState extends State<RouteMap> {
       case AutoCamera.drive:
         final heading =
             _travelHeading ?? (widget.ahead.length > 1 ? bearingBetween(widget.ahead[0], widget.ahead[1]) : 0.0);
-        // Turns a part of the way each frame, by the shorter way round, so corners are smooth.
+        // Turns a part of the way each step of the truck (30 a second), by the shorter way round, so corners are smooth.
         final from = _driveBearing ?? heading;
-        final bearing = arriving ? heading : from + ((heading - from + 540) % 360 - 180) * 0.06;
+        final bearing = arriving ? heading : from + ((heading - from + 540) % 360 - 180) * 0.12;
         _driveBearing = bearing;
         return CameraUpdate.position(
           center: _geo(truck),
@@ -619,6 +623,8 @@ class _RouteMapState extends State<RouteMap> {
       // A failed request is reported even when the map then loads from the phone, so wait and see.
       onStyleLoaded: (style) {
         _loaded = true;
+        _ground3d = style;
+        _showBuildings();
         if (!_plain) unawaited(tuneMapStyle(style, widget.look).catchError((Object _) {}));
         widget.onReady?.call();
       },
@@ -641,24 +647,24 @@ class _RouteMapState extends State<RouteMap> {
       },
       layers: [
         if (rings.isNotEmpty) ...[
-          PolygonLayer(
-            polygons: [
-              for (final ring in rings) Feature(geometry: Polygon.from([ring.map(_geo)])),
-            ],
-            color: const .literal(AppColors.leaf),
-            opacity: const .literal(0.07),
-            outlineColor: const .literal(Color(0x00000000)),
-            anchor: _ground,
-          ),
           PolylineLayer(
             polylines: [for (final ring in rings) _line(ring)],
             color: const .literal(AppColors.leaf),
-            opacity: const .literal(0.7),
-            width: const .literal(1.5),
+            opacity: const .literal(0.35), // a hint of where the service ends, behind the trip
+            width: const .literal(1.2),
             dashArray: const .literal([4, 3.3]),
             anchor: _ground,
           ),
         ],
+        // An edge in the ground's own shade lifts the route off the streets under it.
+        for (final part in [widget.passed, if (!widget.stale) widget.ahead])
+          if (part.length > 1)
+            PolylineLayer(
+              polylines: [_line(part)],
+              color: .literal(widget.look.dark ? const Color(0xFF15171A) : const Color(0xFFFFFFFF)),
+              width: const .literal(8.5),
+              anchor: _ground,
+            ),
         if (widget.passed.length > 1)
           PolylineLayer(
             polylines: [_line(widget.passed)],
@@ -688,12 +694,17 @@ class _RouteMapState extends State<RouteMap> {
         if (widget.stops.isNotEmpty)
           CircleLayer(
             points: [for (final s in widget.stops) Feature(geometry: Point(_geo(s)))],
-            // Stops along a transit line: small and light from afar, so they do not hide the roads.
-            radius: Expression.interpolate(const .linear(), .zoom(), {13: const .literal(2), 17: const .literal(4.5)}),
+            // Stops along a transit line: small and light, and none from afar, where they only hide the roads.
+            radius: Expression.interpolate(const .linear(), .zoom(), {
+              13.5: const .literal(0),
+              14.5: const .literal(2),
+              17: const .literal(4),
+            }),
             color: const .literal(AppColors.raised),
             strokeWidth: Expression.interpolate(const .linear(), .zoom(), {
-              13: const .literal(1.5),
-              17: const .literal(2.5),
+              13.5: const .literal(0),
+              14.5: const .literal(1.5),
+              17: const .literal(2),
             }),
             strokeColor: .literal(widget.stale ? AppColors.done : widget.pathColor),
             anchor: _ground,
@@ -753,6 +764,7 @@ class _RouteMapState extends State<RouteMap> {
           top: widget.topInset,
           right: AppSpace.page,
           child: _Controls(
+            dark: widget.look.dark,
             tilted: widget.tilted,
             auto: widget.auto != null,
             onTilt: widget.onTilt,
@@ -765,16 +777,21 @@ class _RouteMapState extends State<RouteMap> {
   }
 }
 
+/// The fill of a map button that is switched on: ink on a light map, green on a dark one.
+Color mapButtonOn({required bool dark}) => dark ? AppPalette.light.good : AppColors.onMap;
+
 /// The map's own buttons, down its right edge: 3D or flat, closer, further, the automatic camera,
 /// and north while the map is turned.
 class _Controls extends StatelessWidget {
   const _Controls({
+    required this.dark,
     required this.tilted,
     required this.auto,
     required this.onTilt,
     required this.onCameraOptions,
     required this.onZoom,
   });
+  final bool dark; // a dark map, where a dark button would be lost
   final bool tilted, auto;
   final VoidCallback? onTilt, onCameraOptions;
   final ValueChanged<double> onZoom;
@@ -786,7 +803,7 @@ class _Controls extends StatelessWidget {
     child: CircleButton(
       onTap: onTap,
       size: _size,
-      color: on ? AppColors.onMap : AppColors.mapGlass,
+      color: on ? mapButtonOn(dark: dark) : AppColors.mapGlass,
       shadow: AppShadows.onMap,
       label: label,
       child: child(on ? AppColors.raised : AppColors.onMap),

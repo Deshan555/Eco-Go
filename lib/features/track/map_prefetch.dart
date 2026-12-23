@@ -17,7 +17,7 @@ final mapPrefetchProvider = Provider<void>((ref) {
   if (cache.directory == null || plan == null) return;
   Map3dCache.limit(cache.maxBytes);
   Map3dCache.keep(
-    styleUrl: look.styleUrl,
+    styleUrl: look.keepUrl,
     around: plan.path,
     pixelRatio: PlatformDispatcher.instance.views.firstOrNull?.devicePixelRatio ?? 2,
   );

@@ -81,7 +81,16 @@ class _TrackScreenState extends ConsumerState<TrackScreen> with SingleTickerProv
     if (mounted && _waitMap) setState(() => _waitMap = false);
   }
 
+  /// The truck moves a few pixels a second, so 30 steps a second look the same as the screen's 60 or
+  /// 120, and the map is drawn again for each step while the camera follows.
+  static const _glideStep = Duration(milliseconds: 32);
+  Duration _glided = Duration.zero; // when in the glide the truck was last moved
+
   void _onGlide() {
+    final now = _glide.lastElapsedDuration ?? Duration.zero;
+    // A new glide starts from zero again; its end is always drawn.
+    if (_glide.isAnimating && now >= _glided && now - _glided < _glideStep) return;
+    _glided = now;
     final plan = _plan, fromM = _fromM, toM = _toM;
     if (plan != null && fromM != null && toM != null) {
       // Along the road, round its bends, not straight across the corner.
@@ -327,7 +336,7 @@ class _TrackScreenState extends ConsumerState<TrackScreen> with SingleTickerProv
             top: top + AppSpace.s8,
             left: AppSpace.page,
             right: AppSpace.page,
-            child: _TopBar(follow: _follow, onFollow: () => _setFollow(!_follow)),
+            child: _TopBar(dark: map.dark, follow: _follow, onFollow: () => _setFollow(!_follow)),
           ),
           Positioned(top: top + AppSpace.s8 + 54, right: AppSpace.page, child: _Attribution(map.credit)),
           // The trip card over the map; tapped, it opens the sheet, and closing the sheet brings it back.
@@ -372,8 +381,8 @@ class _TrackScreenState extends ConsumerState<TrackScreen> with SingleTickerProv
 }
 
 class _TopBar extends ConsumerWidget {
-  const _TopBar({required this.follow, required this.onFollow});
-  final bool follow;
+  const _TopBar({required this.dark, required this.follow, required this.onFollow});
+  final bool dark, follow;
   final VoidCallback onFollow;
 
   @override
@@ -408,7 +417,7 @@ class _TopBar extends ConsumerWidget {
         const SizedBox(width: 10),
         CircleButton(
           onTap: onFollow,
-          color: follow ? AppColors.onMap : AppColors.mapGlass,
+          color: follow ? mapButtonOn(dark: dark) : AppColors.mapGlass,
           shadow: AppShadows.onMap,
           label: context.t(follow ? 'track.following' : 'track.follow'),
           child: AppIcon('locate', color: follow ? AppColors.raised : AppColors.onMap),

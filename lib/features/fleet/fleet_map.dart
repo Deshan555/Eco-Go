@@ -52,26 +52,28 @@ class _FleetMapState extends State<FleetMap> {
 
   MapController? _map;
   StyleController? _style;
+  late final _ground = mapStyleOf(widget.look); // a new look is a new map
+  int _pushes = 0;
 
   @override
   void initState() {
     super.initState();
-    widget.points.addListener(_push);
+    widget.points.addListener(_moved);
   }
 
   @override
   void didUpdateWidget(FleetMap old) {
     super.didUpdateWidget(old);
     if (old.points != widget.points) {
-      old.points.removeListener(_push);
-      widget.points.addListener(_push);
+      old.points.removeListener(_moved);
+      widget.points.addListener(_moved);
     }
     if (old.selected != widget.selected) _push();
   }
 
   @override
   void dispose() {
-    widget.points.removeListener(_push);
+    widget.points.removeListener(_moved);
     super.dispose();
   }
 
@@ -93,6 +95,13 @@ class _FleetMapState extends State<FleetMap> {
         ),
     ]),
   );
+
+  /// New positions, once a second. From afar a truck moves less than a pixel in that time, and each
+  /// update groups every truck and draws the map again, so there only one in four is passed on.
+  void _moved() {
+    final far = (_map?.camera?.zoom ?? _maxZoom) < 14;
+    if (_pushes++ % (far ? 4 : 1) == 0) _push();
+  }
 
   /// Hands the trucks' new positions to the map engine.
   void _push() {
@@ -344,7 +353,7 @@ class _FleetMapState extends State<FleetMap> {
         : LayerAnchor.below(widget.look.buildingsLayer);
     return MapLibreMap(
       options: MapOptions(
-        style: mapStyleOf(widget.look),
+        style: _ground,
         initCamera: widget.points.value.length > 1 ? _all() : const CameraUpdate.position(zoom: 13),
         minZoom: _minZoom,
         maxZoom: _maxZoom,
@@ -362,16 +371,23 @@ class _FleetMapState extends State<FleetMap> {
       },
       layers: [
         // Each truck's trip, faint, in its ward's colour as in the CMC stop viewer, so the trucks are seen
-        // on the roads they serve. One layer a ward.
+        // on the roads they serve. One layer a ward, and only close up: from afar they are a tangle.
         for (final MapEntry(key: color, value: trucks) in _byColor(widget.trucks.where((t) => !t.mine)).entries)
           PolylineLayer(
             polylines: [for (final t in trucks) Feature(geometry: LineString.from(t.plan.path.map(_geo)))],
             color: .literal(color),
-            opacity: const .literal(0.45),
+            opacity: Expression.interpolate(const .linear(), .zoom(), {
+              13.5: const .literal(0),
+              14.5: const .literal(0.35),
+            }),
+            minZoom: 13.5,
             width: const .literal(2.5),
             anchor: ground,
           ),
-        for (final MapEntry(key: color, value: trucks) in _byColor(widget.trucks.where((t) => t.mine)).entries)
+        // The user's own truck and the picked one show their trip from any distance.
+        for (final MapEntry(key: color, value: trucks) in _byColor(
+          widget.trucks.where((t) => t.mine || t.id == widget.selected),
+        ).entries)
           PolylineLayer(
             polylines: [for (final t in trucks) Feature(geometry: LineString.from(t.plan.path.map(_geo)))],
             color: .literal(color),

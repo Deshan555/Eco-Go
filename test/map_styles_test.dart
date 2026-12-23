@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dumpster/config/map_styles.dart';
 import 'package:dumpster/data/app_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,11 +24,22 @@ void main() {
     expect(map3d(MapStyle.dark, dark: false).dark, isTrue);
   });
 
-  test('the dark map stands its buildings up and draws the trip over them', () {
-    final dark = map3d(MapStyle.dark);
-    expect(dark.styleUrl, contains('dark'));
-    expect(dark.extrudeFrom, isNotEmpty);
-    expect(dark.buildingsLayer, isEmpty);
+  test("light and dark draw the app's own map, with the trip under its standing buildings", () {
+    for (final style in [MapStyle.light, MapStyle.dark]) {
+      final look = map3d(style);
+      final document = jsonDecode(look.document) as Map<String, dynamic>;
+      final layers = [for (final l in document['layers'] as List) l as Map<String, dynamic>];
+      expect(look.styleUrl, isEmpty);
+      expect(look.keepUrl, isNotEmpty, reason: 'its data is downloaded ahead of time');
+      expect(layers.length, lessThan(20), reason: 'every layer costs time in each frame');
+      expect({for (final l in layers) l['id']}.length, layers.length);
+      expect(layers.any((l) => l['source-layer'] == 'poi'), isFalse);
+      // Hidden until the map is tilted, and below every name.
+      final buildings = layers.indexWhere((l) => l['id'] == look.buildingsLayer);
+      expect((layers[buildings]['layout'] as Map)['visibility'], 'none');
+      expect(layers.skip(buildings + 1).every((l) => l['type'] == 'symbol'), isTrue);
+    }
+    expect(map3d(MapStyle.light).document, isNot(map3d(MapStyle.dark).document));
   });
 
   test('a saved choice comes back, and an unknown one falls back to Automatic', () {
