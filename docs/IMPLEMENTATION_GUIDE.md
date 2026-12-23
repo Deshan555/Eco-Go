@@ -114,6 +114,8 @@ This sets `com.eimsky.dumpster` as the Android application id and the iOS bundle
 
 ### Packages
 
+`docs/tech.html` lists every library with its locked version, what it does and where it is used, with the languages and technical background. Update it when `pubspec.yaml` changes.
+
 ```sh
 flutter pub add go_router flutter_riverpod animations shared_preferences \
   flutter_map latlong2 lucide_icons_flutter flutter_svg \

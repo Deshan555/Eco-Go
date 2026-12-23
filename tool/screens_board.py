@@ -125,6 +125,12 @@ meta = spec["meta"]
 _icon = Image.open(ROOT / meta["icon"]).convert("RGBA").resize((132, 132), Image.LANCZOS)
 _buf = io.BytesIO(); _icon.save(_buf, "PNG", optimize=True)
 app_icon = "data:image/png;base64," + base64.b64encode(_buf.getvalue()).decode()
+# The other pages of the docs, linked at the top of the board.
+guides = "".join(
+    f'<a class="guide" href="{e(os.path.relpath(ROOT / g["href"], out.parent).replace(os.sep, "/"))}" target="_blank" '
+    f'rel="noopener">{ic(g.get("icon", "book-open"))}{e(g["label"])}{ic("arrow-up-right", "sm")}</a>'
+    for g in meta["guides"]
+)
 page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -264,7 +270,7 @@ footer {{ padding: 28px 48px 48px; font-size: 12.5px; color: var(--faint); }}
   <div class="top-in">
     <div class="brand"><img class="appicon" src="{app_icon}" alt="CMC: Eco Track app icon" width="44" height="44">
       <span><b>{e(meta["app"])} <em>Screens</em></b><small>{e(meta["subtitle"])}</small></span></div>
-    <a class="guide" href="{e(os.path.relpath(ROOT / meta["guide"]["href"], out.parent).replace(os.sep, "/"))}" target="_blank" rel="noopener">{ic("book-open")}{e(meta["guide"]["label"])}{ic("arrow-up-right", "sm")}</a>
+    {guides}
     <div class="seg" role="group" aria-label="Show">
       <button data-show="both" aria-pressed="true">{ic("contrast")}Light + Dark</button>
       <button data-show="light" aria-pressed="false">{ic("sun")}Light</button>

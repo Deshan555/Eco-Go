@@ -14,10 +14,17 @@
   "footer": "Captured with integration_test/screens_test.dart through tool/screens.sh (adb screenshots), copied into docs/screenshots by tool/screens_export.py, and laid out by tool/screens_board.py from docs/screenshots/board.json. To refresh: tool/screens.sh <device> <folder>, then python3 tool/screens_export.py <folder>, then python3 tool/screens_board.py docs/index.html.",
   "app": "CMC: Eco Track",
   "icon": "assets/generated/icon.png",
-  "guide": {
-   "href": "docs/design-guide.html",
-   "label": "App design guide"
-  }
+  "guides": [
+   {
+    "href": "docs/design-guide.html",
+    "label": "App design guide"
+   },
+   {
+    "href": "docs/tech.html",
+    "label": "Technology and libraries",
+    "icon": "package"
+   }
+  ]
  },
  "sections": [
   {
