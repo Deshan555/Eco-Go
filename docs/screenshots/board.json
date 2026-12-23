@@ -16,6 +16,11 @@
   "icon": "assets/generated/icon.png",
   "guides": [
    {
+    "href": "docs/tour.html",
+    "label": "Try the app",
+    "icon": "smartphone"
+   },
+   {
     "href": "docs/design-guide.html",
     "label": "App design guide"
    },

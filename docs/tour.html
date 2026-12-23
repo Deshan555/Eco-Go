@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMC: Eco Track — try the app, step by step</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Noto+Sans+Sinhala:wght@500&family=Noto+Sans+Tamil:wght@500&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #e9e8e1; --card: #f7f6f2; --ink: #13231c; --green: #0e3b2a; --go: #2fa84f; --muted: #4a5a52; --line: rgba(14,59,42,.14); --ph: min(330px, calc((100dvh - 120px) * .45)); }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 400 15px/1.6 'Poppins', 'Noto Sans Sinhala', 'Noto Sans Tamil', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: #1b5640; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 32px; border-bottom: 1px solid var(--line); font-size: 13.5px; font-weight: 500; }
+.top a { margin-right: auto; text-decoration: none; font-weight: 600; }
+.seg { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(14,59,42,.08); }
+.seg button { border: 0; background: none; padding: 6px 14px; border-radius: 999px; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--green); color: #fff; }
+main { flex: 1; display: grid; grid-template-columns: minmax(200px, 250px) auto minmax(280px, 380px); gap: 56px; justify-content: center; align-items: center; padding: 24px 32px; }
+
+.chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.chapters button { width: 100%; text-align: left; border: 0; background: none; border-radius: 14px; padding: 10px 14px; color: var(--muted); font-weight: 500; line-height: 1.4; }
+.chapters button:hover { background: rgba(255,255,255,.5); }
+.chapters button[aria-current] { background: var(--card); color: var(--ink); }
+.bar { display: block; height: 4px; margin-top: 8px; border-radius: 4px; background: rgba(14,59,42,.12); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 100%; background: var(--go); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+
+.phone { width: calc(var(--ph) + 16px); padding: 8px; border-radius: 42px; background: #0b0f0d; box-shadow: 0 24px 50px rgba(14,59,42,.2); }
+.screen { position: relative; width: var(--ph); aspect-ratio: 1080 / 2400; border-radius: 34px; overflow: hidden; background: #000; touch-action: none; user-select: none; -webkit-user-select: none; }
+.screen img { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-user-drag: none; pointer-events: none; }
+.screen img.in { animation: fade .28s ease-out; }
+.screen img.in.left { animation-name: left; } .screen img.in.up { animation-name: up; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes left { from { transform: translateX(100%); } }
+@keyframes up { from { transform: translateY(18%); opacity: 0; } }
+.hot { position: absolute; padding: 0; border: 2.5px solid var(--go); border-radius: 18px; background: rgba(47,168,79,.12); animation: pulse 1.6s ease-out infinite; }
+.hot.round { border-radius: 999px; }
+.hot.any { border-radius: 34px; background: none; }
+.miss .hot { background: rgba(47,168,79,.38); }
+@keyframes pulse { from { box-shadow: 0 0 0 0 rgba(47,168,79,.55); } to { box-shadow: 0 0 0 14px rgba(47,168,79,0); } }
+.hand { position: absolute; width: 34px; height: 34px; margin: -17px; border-radius: 50%; background: rgba(47,168,79,.75); border: 3px solid #fff; box-shadow: 0 2px 10px rgba(0,0,0,.35); pointer-events: none; }
+.hand.left { animation: hl 1.7s ease-in-out infinite; } .hand.right { animation: hr 1.7s ease-in-out infinite; } .hand.up { animation: hu 1.7s ease-in-out infinite; }
+@keyframes hl { 0% { transform: translateX(80px); opacity: 0; } 25% { opacity: 1; } 80%, 100% { transform: translateX(-80px); opacity: 0; } }
+@keyframes hr { 0% { transform: translateX(-90px); opacity: 0; } 25% { opacity: 1; } 80%, 100% { transform: translateX(90px); opacity: 0; } }
+@keyframes hu { 0% { transform: translateY(70px); opacity: 0; } 25% { opacity: 1; } 80%, 100% { transform: translateY(-70px); opacity: 0; } }
+
+.count { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; margin: 0 0 6px; }
+h1 { font: 600 28px/1.25 'Poppins', sans-serif; letter-spacing: -.5px; color: var(--green); margin: 0 0 12px; }
+.text { color: var(--muted); margin: 0 0 20px; }
+.do { display: flex; gap: 12px; align-items: center; background: var(--card); border-radius: 16px; padding: 14px 16px; margin: 0 0 22px; font-weight: 500; }
+.do::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--go); }
+.side { min-height: 330px; display: flex; flex-direction: column; justify-content: center; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btns button { border: 0; border-radius: 999px; padding: 11px 20px; font-weight: 500; background: rgba(14,59,42,.09); }
+.btns button:hover { background: rgba(14,59,42,.16); }
+.btns .next { background: var(--green); color: #fff; } .btns .next:hover { background: #1b5640; }
+.btns button:disabled { opacity: .4; cursor: default; }
+.keys { font-size: 13px; color: var(--muted); margin: 18px 0 0; }
+
+@media (max-width: 1020px) {
+  :root { --ph: min(330px, calc((100dvh - 200px) * .45)); }
+  main { grid-template-columns: auto minmax(260px, 380px); gap: 20px 40px; align-content: center; }
+  nav { grid-column: 1 / -1; min-width: 0; } .chapters { display: flex; overflow-x: auto; } .chapters li { flex: none; } .chapters button { white-space: nowrap; }
+}
+@media (max-width: 680px) {
+  :root { --ph: min(76vw, 300px, max(190px, calc((100dvh - 330px) * .45))); }
+  .top { padding: 8px 16px; gap: 8px; flex-wrap: nowrap; font-size: 12.5px; } .top a { font-size: 18px; padding: 0 6px; } .top a span { display: none; } .seg button { padding: 5px 10px; }
+  main { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; padding: 12px 16px 28px; gap: 12px; }
+  .phone { padding: 6px; width: calc(var(--ph) + 12px); border-radius: 34px; } .screen { border-radius: 28px; }
+  .side { min-height: 0; width: 100%; justify-content: start; } nav { order: 3; width: 100%; }
+  .count { margin: 0; font-size: 12.5px; } h1 { font-size: 18px; margin-bottom: 2px; } .text { font-size: 13.5px; line-height: 1.5; margin-bottom: 8px; }
+  .do { padding: 8px 14px; margin-bottom: 10px; } .btns button { padding: 9px 16px; } .keys { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="index.html" aria-label="All screens">←<span> All screens</span></a>
+  <div class="seg" id="lang" role="group" aria-label="App language"><button data-v="en">English</button><button data-v="si" lang="si">සිංහල</button><button data-v="ta" lang="ta">தமிழ்</button></div>
+  <div class="seg" id="theme" role="group" aria-label="App appearance"><button data-v="light">Light</button><button data-v="dark">Dark</button></div>
+</header>
+<main>
+  <nav aria-label="Parts of the tour"><ol class="chapters" id="chapters"></ol></nav>
+  <div class="phone"><div class="screen" id="screen"></div></div>
+  <section class="side">
+    <div aria-live="polite"><p class="count" id="count"></p><h1 id="title"></h1><p class="text" id="text"></p><p class="do" id="do"></p></div>
+    <div class="btns"><button id="back">Back</button><button id="next" class="next">Next</button><button id="play" aria-pressed="false">Play by itself</button></div>
+    <p class="keys">Or use the ← and → keys. The pictures are from the real app, with its sample data.</p>
+  </section>
+</main>
+<!-- The steps. at: where to tap, in % of the screen [left, top, width, height]; one box for every language, or
+     one each as {en, si, ta}. go: tap (when left out), left, right or up. set: what each box changes. -->
+<script type="application/json" id="data">
+[
+ {"name": "Get started", "steps": [
+  {"shot": "splash", "title": "Open the app", "text": "The start screen shows for a moment, then moves on by itself.", "do": "Tap the screen to go on", "at": "any"},
+  {"shot": "intro-1", "title": "See what it does", "text": "Four short pages explain the app the first time it opens. This one: follow the waste truck on a map.", "do": "Swipe left", "at": [4, 12, 92, 72], "go": "left"},
+  {"shot": "intro-2", "title": "Know your days", "text": "The whole week in one place, with holiday changes.", "do": "Swipe left", "at": [4, 12, 92, 72], "go": "left"},
+  {"shot": "intro-3", "title": "Get told in time", "text": "An alert comes before the truck does, so the bag goes out at the right moment.", "do": "Swipe left", "at": [4, 12, 92, 72], "go": "left"},
+  {"shot": "intro-4", "title": "Report a problem", "text": "If a collection is missed, tell the council and follow what happens.", "do": "Tap Continue", "at": [4, 86, 92, 6.8]},
+  {"shot": "welcome", "title": "Create an account", "text": "New here? Sign up. If you already have an account, Sign in needs only your mobile number.", "do": "Tap Sign up", "at": [4, 72.8, 92, 6.6]},
+  {"shot": "signup", "title": "Enter your details", "text": "Your name and mobile number. Email is optional.", "do": "Tap Sign up to get a code", "at": [4, 74.2, 92, 6.6]},
+  {"shot": "otp", "title": "Type the code", "text": "A 6-digit code proves the number is yours. This demo version sends no message and shows the code on the screen.", "do": "Tap Confirm", "at": [4, 74.2, 92, 6.6]},
+  {"shot": "signup-terms", "title": "Agree to the terms", "text": "They are short: your details, collection times, reports and privacy.", "do": "Tick the box, then tap Agree and finish", "at": {"en": [4, 73.4, 92, 13.4], "si": [4, 73.4, 92, 13.4], "ta": [4, 71.2, 92, 15.6]}},
+  {"shot": "address-first", "title": "Choose your address", "text": "Type a road, use your location, or choose an area. Your collection days, the truck and your alerts all follow this address.", "do": "Tap Mattakkuliya", "at": {"en": [4, 78.4, 92, 6.8], "si": [4, 78.6, 92, 6.8], "ta": [4, 79.1, 92, 6.8]}},
+  {"shot": "apptour-welcome", "title": "Your Home is ready", "text": "The app offers to point out each tab. You are already on a tour, so skip it here.", "do": "Tap Not now", "at": {"en": [6, 50.4, 43, 6.4], "si": [6, 52.6, 43, 6.4], "ta": [6, 52.9, 43, 6.4]}, "round": true}
+ ]},
+ {"name": "Collection morning", "steps": [
+  {"shot": "home-scheduled", "title": "6:20 in the morning", "text": "It is a collection day. The card says what is collected and when, before the truck has set off.", "do": "Tap Remind me", "at": {"en": [7.5, 37, 46.5, 6.4], "si": [7.5, 37, 46.5, 6.4], "ta": [7.5, 39.3, 46.5, 6.4]}, "round": true},
+  {"shot": "reminders", "title": "Choose your alerts", "text": "The evening before, when the truck is near, and after it has been. Here the alert comes 10 minutes before.", "do": "Tap Save reminders", "at": [4, 86, 92, 6.6]},
+  {"shot": "home", "title": "The truck is on its way", "text": "It is now 7:15. Home counts down to your address and shows the road the truck is on.", "do": "Tap the map in the bar", "at": [26, 86.6, 14, 6.4], "round": true},
+  {"shot": "track", "title": "Watch it move", "text": "The orange line is the truck's route, and the green pin is your address. Buttons on the right turn 3D on and off, zoom, and set the camera.", "do": "Tap the card at the bottom", "at": [4, 65.4, 92, 20]},
+  {"shot": "track-sheet", "title": "Trip details", "text": "The countdown, the truck, and a button to be told when it is close.", "do": "Swipe up for more", "at": [2, 41.6, 96, 43], "go": "up"},
+  {"shot": "track-sheet-full", "title": "Every road on the trip", "text": "Roads the truck has passed, where it is now, and when it should reach each road after that. Yours is marked in green.", "do": "Tap the house to go Home", "at": [8.5, 86.6, 14, 6.4], "round": true},
+  {"shot": "home-near", "title": "Three minutes away", "text": "The bar is almost full. Time to take the bag out.", "do": "Tap the screen to let time pass", "at": "any"},
+  {"shot": "home-here", "title": "The truck is here", "text": "It is collecting on your road. A sheet opens by itself so you can note that you handed the bag over.", "do": "Tap the screen to open the sheet", "at": "any"},
+  {"shot": "handover", "title": "Mark it as handed over", "text": "Add a photo if you like. The note stays on this phone.", "do": "Slide the button to the right", "at": [4, 82.6, 92, 6.8], "go": "right", "round": true}
+ ]},
+ {"name": "Report a missed bag", "steps": [
+  {"shot": "home-passed", "title": "The truck has been", "text": "Suppose your bag is still outside. The card has a button for that.", "do": "Tap Report", "at": {"en": [7.5, 35.7, 46.5, 6.2], "si": [7.5, 36.9, 46.5, 6.2], "ta": [7.5, 37.4, 46.5, 6.2]}, "round": true},
+  {"shot": "report-new", "title": "Say what was missed", "text": "The collection and your address are filled in. A photo and a note are optional, and you can drag the map to move the pin.", "do": "Tap Continue", "at": [4, 86.8, 92, 6.8]},
+  {"shot": "report-review", "title": "Check and send", "text": "Look it over, and choose how the council should reply: SMS, a call, or no contact.", "do": "Tap Send report", "at": [4, 86.8, 92, 6.8]},
+  {"shot": "report-sent", "title": "You get a number", "text": "Keep the reference number. The steps below it show what happens next. In this demo version, reports stay on the phone.", "do": "Tap Done", "at": [4, 86.8, 92, 6.8]},
+  {"shot": "home-passed", "title": "Back on Home", "text": "All your reports are kept together in the Report tab.", "do": "Tap the flag in the bar", "at": [54, 86.6, 14, 6.4], "round": true},
+  {"shot": "report", "title": "Follow your reports", "text": "Start a report about something else at the top, or open one you sent. The list shows sample reports.", "do": "Tap the report marked Assigned to a crew", "at": {"en": [4, 67.4, 92, 8.8], "si": [4, 69.6, 92, 8.8], "ta": [4, 74.6, 92, 8.4]}},
+  {"shot": "report-assigned", "title": "See how far it is", "text": "Each step turns green as the work moves on, until the problem is solved.", "do": "Tap the phone's Back button", "at": [71, 94.6, 16, 5.2], "round": true}
+ ]},
+ {"name": "Plan ahead", "steps": [
+  {"shot": "report", "title": "Look at the week", "text": "The calendar in the bar opens your timetable.", "do": "Tap the calendar in the bar", "at": [43, 86.6, 14, 6.4], "round": true},
+  {"shot": "schedule", "title": "This week", "text": "A dot marks each collection, in the colour of its waste type. Below is what goes in the bag, and any holiday change.", "do": "Tap the person in the bar", "at": [77, 86.6, 14, 6.4], "round": true},
+  {"shot": "profile", "title": "Your Profile", "text": "Your details, your places and every setting are here.", "do": "Swipe up", "at": [2, 24, 96, 61], "go": "up"},
+  {"shot": "profile-app", "title": "Show the whole month", "text": "Monthly schedule changes the timetable from one week to a full month.", "do": "Tap the Monthly schedule switch", "at": {"en": [74, 21.8, 20, 6.2], "si": [74, 22.4, 20, 6.2], "ta": [74, 24, 20, 6.2]}, "round": true},
+  {"shot": "schedule-month", "title": "The month at a glance", "text": "The tour opened Schedule for you. The arrows move between months.", "do": "Tap the person in the bar", "at": [77, 86.6, 14, 6.4], "round": true}
+ ]},
+ {"name": "Make it yours", "steps": [
+  {"shot": "profile-app", "title": "Change the language", "text": "The app speaks English, Sinhala and Tamil.", "do": "Tap Language", "at": {"en": [4, 64.6, 92, 6.8], "si": [4, 66.4, 92, 6.8], "ta": [4, 71, 92, 8]}},
+  {"shot": "pop-language", "title": "Pick one", "text": "This works in the tour too: the phone changes to the language you choose.", "do": "Tap a language", "at": [[4, 75.8, 92, 5.6], [4, 81.5, 92, 5.6], [4, 87.2, 92, 5.6]], "set": [{"lang": "si"}, {"lang": "ta"}, {"lang": "en"}], "names": ["Sinhala", "Tamil", "English"]},
+  {"shot": "profile-app", "title": "Light or dark", "text": "Appearance can also follow the phone's own setting.", "do": "Tap Appearance", "at": {"en": [4, 72.2, 92, 6.6], "si": [4, 74, 92, 7], "ta": [4, 80, 92, 6]}},
+  {"shot": "pop-appearance", "title": "Pick a look", "text": "The phone changes with your choice.", "do": "Tap Light or Dark", "at": [[4, 81.5, 92, 5.6], [4, 87.2, 92, 5.6]], "set": [{"theme": "light"}, {"theme": "dark"}], "names": ["Light", "Dark"]}
+ ]},
+ {"name": "Simple mode", "steps": [
+  {"shot": "profile-app", "title": "An easier version", "text": "Simple mode has larger text and only the main things to do.", "do": "Tap Simple mode", "at": {"en": [4, 57.4, 92, 6.8], "si": [4, 59.2, 92, 6.8], "ta": [4, 62.6, 92, 7.6]}},
+  {"shot": "simple-settings", "title": "Turned on", "text": "One switch turns it on or off. Your places, reminders and reports stay the same.", "do": "Tap the phone's Back button", "at": [71, 94.6, 16, 5.2], "round": true},
+  {"shot": "simple-home", "title": "A simpler Home", "text": "The same card, larger, with a button that reads it aloud. Below are the main tasks as large rows.", "do": "Tap the screen to let time pass", "at": "any"},
+  {"shot": "simple-near-alert", "title": "Time to go out", "text": "When the truck is about 10 minutes away, a full-screen alert says so.", "do": "Tap OK, I'm bringing it out", "at": [4, 77.2, 92, 7.2]},
+  {"shot": "simple-home", "title": "That's the app", "text": "You signed up, followed the truck, reported a missed bag, planned the month and set the app up your way.", "end": true}
+ ]}
+]
+</script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const parts = JSON.parse($('data').textContent);
+  const steps = parts.flatMap((p, part) => p.steps.map((s) => ({ ...s, part })));
+  const first = parts.map((_, i) => steps.findIndex((s) => s.part === i));
+  const keep = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const kept = (k, all) => { try { const v = localStorage.getItem(k); return all.includes(v) ? v : all[0]; } catch (e) { return all[0]; } };
+  const set = { lang: kept('lang', ['en', 'si', 'ta']), theme: kept('tour-theme', ['light', 'dark']) };
+  const screen = $('screen');
+  let at = 0, timer = null, drag = null, moved = false;
+
+  const src = (i) => `screenshots/${set.lang}/${set.theme}/${steps[i].shot}.webp`;
+  const boxes = (s) => !s.at ? [] : s.at === 'any' ? [[0, 0, 100, 100]] : !Array.isArray(s.at) ? [s.at[set.lang]] : Array.isArray(s.at[0]) ? s.at : [s.at];
+
+  parts.forEach((p, i) => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.append(p.name); b.insertAdjacentHTML('beforeend', '<span class="bar"><i></i></span>');
+    b.onclick = () => { stop(); show(first[i]); };
+    li.append(b); $('chapters').append(li);
+  });
+
+  function draw(how) {
+    const s = steps[at], img = new Image();
+    const old = screen.querySelector('img:last-of-type');
+    img.alt = `App screen: ${s.title}`; img.src = src(at); img.draggable = false;
+    screen.querySelectorAll('.hot, .hand').forEach((e) => e.remove());
+    const here = at;
+    const put = () => {
+      if (here !== at || img.src !== new URL(src(at), location.href).href) return; // moved on while it loaded
+      if (how) img.classList.add('in', how);
+      screen.querySelectorAll('.hot, .hand').forEach((e) => e.remove());
+      screen.append(img);
+      setTimeout(() => screen.querySelectorAll('img').forEach((e) => e !== img && screen.contains(img) && e.nextElementSibling && e.remove()), how ? 300 : 0);
+      boxes(s).forEach((b, i) => {
+        const h = document.createElement('button');
+        h.className = 'hot' + (s.round ? ' round' : '') + (s.at === 'any' ? ' any' : '');
+        ['left', 'top', 'width', 'height'].forEach((k, n) => { h.style[k] = b[n] + '%'; });
+        h.setAttribute('aria-label', s.names ? s.names[i] : s.do);
+        h.onclick = (e) => { if (!moved || e.detail === 0) { stop(); act(i); } }; // detail 0: from the keyboard
+        screen.append(h);
+        if (s.go) {
+          const d = document.createElement('span');
+          d.className = 'hand ' + s.go; d.style.left = b[0] + b[2] / 2 + '%'; d.style.top = b[1] + b[3] / 2 + '%';
+          screen.append(d);
+        }
+      });
+    };
+    if (!old) screen.append(img);
+    img.decode().then(put, put);
+    if (at + 1 < steps.length) new Image().src = src(at + 1);
+  }
+
+  function show(i, how = 'fade') {
+    at = Math.max(0, Math.min(steps.length - 1, i));
+    const s = steps[at];
+    $('count').textContent = `${parts[s.part].name} · step ${at - first[s.part] + 1} of ${parts[s.part].steps.length}`;
+    $('title').textContent = s.title; $('text').textContent = s.text;
+    $('do').textContent = s.do || ''; $('do').hidden = !s.do; $('do').style.display = s.do ? '' : 'none';
+    $('back').disabled = at === 0; $('next').textContent = s.end ? 'Start again' : 'Next';
+    $('play').hidden = !!s.end;
+    [...$('chapters').querySelectorAll('button')].forEach((b, n) => {
+      if (n === s.part) { b.setAttribute('aria-current', 'step'); } else b.removeAttribute('aria-current');
+      const f = n < s.part ? 1 : n > s.part ? 0 : (at - first[n] + 1) / parts[n].steps.length;
+      b.querySelector('i').style.transform = `scaleX(${f})`;
+    });
+    const c = $('chapters').children[s.part], row = $('chapters');
+    if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: c.offsetLeft - row.offsetLeft - 16 });
+    history.replaceState(null, '', '#' + (at + 1));
+    draw(how);
+    if (s.end) stop();
+  }
+
+  function pick(change) {
+    Object.assign(set, change);
+    keep('lang', set.lang); keep('tour-theme', set.theme);
+    for (const k of ['lang', 'theme']) $(k).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === set[k]));
+  }
+
+  // What the highlighted place does. [i] is which one, when there are several.
+  function act(i) {
+    const s = steps[at];
+    if (s.end) return show(0);
+    if (s.set && i !== undefined) pick(s.set[i]);
+    show(at + 1, s.go === 'left' ? 'left' : s.go === 'up' || /^(reminders|handover|pop-|track-sheet)/.test(steps[at + 1].shot) ? 'up' : 'fade');
+  }
+
+  function stop() { clearInterval(timer); timer = null; $('play').textContent = 'Play by itself'; $('play').setAttribute('aria-pressed', false); }
+  $('play').onclick = () => {
+    if (timer) return stop();
+    timer = setInterval(() => act(), 4500);
+    $('play').textContent = 'Pause'; $('play').setAttribute('aria-pressed', true);
+  };
+  $('next').onclick = () => { stop(); act(); };
+  $('back').onclick = () => { stop(); show(at - 1); };
+  for (const k of ['lang', 'theme']) $(k).onclick = (e) => { const v = e.target.dataset.v; if (v) { pick({ [k]: v }); draw('fade'); } };
+  addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' && !steps[at].end) { stop(); act(); }
+    if (e.key === 'ArrowLeft') { stop(); show(at - 1); }
+  });
+
+  // Swipes, with a finger or the mouse. A tap on the place works as well. A tap elsewhere lights the place up.
+  screen.addEventListener('pointerdown', (e) => { drag = [e.clientX, e.clientY]; moved = false; });
+  addEventListener('pointerup', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag[0], dy = e.clientY - drag[1], go = steps[at].go;
+    drag = null;
+    moved = Math.hypot(dx, dy) > 30;
+    const right = go === 'left' ? dx < -30 && Math.abs(dx) > Math.abs(dy) : go === 'right' ? dx > 30 && Math.abs(dx) > Math.abs(dy) : go === 'up' ? dy < -30 && Math.abs(dy) > Math.abs(dx) : false;
+    if (right) { stop(); act(); } else if (moved || !e.target.closest('.hot')) { screen.classList.add('miss'); setTimeout(() => screen.classList.remove('miss'), 450); }
+  });
+  addEventListener('pointercancel', () => { drag = null; });
+
+  pick({});
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1, '');
+})();
+</script>
+</body>
+</html>
