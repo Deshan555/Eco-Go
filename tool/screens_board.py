@@ -1,8 +1,13 @@
-"""Builds the screens board from docs/screenshots: every screen in English, Sinhala and Tamil, light
-and dark, on phone frames, with the notes in docs/screenshots/board.json.
+"""Builds the showcase of the app from docs/screenshots: every screen in English, Sinhala and Tamil, light
+and dark, on phone frames, with the words in docs/screenshots/board.json. There, a section's "lead" is the
+line under its name, and "layout": "stage" shows its screens one at a time on a large phone, with a list to
+choose from. Other sections are a row of phones to scroll; with three or fewer, they stand beside the words.
 
     python3 tool/screens_board.py docs/index.html           # links the screenshots: the repo and GitHub Pages (/docs)
     python3 tool/screens_board.py --embed <out.html>         # one self-contained file to share
+
+The page itself is tool/screens_board.html. docs/index-old.html is the board as it was before this design, kept
+for reference: it is not made again, but shows new captures of the same screens.
 
 New captures come from tool/screens.sh, then tool/screens_export.py.
 """
@@ -70,279 +75,92 @@ def ic(name, cls=""):
 def icons_in(text):
     """{icon:name} placeholders in spec text become Lucide icons."""
     return re.sub(r"\{icon:([a-z-]+)\}", lambda m: ic(m.group(1)), text)
-sections_html, index_html, count = [], [], 0
+
+THEMES = ("light", "dark")
+items, files, only, count = [], {}, {}, 0  # screens in order; embedded pictures; shots that lack some versions
+
+def add(sec_no, n, sec, o):
+    """Notes a screen for the viewer; its number in [items], or None when it has no picture."""
+    global count
+    shot, have = o["shot"], {}
+    for code, _ in LANGS:
+        for theme in THEMES[:1] if o.get("single") else THEMES:
+            src = img(code, theme, shot)
+            if src:
+                have[f"{code}/{theme}"] = src
+    if "en/light" not in have:
+        return None
+    count += len(have)
+    if len(have) < len(LANGS) * len(THEMES):
+        only[shot] = list(have)
+    if embed:
+        files[shot] = have
+    items.append({"id": f"{sec_no}{chr(97 + n)}", "shot": shot, "title": o["title"].rstrip("."), "text": o["caption"],
+                  "route": o.get("route", ""), "notes": o.get("notes", []), "part": sec["name"]})
+    return len(items) - 1
+
+def picture(shot, alt="", lazy=True):
+    src = "" if embed else f' src="{img("en", "light", shot)}"'
+    return f'<img{src} data-shot="{shot}" alt="{e(alt)}" width="1080" height="2400"{" loading=lazy" if lazy else ""} decoding="async">'
+
+def phone(i, tag_id=True):
+    it = items[i]
+    name = f' id="{it["id"]}"' if tag_id else ""
+    return (f'<button class="phone" data-i="{i}"{name}><span class="bezel">{picture(it["shot"])}</span>'
+            f'<span class="name">{e(it["title"])}</span></button>')
+
+parts, menu = [], []
 for si, sec in enumerate(spec["sections"], 1):
-    opts = []
-    for oi, o in enumerate(sec["screens"]):
-        oid = f"{si}{chr(97 + oi)}"
-        frames = []
-        # A "single" screen is captured once (in the light app) and shows in every mode, with its own label.
-        for theme in (("light",) if o.get("single") else ("light", "dark")):
-            imgs, missing = [], []
-            for code, lname in LANGS:
-                src = img(code, theme, o["shot"])
-                if not src:
-                    missing.append(code)
-                    continue
-                count += 1
-                imgs.append(
-                    f'<img loading="lazy" decoding="async" src="{src}" data-lang="{code}" '
-                    f'alt="{e(o["title"])}, {theme} mode, {lname}" data-title="{e(o["title"])} · {theme} · {lname}">'
-                )
-            if not imgs:
-                continue
-            # A language not captured for this screen shows the English one.
-            nolang = " ".join(f"no-{c}" for c in missing)
-            cls = "any" if o.get("single") else theme
-            label = o.get("label") or ("Light" if theme == "light" else "Dark")
-            frames.append(
-                f'<figure class="ph {cls} {nolang}" data-theme="{theme}">'
-                f'<div class="bezel"><div class="screen">{"".join(imgs)}</div>'
-                f'<span class="cam"></span></div>'
-                f'<figcaption>{e(label)}</figcaption></figure>'
-            )
-        if not frames:
-            continue
-        notes = "".join(f"<li>{e(n)}</li>" for n in o.get("notes", []))
-        route = f'<code class="route">{ic("link")}{e(o["route"])}</code>' if o.get("route") else ""
-        opts.append(
-            f'<div class="dv-opt" id="{oid}">'
-            f'<div class="dv-olabel"><a class="dv-oid" href="#{oid}">{oid}</a>'
-            f'<div><strong>{e(o["title"])}</strong> {e(o["caption"])}{route}'
-            f'{"<ul>" + notes + "</ul>" if notes else ""}</div></div>'
-            f'<div class="frames">{"".join(frames)}</div></div>'
-        )
-    sid = f"s{si}"
-    sic = ic(sec.get("icon", "compass"))
-    index_html.append(f'<a href="#{sid}"><span>{si}</span>{sic}{e(sec["name"])}</a>')
-    sections_html.append(
-        f'<section class="dv-turn" id="{sid}"><div class="dv-thd"><a class="dv-tid" href="#{sid}">{si}</a><span class="dv-ic">{sic}</span>'
-        f'<h2 class="dv-tname">{e(sec["name"])}</h2></div><p class="dv-sub">{e(sec["about"])}</p>'
-        f'<div class="dv-opts">{"".join(opts)}</div></section>'
-    )
+    ids = [i for i in (add(si, n, sec, o) for n, o in enumerate(sec["screens"])) if i is not None]
+    if not ids:
+        continue
+    many = f'{len(ids)} screens' if len(ids) > 1 else "1 screen"
+    menu.append(f'<li><a href="#s{si}">{ic(sec.get("icon", "compass"))}{e(sec["name"])}<span>{len(ids)}</span></a></li>')
+    words = (f'<div class="words"><h2>{e(sec["name"])}</h2><p class="lead">{e(sec.get("lead", ""))}</p>'
+             f'<details><summary>About these {many}</summary><p>{e(sec["about"])}</p></details></div>' if len(ids) > 1 else
+             f'<div class="words"><h2>{e(sec["name"])}</h2><p class="lead">{e(sec.get("lead", ""))}</p></div>')
+    if sec.get("layout") == "stage":
+        first = items[ids[0]]
+        picks = "".join(f'<li><button id="{items[i]["id"]}" data-pick="{i}" aria-pressed="{"true" if i == ids[0] else "false"}">{e(items[i]["title"])}</button></li>' for i in ids)
+        parts.append(f'<section class="part stage" id="s{si}" data-name="{e(sec["name"])}"><div class="panel"><div>{words}<ul class="picks">{picks}</ul></div>'
+                     f'<div class="show">{phone(ids[0], False)}<p class="say" aria-live="polite">{e(first["text"])}</p></div></div></section>')
+    else:
+        few = len(ids) <= 3
+        arrows = "" if few else (f'<div class="arrows"><button data-go="-1" aria-label="Back in {e(sec["name"])}">{ic("chevron-left")}</button>'
+                                 f'<button data-go="1" aria-label="Forward in {e(sec["name"])}">{ic("chevron-right")}</button></div>')
+        parts.append(f'<section class="part {"few" if few else "row"}" id="s{si}" data-name="{e(sec["name"])}"><div class="head">{words}{arrows}</div>'
+                     f'<div class="strip">{"".join(phone(i) for i in ids)}</div></section>')
+    if sec["name"] == "Home":  # the same screen in every language, and in light and dark
+        langs = "".join(f'<figure><span class="bezel">{picture_in}</span><figcaption lang="{code}">{lname}</figcaption></figure>'
+                        for code, lname in LANGS for picture_in in [picture("home", f"Home in {lname}").replace("data-shot", f'data-lang="{code}" data-shot')])
+        parts.append(f'''<section class="part both" id="versions" data-name="Languages and looks">
+  <div class="words"><h2>Three languages, light and dark</h2><p class="lead">Every screen is made for each of them. Drag across the last phone to compare the two looks.</p></div>
+  <div class="versions">{langs}<figure class="split"><span class="bezel">{picture("home", "Home, light").replace("data-shot", 'data-theme="light" data-shot')}{picture("home", "Home, dark").replace("data-shot", 'data-theme="dark" data-shot')}<i></i>
+    <input type="range" min="0" max="100" value="50" aria-label="How much of the light look to show"></span><figcaption>Light and dark</figcaption></figure></div>
+</section>''')
 
 meta = spec["meta"]
 _icon = Image.open(ROOT / meta["icon"]).convert("RGBA").resize((132, 132), Image.LANCZOS)
 _buf = io.BytesIO(); _icon.save(_buf, "PNG", optimize=True)
 app_icon = "data:image/png;base64," + base64.b64encode(_buf.getvalue()).decode()
-# The other pages of the docs, linked at the top of the board.
-guides = "".join(
-    f'<a class="guide" href="{e(os.path.relpath(ROOT / g["href"], out.parent).replace(os.sep, "/"))}" target="_blank" '
-    f'rel="noopener">{ic(g.get("icon", "book-open"))}{e(g["label"])}{ic("arrow-up-right", "sm")}</a>'
-    for g in meta["guides"]
-)
-page = f"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CMC Citizen App screens</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@500;600&family=Noto+Sans+Tamil:wght@500;600&display=swap" rel="stylesheet">
-<style>
-:root {{
-  --bg: #e9e8e1; --ink: #13231c; --green: #0e3b2a; --green-2: #1b5640; --muted: #4a5a52; --faint: #6a776f;
-  --line: rgba(0,0,0,.08); --chip: rgba(14,59,42,.1); --accent: #b4531a; --sw: 300px;
-}}
-* {{ box-sizing: border-box; }}
-html {{ scroll-behavior: smooth; }}
-body {{ margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.5 'Poppins', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }}
-a {{ color: var(--green-2); }}
-code {{ font: 500 11px 'Poppins', sans-serif; }}
+# The other pages of the docs.
+def guide(g, cls=""):
+    href = os.path.relpath(ROOT / g["href"], out.parent).replace(os.sep, "/")
+    return f'<a class="{cls}" href="{e(href)}">{ic(g.get("icon", "book-open"))}{e(g["label"])}</a>'
 
-/* top bar */
-.top {{ position: sticky; top: 0; z-index: 20; background: rgba(233,232,225,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }}
-.top-in {{ display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 48px; }}
-.brand {{ display: flex; align-items: center; gap: 10px; margin-right: auto; }}
-.appicon {{ width: 44px; height: 44px; border-radius: 12px; display: block; box-shadow: 0 1px 3px rgba(14,59,42,.18), 0 0 0 1px rgba(14,59,42,.06); background: #fff; }}
-.brand em {{ font-style: normal; font-weight: 500; color: var(--faint); }}
-.guide {{ display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--green); font: 600 12.5px 'Poppins', sans-serif; text-decoration: none; box-shadow: 0 0 0 1px rgba(14,59,42,.12); transition: background .2s, box-shadow .2s; }}
-.guide:hover {{ background: var(--green); color: #fff; }}
-.brand b {{ font: 700 19px/1.15 'Poppins', sans-serif; color: var(--green); display: block; }}
-.brand small {{ font-size: 12px; color: var(--faint); }}
-.seg {{ display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(14,59,42,.08); }}
-.seg + .seg {{ margin-left: 4px; }}
-.seg button {{ border: 0; background: none; font: 600 12.5px 'Poppins', sans-serif; color: var(--muted); padding: 7px 16px; border-radius: 999px; cursor: pointer; transition: background .25s, color .25s; }}
-.seg button[aria-pressed="true"] {{ background: var(--green); color: #fff; }}
-.index {{ display: flex; gap: 6px; overflow-x: auto; padding: 0 48px 12px; scrollbar-width: none; }}
-.index::-webkit-scrollbar {{ display: none; }}
-.index a {{ flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 6px; border-radius: 999px; background: rgba(255,255,255,.6); font: 500 12.5px 'Poppins', sans-serif; color: var(--ink); text-decoration: none; transition: background .2s; }}
-.index a:hover {{ background: #fff; }}
-.index a span {{ font: 600 10px 'Poppins', sans-serif; background: var(--green); color: #fff; border-radius: 999px; min-width: 20px; height: 20px; display: grid; place-items: center; }}
-
-/* intro */
-.intro {{ padding: 40px 48px 8px; max-width: 1100px; }}
-.intro h1 {{ font: 700 34px/1.15 'Poppins', sans-serif; color: var(--green); margin: 0 0 10px; letter-spacing: -.5px; }}
-.intro p {{ color: var(--muted); max-width: 900px; margin: 0 0 14px; }}
-.facts {{ display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }}
-.facts li {{ font: 500 12px 'Poppins', sans-serif; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.65); color: var(--muted); }}
-.facts b {{ color: var(--ink); font-weight: 600; }}
-
-/* sections, after the reference board */
-.dv-turn {{ padding: 44px 48px 40px; border-bottom: 1px solid var(--line); scroll-margin-top: 110px; }}
-.dv-thd {{ display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; }}
-.dv-tid {{ font: 600 10px 'Poppins', sans-serif; padding: 3px 7px; background: var(--green); color: #fff; border-radius: 4px; text-decoration: none; }}
-.dv-tname {{ font: 700 22px/1.2 'Poppins', sans-serif; color: var(--green); margin: 0; }}
-.dv-sub {{ font: 400 14px/1.5 'Poppins', sans-serif; color: var(--muted); max-width: 900px; margin: 0 0 24px; }}
-.dv-opts {{ display: flex; flex-wrap: wrap; gap: 40px 36px; align-items: flex-start; }}
-.dv-opt {{ flex: none; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 110px; max-width: calc(var(--sw) * 2 + 60px); }}
-.dv-oid {{ flex: none; font: 600 10.5px 'Poppins', sans-serif; padding: 3px 7px; background: var(--chip); color: var(--green); border-radius: 5px; text-decoration: none; transition: background .2s, color .2s; }}
-.dv-opt:target .dv-oid {{ background: var(--accent); color: #fff; }}
-.dv-olabel {{ display: flex; align-items: baseline; gap: 8px; font: 500 12px/1.45 'Poppins', sans-serif; color: var(--muted); max-width: calc(var(--sw) * 2 + 24px); }}
-.dv-olabel strong {{ color: var(--ink); font-weight: 600; }}
-.dv-olabel ul {{ margin: 6px 0 0; padding-left: 16px; }}
-.dv-olabel li {{ margin: 2px 0; }}
-.route {{ display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: rgba(255,255,255,.7); color: var(--green-2); }}
-.frames {{ display: flex; gap: 20px; }}
-
-/* phone */
-.ph {{ margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; animation: rise .5s cubic-bezier(.33,1,.68,1) both; }}
-.ph figcaption {{ font: 600 10.5px/1 'Poppins', sans-serif; letter-spacing: .8px; text-transform: uppercase; color: var(--faint); }}
-.bezel {{ position: relative; width: calc(var(--sw) + 16px); padding: 8px; border-radius: 44px; background: #0b0f0d; box-shadow: 0 30px 60px rgba(14,59,42,.18), inset 0 0 0 1.5px #2a302c; transition: transform .3s cubic-bezier(.33,1,.68,1), box-shadow .3s; }}
-.bezel:hover {{ transform: translateY(-4px); box-shadow: 0 40px 70px rgba(14,59,42,.24), inset 0 0 0 1.5px #2a302c; }}
-.screen {{ width: var(--sw); aspect-ratio: 1080 / 2400; border-radius: 36px; overflow: hidden; background: #000; cursor: zoom-in; }}
-.screen img {{ display: block; width: 100%; height: 100%; object-fit: cover; }}
-.cam {{ position: absolute; top: 18px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: #050706; box-shadow: inset 0 0 0 2px #1b211e; }}
-body[data-show="light"] .ph.dark, body[data-show="dark"] .ph.light {{ display: none; }}
-body[data-show="both"] {{ --sw: 260px; }}
-body[data-show="both"] .dv-opt {{ max-width: calc(var(--sw) * 2 + 60px); }}
-body:not([data-show="both"]) .dv-olabel {{ max-width: calc(var(--sw) + 16px); }}
-
-/* lightbox */
-.lb {{ position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(10,20,15,.82); opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s linear .25s; }}
-.lb.open {{ opacity: 1; visibility: visible; transition: opacity .25s; }}
-.lb img {{ max-height: 90vh; max-width: 92vw; border-radius: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.5); transform: scale(.96); transition: transform .3s cubic-bezier(.33,1,.68,1); }}
-.lb.open img {{ transform: none; }}
-.lb p {{ position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #fff; font: 500 13px 'Poppins', sans-serif; margin: 0; }}
-.lb button {{ position: absolute; top: 50%; width: 48px; height: 48px; margin-top: -24px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 22px; cursor: pointer; }}
-.lb .prev {{ left: 20px; }} .lb .next {{ right: 20px; }}
-.lb .x {{ top: 40px; right: 20px; margin: 0; }}
-
-/* Lucide icons and Poppins */
-.ic {{ width: 16px; height: 16px; flex: none; }}
-.ic.sm {{ width: 14px; height: 14px; }}
-.dv-tname {{ font-weight: 600 !important; letter-spacing: -.3px; }}
-.intro h1 {{ font-weight: 600 !important; letter-spacing: -.8px; }}
-.brand b {{ font-weight: 600 !important; letter-spacing: -.3px; }}
-.dv-thd {{ align-items: center !important; }}
-.dv-ic {{ display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: rgba(14,59,42,.1); color: var(--green); }}
-.dv-ic .ic {{ width: 17px; height: 17px; }}
-.index a .ic {{ width: 15px; height: 15px; color: var(--green); }}
-.seg button {{ display: inline-flex; align-items: center; gap: 6px; }}
-.seg button .ic {{ width: 15px; height: 15px; }}
-.guide .ic {{ width: 16px; height: 16px; }}
-.facts li {{ display: inline-flex; align-items: center; gap: 6px; }}
-.facts li .ic {{ width: 14px; height: 14px; color: var(--green); }}
-.route {{ display: inline-flex !important; align-items: center; gap: 4px; vertical-align: middle; }}
-.route .ic {{ width: 11px; height: 11px; }}
-.lb button {{ display: grid; place-items: center; }}
-.lb button .ic {{ width: 22px; height: 22px; }}
-.dv-tid, .dv-oid, .index a span {{ font-weight: 600 !important; }}
-/* languages: one image per phone at a time */
-.screen img[data-lang] {{ display: none; }}
-body[data-lang="en"] .screen img[data-lang="en"],
-body[data-lang="si"] .screen img[data-lang="si"],
-body[data-lang="ta"] .screen img[data-lang="ta"],
-body[data-lang="si"] .no-si .screen img[data-lang="en"],
-body[data-lang="ta"] .no-ta .screen img[data-lang="en"] {{ display: block; }}
-.seg.lang {{ align-items: center; }}
-.seg-ic {{ display: grid; place-items: center; padding: 0 4px 0 8px; color: var(--green); }}
-.seg button[lang="si"] {{ font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif; }}
-.seg button[lang="ta"] {{ font-family: 'Noto Sans Tamil', 'Poppins', sans-serif; }}
-footer {{ padding: 28px 48px 48px; font-size: 12.5px; color: var(--faint); }}
-@keyframes rise {{ from {{ opacity: 0; transform: translateY(14px); }} }}
-@media (max-width: 720px) {{
-  .top-in, .intro, .dv-turn, footer {{ padding-left: 16px; padding-right: 16px; }}
-  .index {{ padding: 0 16px 12px; }}
-  :root, body[data-show="both"] {{ --sw: min(42vw, 260px); }}
-  body:not([data-show="both"]) {{ --sw: min(78vw, 300px); }}
-  .frames {{ gap: 10px; }}
-  .bezel {{ border-radius: 30px; padding: 5px; width: calc(var(--sw) + 10px); }}
-  .screen {{ border-radius: 25px; }}
-  .cam {{ top: 12px; width: 8px; height: 8px; margin-left: -4px; }}
-}}
-@media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; transition: none !important; }} html {{ scroll-behavior: auto; }} }}
-</style>
-</head>
-<body data-show="both" data-lang="en">
-<header class="top">
-  <div class="top-in">
-    <div class="brand"><img class="appicon" src="{app_icon}" alt="CMC: Eco Track app icon" width="44" height="44">
-      <span><b>{e(meta["app"])} <em>Screens</em></b><small>{e(meta["subtitle"])}</small></span></div>
-    {guides}
-    <div class="seg" role="group" aria-label="Show">
-      <button data-show="both" aria-pressed="true">{ic("contrast")}Light + Dark</button>
-      <button data-show="light" aria-pressed="false">{ic("sun")}Light</button>
-      <button data-show="dark" aria-pressed="false">{ic("moon")}Dark</button>
-    </div>
-    <div class="seg lang" role="group" aria-label="Language">
-      <span class="seg-ic">{ic("languages")}</span>
-      <button data-lang="en" aria-pressed="true">English</button>
-      <button data-lang="si" aria-pressed="false" lang="si">සිංහල</button>
-      <button data-lang="ta" aria-pressed="false" lang="ta">தமிழ்</button>
-    </div>
-  </div>
-  <nav class="index">{"".join(index_html)}</nav>
-</header>
-<div class="intro">
-  <h1>{e(meta["title"])}</h1>
-  <p>{e(meta["about"])}</p>
-  <ul class="facts">{"".join(f"<li>{icons_in(f)}</li>" for f in meta["facts"])}<li>{ic("images")}<b>{count}</b> screenshots</li></ul>
-</div>
-{"".join(sections_html)}
-<footer>{e(meta["footer"])}</footer>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot">
-  <button class="x" aria-label="Close">{ic("x")}</button><button class="prev" aria-label="Previous">{ic("chevron-left")}</button><button class="next" aria-label="Next">{ic("chevron-right")}</button>
-  <img alt=""><p></p>
-</div>
-<script>
-(() => {{
-  const body = document.body;
-  const btns = document.querySelectorAll('.seg button');
-  const setShow = (v) => {{
-    body.dataset.show = v;
-    btns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.show === v));
-    try {{ localStorage.setItem('show', v); }} catch (e) {{}}
-  }};
-  btns.forEach((b) => b.addEventListener('click', () => setShow(b.dataset.show)));
-  try {{ const v = localStorage.getItem('show'); if (v) setShow(v); }} catch (e) {{}}
-
-  const langBtns = document.querySelectorAll('.seg.lang button');
-  const setLang = (v) => {{
-    body.dataset.lang = v;
-    langBtns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === v));
-    try {{ localStorage.setItem('lang', v); }} catch (e) {{}}
-  }};
-  langBtns.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
-  try {{ const v = localStorage.getItem('lang'); if (v) setLang(v); }} catch (e) {{}}
-
-  const lb = document.getElementById('lb'), big = lb.querySelector('img'), cap = lb.querySelector('p');
-  let list = [], at = 0;
-  const show = (i) => {{ at = (i + list.length) % list.length; big.src = list[at].src; cap.textContent = list[at].dataset.title; }};
-  document.addEventListener('click', (ev) => {{
-    const im = ev.target.closest('.screen img');
-    if (!im) return;
-    list = [...document.querySelectorAll('.ph')].filter((f) => getComputedStyle(f).display !== 'none')
-      .map((f) => [...f.querySelectorAll('img')].find((i) => getComputedStyle(i).display !== 'none')).filter(Boolean);
-    show(list.indexOf(im));
-    lb.classList.add('open');
-  }});
-  const close = () => lb.classList.remove('open');
-  lb.querySelector('.x').onclick = close;
-  lb.querySelector('.prev').onclick = () => show(at - 1);
-  lb.querySelector('.next').onclick = () => show(at + 1);
-  lb.addEventListener('click', (ev) => {{ if (ev.target === lb) close(); }});
-  addEventListener('keydown', (ev) => {{
-    if (!lb.classList.contains('open')) return;
-    if (ev.key === 'Escape') close();
-    if (ev.key === 'ArrowLeft') show(at - 1);
-    if (ev.key === 'ArrowRight') show(at + 1);
-  }});
-}})();
-</script>
-</body>
-</html>
-"""
-out.write_text(page)
-print(f"{out}: {count} screenshots, {out.stat().st_size / 1e6:.1f} MB")
+data = json.dumps({"items": items, "only": only, "files": files, "base": "" if embed else os.path.relpath(DOCS, out.parent).replace(os.sep, "/")},
+                  ensure_ascii=False).replace("</", "<\\/")
+fill = {
+    "APP": e(meta["app"]), "OLD": e(os.path.relpath(ROOT / "docs/index-old.html", out.parent).replace(os.sep, "/")), "ICON": app_icon, "HEADLINE": e(meta["headline"]), "LEAD": e(meta["lead"]),
+    "TRY": guide(meta["guides"][0], "go"), "GUIDES": "".join(f"<li>{guide(g)}</li>" for g in meta["guides"]),
+    "MENU": "".join(menu), "PARTS": "\n".join(parts), "SCREENS": str(len(items)), "COUNT": str(count),
+    "HERO": "".join(f'<span class="bezel">{picture(s, "", False)}</span>' for s in meta["hero"]),
+    "LANGS": "".join(f'<option value="{c}">{n}</option>' for c, n in LANGS),
+    "FACTS": "".join(f"<li>{icons_in(f)}</li>" for f in meta["facts"]), "ABOUT": e(meta["about"]), "FOOT": e(meta["footer"]), "DATA": data,
+}
+for name in ("chevron-left", "chevron-right", "x", "sun", "moon", "languages"):
+    fill["I-" + name] = ic(name)
+template = (Path(__file__).parent / "screens_board.html").read_text(encoding="utf-8")
+page = re.sub(r"@@([A-Za-z-]+)@@", lambda m: fill[m.group(1)], template)
+out.write_text(page, encoding="utf-8")
+print(f"{out}: {len(items)} screens, {count} screenshots, {out.stat().st_size / 1e6:.1f} MB")

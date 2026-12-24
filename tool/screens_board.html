@@ -1,0 +1,221 @@
+<!doctype html>
+<!-- Made by tool/screens_board.py from tool/screens_board.html and docs/screenshots/board.json. Change those, not docs/index.html. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@APP@@ — every screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Noto+Sans+Sinhala:wght@500&family=Noto+Sans+Tamil:wght@500&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #e9e8e1; --card: #f7f6f2; --panel: #dcdfd3; --ink: #13231c; --title: #0e3b2a; --muted: #4a5a52; --line: rgba(14,59,42,.16); --go: #2fa84f; --edge: #0b0f0d; --shade: rgba(14,59,42,.2);
+  --pad: max(24px, calc((100vw - 1240px) / 2)); --w: 228px; color-scheme: light; }
+[data-theme="dark"] { --bg: #101512; --card: #1b221e; --panel: #19231d; --ink: #edf1ec; --title: #edf1ec; --muted: #a9b5ad; --line: rgba(237,241,236,.16); --edge: #323b36; --shade: rgba(0,0,0,.5); color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 'Poppins', 'Noto Sans Sinhala', 'Noto Sans Tamil', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; } button, select { font: inherit; color: inherit; } button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--go); outline-offset: 3px; }
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; } ul { list-style: none; }
+h1, h2, h3 { font-weight: 500; text-wrap: balance; }
+.ic { width: 18px; height: 18px; flex: none; }
+
+/* the bar: where you are, the language, the look */
+.bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 var(--pad); background: var(--bg); }
+.home { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 500; margin-right: auto; white-space: nowrap; }
+.home img { width: 32px; height: 32px; border-radius: 9px; }
+.bar > button, .bar label, .old { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border: 0; border-radius: 999px; background: none; font-size: 14px; white-space: nowrap; cursor: pointer; }
+.bar > button:hover, .bar label:hover, .old:hover { background: var(--card); }
+.old { text-decoration: none; }
+.bar select { border: 0; background: none; font-size: 14px; cursor: pointer; } .bar option { color: #13231c; background: #fff; }
+#look span { display: grid; } #look .sun, #look .moon { place-items: center; }
+#open .ic { transform: rotate(90deg); width: 15px; height: 15px; }
+[data-theme="light"] #look .sun, [data-theme="dark"] #look .moon { display: none; }
+.menu { position: fixed; inset: 60px var(--pad) auto auto; margin: 0; width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 76px); overflow: auto; border: 1px solid var(--line); border-radius: 24px; padding: 14px; background: var(--card); color: var(--ink); box-shadow: 0 24px 60px var(--shade); }
+.menu ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.menu ul + ul { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+.menu a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; text-decoration: none; font-size: 14.5px; }
+.menu a:hover, .menu a[aria-current] { background: var(--bg); } .menu a span { margin-left: auto; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+/* phones */
+.bezel { position: relative; display: block; --p: 6px; width: 100%; padding: var(--p); border-radius: 13% / 6%; background: var(--edge); box-shadow: 0 18px 40px var(--shade); }
+.bezel img { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 2400; border-radius: 11% / 5%; background: #1b221e; }
+.phone { flex: none; width: var(--w); padding: 0; border: 0; background: none; text-align: left; scroll-snap-align: start; border-radius: 30px; cursor: zoom-in; }
+.phone .bezel { transition: transform .3s cubic-bezier(.2,.8,.2,1); } .phone:hover .bezel { transform: translateY(-6px); }
+.phone .name { display: block; margin: 16px 6px 0; font-size: 14px; line-height: 1.45; font-weight: 500; }
+
+.hero { position: relative; margin: 0 max(12px, calc(var(--pad) - 32px)); border-radius: 36px; background: #0e3b2a; color: #f3f6ef; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; height: clamp(500px, calc(100dvh - 130px), 660px); }
+.hero div:first-child { align-self: center; padding: 0 0 0 clamp(24px, 5vw, 64px); }
+.hero h1 { font-size: clamp(38px, 4.9vw, 68px); line-height: 1.06; letter-spacing: -.035em; }
+.hero p { margin: 22px 0 32px; max-width: 30em; font-size: 17px; color: #cddbd0; }
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .act > a:not(.go) { font-weight: 500; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.go { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; background: #c3e66e; color: #0e3b2a; font-weight: 500; text-decoration: none; } .go:hover { background: #d3f088; }
+.fan { position: relative; } .fan .bezel { position: absolute; top: 92px; left: 50%; width: min(270px, 20vw); --p: 7px; margin-left: calc(min(270px, 20vw) / -2); box-shadow: 0 30px 60px rgba(0,0,0,.4); animation: up .9s cubic-bezier(.2,.8,.2,1) backwards; }
+.fan .bezel:nth-child(2) { z-index: 1; } .fan .bezel:nth-child(1) { transform: translate(-66%, 74px) rotate(-7deg); } .fan .bezel:nth-child(3) { transform: translate(66%, 74px) rotate(7deg); }
+@keyframes up { from { transform: translateY(50%); opacity: 0; } }
+
+/* parts of the app */
+.part { padding-top: clamp(80px, 10vw, 136px); }
+.words h2 { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.12; letter-spacing: -.03em; color: var(--title); }
+.lead { margin-top: 12px; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; color: var(--muted); max-width: 34em; text-wrap: pretty; }
+details { margin-top: 14px; font-size: 14px; color: var(--muted); max-width: 48em; } summary { cursor: pointer; width: fit-content; } summary:hover { color: var(--ink); } details p { margin-top: 8px; }
+.head { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 0 var(--pad); }
+.arrows { display: flex; gap: 8px; } .arrows button { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 50%; background: none; }
+.arrows button:hover:not(:disabled) { background: var(--card); } .arrows button:disabled { opacity: .35; cursor: default; }
+.strip { display: flex; align-items: flex-start; gap: 28px; padding: 36px var(--pad) 32px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad); scrollbar-width: none; } .strip::-webkit-scrollbar { display: none; }
+.few { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px 64px; padding-left: var(--pad); padding-right: var(--pad); }
+.few .head { padding: 0; } .few .strip { padding: 0 0 32px; overflow: visible; }
+.stage { padding-left: max(12px, calc(var(--pad) - 32px)); padding-right: max(12px, calc(var(--pad) - 32px)); }
+.panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px 56px; align-items: center; padding: clamp(28px, 5vw, 64px); border-radius: 36px; background: var(--panel); }
+.picks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.picks button { padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; background: none; font-size: 14.5px; } .picks button:hover { background: var(--card); }
+.picks button[aria-pressed="true"] { background: #0e3b2a; border-color: #0e3b2a; color: #fff; } [data-theme="dark"] .picks button[aria-pressed="true"] { background: #c3e66e; border-color: #c3e66e; color: #0e3b2a; }
+.show { display: grid; justify-items: center; gap: 20px; } .show .phone { width: min(290px, 100%); } .show .name { display: none; }
+.say { font-size: 14.5px; line-height: 1.55; color: var(--muted); max-width: 25em; min-height: 6.2em; text-align: center; text-wrap: pretty; }
+.both .words { padding: 0 var(--pad); }
+.versions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding: 40px var(--pad) 0; } .versions figcaption { margin-top: 16px; text-align: center; font-size: 15px; font-weight: 500; }
+.split .bezel { --x: .5; } .split img + img { position: absolute; top: 0; left: 0; width: calc(100% - 2 * var(--p)); margin: var(--p); clip-path: inset(0 0 0 calc(var(--x) * 100%)); }
+.split i { position: absolute; top: 0; bottom: 0; left: calc(var(--p) + (100% - 2 * var(--p)) * var(--x)); width: 3px; margin-left: -1.5px; background: #c3e66e; pointer-events: none; }
+.split i::after { content: ""; position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px; border-radius: 50%; background: #c3e66e; border: 3px solid #0e3b2a; }
+.split input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; } .split .bezel:focus-within { outline: 3px solid var(--go); outline-offset: 3px; }
+
+footer { margin-top: clamp(80px, 10vw, 136px); padding: 48px var(--pad) 56px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 2fr; gap: 32px 64px; font-size: 14px; color: var(--muted); }
+footer .links { display: grid; gap: 14px; align-content: start; font-size: 16px; color: var(--ink); } footer .links a { display: inline-flex; align-items: center; gap: 10px; text-underline-offset: 5px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 18px; } .facts li { display: flex; align-items: center; gap: 7px; } .facts b { font-weight: 500; color: var(--ink); } footer p + p { margin-top: 12px; font-size: 13px; }
+
+/* one screen, light and dark */
+.view { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--ink); overflow: auto; }
+.view[open] { display: grid; grid-template-columns: auto minmax(260px, 400px); justify-content: center; align-items: center; gap: clamp(28px, 6vw, 88px); padding: 24px clamp(20px, 6vw, 96px); }
+.view .pair { display: flex; gap: 28px; } .view .pair .bezel { --p: 8px; width: min(27vw, calc((100dvh - 80px) * .44)); }
+.view .in { color: var(--muted); font-size: 14px; } .view h3 { font-size: clamp(26px, 2.8vw, 38px); line-height: 1.15; letter-spacing: -.025em; color: var(--title); margin: 6px 0 14px; }
+.view .more { color: var(--muted); } .view .notes { margin-top: 12px; padding-left: 18px; list-style: disc; color: var(--muted); font-size: 14px; } .view code { display: inline-block; margin-top: 16px; padding: 4px 10px; border-radius: 8px; background: var(--card); font: 500 13px 'Poppins', sans-serif; overflow-wrap: anywhere; }
+.view .arrows { margin-top: 32px; align-items: center; } .view .arrows span { margin-left: 10px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.view .shut { position: fixed; top: 16px; right: 20px; z-index: 2; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--card); }
+[hidden] { display: none !important; }
+
+@media (max-width: 860px) {
+  :root { --w: min(56vw, 220px); --pad: 20px; }
+  .hero { grid-template-columns: 1fr; height: auto; gap: 0; border-radius: 28px; } .hero div:first-child { padding: 44px 24px 0; } .hero p { margin: 16px 0 24px; font-size: 16px; }
+  .fan { height: 340px; } .fan .bezel { top: 44px; width: min(46vw, 230px); margin-left: calc(min(46vw, 230px) / -2); }
+  .head .arrows { display: none; } .strip { gap: 18px; padding-top: 26px; }
+  .few { display: block; padding-left: 0; padding-right: 0; } .few .head { padding: 0 var(--pad); } .few .strip { padding: 26px var(--pad) 32px; overflow-x: auto; }
+  .panel { grid-template-columns: minmax(0, 1fr); border-radius: 28px; padding: 32px 20px; } .picks { margin-top: 22px; flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 4px 20px; scrollbar-width: none; } .picks button { white-space: nowrap; } .show .phone { width: min(62vw, 260px); }
+  .versions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; padding-top: 28px; }
+  footer { grid-template-columns: 1fr; }
+  .view[open] { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: center; gap: 20px; padding: 72px 20px 32px; } .view .pair { gap: 14px; } .view .pair .bezel { width: min(42vw, 260px); }
+}
+@media (max-width: 520px) { .home span, .old { display: none; } .bar label .ic { display: none; } .menu { inset: 60px 16px auto 16px; width: auto; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body data-theme="light">
+<header class="bar" id="top">
+  <a class="home" href="#top"><img src="@@ICON@@" alt="" width="32" height="32"><span>@@APP@@</span></a>
+  <a class="old" href="@@OLD@@">Old version</a>
+  <button id="open" popovertarget="menu"><span id="here">All screens</span>@@I-chevron-right@@</button>
+  <label>@@I-languages@@<select id="lang" aria-label="App language">@@LANGS@@</select></label>
+  <button id="look" aria-label="Dark look" aria-pressed="false"><span class="sun">@@I-sun@@</span><span class="moon">@@I-moon@@</span></button>
+</header>
+<nav class="menu" id="menu" popover aria-label="Parts of the app"><ul>@@MENU@@</ul><ul>@@GUIDES@@</ul></nav>
+<main>
+  <section class="hero"><div><h1>@@HEADLINE@@</h1><p>@@LEAD@@</p><div class="act">@@TRY@@<a href="#s1">See all @@SCREENS@@ screens</a></div></div><div class="fan" aria-hidden="true">@@HERO@@</div></section>
+@@PARTS@@
+</main>
+<footer>
+  <ul class="links">@@GUIDES@@</ul>
+  <div><ul class="facts">@@FACTS@@<li><b>@@COUNT@@</b> screenshots</li></ul><p>@@ABOUT@@</p><p>@@FOOT@@</p></div>
+</footer>
+<dialog class="view" id="view" aria-labelledby="v-title">
+  <div class="pair"><span class="bezel"><img id="v-light" alt=""></span><span class="bezel"><img id="v-dark" alt=""></span></div>
+  <div><p class="in" id="v-in"></p><h3 id="v-title"></h3><p class="more" id="v-text"></p><ul class="notes" id="v-notes"></ul><code id="v-route"></code>
+    <div class="arrows"><button id="v-prev" aria-label="Screen before">@@I-chevron-left@@</button><button id="v-next" aria-label="Next screen">@@I-chevron-right@@</button><span id="v-n"></span></div></div>
+  <button class="shut" id="v-shut" aria-label="Close">@@I-x@@</button>
+</dialog>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), all = (q, el = document) => [...el.querySelectorAll(q)];
+  const { items, only, files, base } = JSON.parse($('data').textContent);
+  const keep = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const kept = (k, ok) => { try { const v = localStorage.getItem(k); return ok.includes(v) ? v : ok[0]; } catch (e) { return ok[0]; } };
+  let lang = kept('lang', ['en', 'si', 'ta']), theme = kept('tour-theme', ['light', 'dark']); // shared with tour.html
+
+  // A picture in a language and look. One that was not taken falls back to English, then to light.
+  const src = (shot, l, t) => {
+    const has = only[shot], v = !has ? `${l}/${t}` : [`${l}/${t}`, `en/${t}`, `${l}/light`, 'en/light'].find((x) => has.includes(x));
+    return files[shot] ? files[shot][v] : `${base}/${v}/${shot}.webp`;
+  };
+  const set = (im, url) => { if (im.getAttribute('src') !== url) im.src = url; };
+  function paint() {
+    document.body.dataset.theme = theme;
+    $('lang').value = lang; $('look').setAttribute('aria-pressed', theme === 'dark');
+    all('img[data-shot]').forEach((im) => set(im, src(im.dataset.shot, im.dataset.lang || lang, im.dataset.theme || theme)));
+    if ($('view').open) view(at);
+  }
+  $('lang').onchange = (e) => { lang = e.target.value; keep('lang', lang); paint(); };
+  $('look').onclick = () => { theme = theme === 'dark' ? 'light' : 'dark'; keep('tour-theme', theme); paint(); };
+
+  // One screen, large
+  let at = 0;
+  function view(i) {
+    at = (i + items.length) % items.length;
+    const s = items[at], dark = !only[s.shot] || only[s.shot].some((v) => v.endsWith('dark'));
+    set($('v-light'), src(s.shot, lang, 'light')); $('v-light').alt = `${s.title}, light`;
+    $('v-dark').parentNode.hidden = !dark;
+    if (dark) { set($('v-dark'), src(s.shot, lang, 'dark')); $('v-dark').alt = `${s.title}, dark`; }
+    $('v-in').textContent = s.part; $('v-title').textContent = s.title; $('v-text').textContent = s.text;
+    $('v-notes').replaceChildren(...s.notes.map((n) => Object.assign(document.createElement('li'), { textContent: n }))); $('v-notes').hidden = !s.notes.length;
+    $('v-route').textContent = s.route; $('v-route').hidden = !s.route;
+    $('v-n').textContent = `${at + 1} of ${items.length}`;
+  }
+  document.addEventListener('click', (e) => {
+    const p = e.target.closest('.phone');
+    if (p) { view(+p.dataset.i); $('view').showModal(); $('v-next').focus({ focusVisible: false }); }
+    const pick = e.target.closest('[data-pick]');
+    if (pick) choose(pick);
+    if (e.target.closest('.menu a')) $('menu').hidePopover();
+  });
+  $('v-prev').onclick = () => view(at - 1); $('v-next').onclick = () => view(at + 1); $('v-shut').onclick = () => { $('view').close(); leave(); };
+  $('view').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') view(at - 1); if (e.key === 'ArrowRight') view(at + 1); });
+  function leave() { // come back to the screen that was open
+    if ($('view').open) return;
+    const s = $(items[at].id);
+    if (s.dataset.pick) choose(s);
+    s.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' }); s.focus({ preventScroll: true, focusVisible: false });
+  }
+  $('view').addEventListener('close', leave); // the Esc key
+
+  // A stage: a list of screens and one large phone
+  function choose(b) {
+    const part = b.closest('.stage'), i = +b.dataset.pick, phone = part.querySelector('.phone'), im = phone.querySelector('img');
+    all('[data-pick]', part).forEach((x) => x.setAttribute('aria-pressed', x === b));
+    phone.dataset.i = i; phone.querySelector('.name').textContent = items[i].title; im.dataset.shot = items[i].shot;
+    set(im, src(items[i].shot, lang, theme)); part.querySelector('.say').textContent = items[i].text;
+  }
+
+  // Rows of phones
+  all('.row').forEach((r) => {
+    const s = r.querySelector('.strip'), [a, b] = all('.arrows button', r);
+    const ends = () => { a.disabled = s.scrollLeft < 8; b.disabled = s.scrollLeft + s.clientWidth > s.scrollWidth - 8; };
+    [a, b].forEach((x) => { x.onclick = () => s.scrollBy({ left: x.dataset.go * s.clientWidth * .7, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+    s.addEventListener('scroll', ends, { passive: true }); new ResizeObserver(ends).observe(s);
+  });
+  const slide = document.querySelector('.split input');
+  slide.oninput = () => slide.parentNode.style.setProperty('--x', slide.value / 100);
+
+  // The bar says which part is on screen
+  const parts = all('.part');
+  const where = () => {
+    const now = parts.filter((p) => p.getBoundingClientRect().top < innerHeight * .4).pop();
+    $('here').textContent = now ? now.dataset.name : 'All screens';
+    all('.menu a[href^="#"]').forEach((a) => { if (now && a.hash === '#' + now.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  };
+  addEventListener('scroll', where, { passive: true }); addEventListener('resize', where);
+  const linked = () => { const b = $(location.hash.slice(1)); if (b && b.dataset.pick) choose(b); };
+  addEventListener('hashchange', linked);
+  paint(); linked(); where();
+})();
+</script>
+</body>
+</html>

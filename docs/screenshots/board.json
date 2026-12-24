@@ -2,7 +2,7 @@
  "meta": {
   "title": "CMC: Eco Track — every screen, in three languages, light and dark",
   "subtitle": "Citizen app · Captured on a Samsung Galaxy S20 5G (SM-G981N, 1080 × 2400) · Android 13 · 22–23 Dec 2026",
-  "about": "Every screen of the CMC: Eco Track citizen app, from release builds of 22 and 23 Dec 2026 (the maps and the Map style menu are the newest), in English, Sinhala and Tamil, each in light and dark mode: every page, every state of a collection day, the popups and Simple mode. Use the switches at the top to pick the language and the mode. The app's clock is set for each state, so the same minute shows in every language; the data is the app's sample data. Tap any screen to see it large; use ← and → to step through. The notes beside each screen are in English.",
+  "about": "Every screen of the CMC: Eco Track citizen app, from release builds of 22 and 23 Dec 2026 (the maps and the Map style menu are the newest), in English, Sinhala and Tamil, each in light and dark mode: every page, every state of a collection day, the popups and Simple mode. Pick the language and the look at the top. The app's clock is set for each state, so the same minute shows in every language; the data is the app's sample data. Tap any screen to see it large, in light and dark, with a note; use ← and → to step through. The notes are in English.",
   "facts": [
    "{icon:smartphone}<b>Device</b> Samsung Galaxy S20 5G (SM-G981N), 1080 × 2400",
    "{icon:smartphone}<b>Android</b> 13",
@@ -28,13 +28,26 @@
     "href": "docs/tech.html",
     "label": "Technology and libraries",
     "icon": "package"
+   },
+   {
+    "href": "docs/index-old.html",
+    "label": "Old version of this page",
+    "icon": "images"
    }
+  ],
+  "headline": "Know when the truck is coming",
+  "lead": "CMC: Eco Track shows people in Colombo where their waste truck is, which bag goes out today, and what happens to a problem they report.",
+  "hero": [
+   "track",
+   "home",
+   "report"
   ]
  },
  "sections": [
   {
    "name": "Getting started",
    "about": "What a new citizen sees before Home: the splash, four welcome pages, then Welcome with Sign up and Sign in. Both send a 6-digit code to the mobile number. A new account agrees to the terms, then chooses its collection address. Signed-in citizens go straight from the splash to Home.",
+   "lead": "From the first launch to a collection address, in a few short steps.",
    "screens": [
     {
      "shot": "splash",
@@ -110,6 +123,7 @@
   {
    "name": "App tour",
    "about": "The guided tour of the tabs. Someone who signs in sees it on their first visit; Profile → Help and support → App tour replays it. A welcome card, then one stop per tab: the tab's page opens behind a dark veil, its button on the bar shows through a lit ring, and a card above the bar says what the page is for. Next, Back and Skip tour move through it; at the end you are back on the tab you started from.",
+   "lead": "Five stops that point out each tab on a first visit.",
    "screens": [
     {
      "shot": "apptour-welcome",
@@ -147,6 +161,8 @@
   {
    "name": "Home",
    "about": "The answer to “when is the truck coming?” first. The greeting and the alerts bell stay fixed; the address, the status card, the week, places and notices scroll under them. The status card has its own colour and words for every state of a collection day. By the phone's clock, the truck sets off at its route's fixed start time.",
+   "lead": "One card answers one question: when is the truck coming? Choose a moment of the day.",
+   "layout": "stage",
    "screens": [
     {
      "shot": "home",
@@ -216,6 +232,7 @@
   {
    "name": "Track the truck",
    "about": "Maps are OpenStreetMap throughout, drawn with MapLibre from OpenFreeMap tiles; Mapbox is not used. The map style follows Profile → Map style.",
+   "lead": "Follow the truck road by road, and see when it reaches yours.",
    "screens": [
     {
      "shot": "track",
@@ -276,6 +293,7 @@
    "name": "Maps",
    "icon": "map",
    "about": "Every map in the app draws OpenStreetMap data, through MapLibre and OpenFreeMap tiles; Mapbox is not used. Profile → Map style picks the look for all of them: Automatic (light or dark with the app), Light, Dark, Streets, Outdoors or Satellite. The Track map can lean over in 3D or lie flat, and its automatic camera can follow the truck in three ways. Captured once, in English with the app in light mode, so these show in every mode and language. A route's flat map has no dark version: it stays light. The Streets map of a route is left out: its tile server was too slow to load in time.",
+   "lead": "Five map looks, and a camera that can follow the truck.",
    "screens": [
     {
      "shot": "map-light",
@@ -422,6 +440,7 @@
   {
    "name": "Schedule",
    "about": "The week at the citizen's address, or the whole month when Profile → Monthly schedule is on. Dots mark the collection days.",
+   "lead": "What goes out on which day, by week or by month.",
    "screens": [
     {
      "shot": "schedule",
@@ -456,6 +475,7 @@
   {
    "name": "Report a problem",
    "about": "Six topics, a short report with a photo and a map pin, and each report's progress from Submitted to Resolved.",
+   "lead": "Six topics, one short form, and every step until it is solved.",
    "screens": [
     {
      "shot": "report",
@@ -528,6 +548,7 @@
   {
    "name": "Alerts",
    "about": "Opened from the bell on Home. Truck, route and report alerts in one list, and their settings.",
+   "lead": "Truck, route and report news in one list.",
    "screens": [
     {
      "shot": "alerts",
@@ -547,6 +568,7 @@
   {
    "name": "Profile",
    "about": "The skyline header with the Edit profile button stays fixed with the picture and name; the sections scroll under them.",
+   "lead": "Personal details, places and every setting.",
    "screens": [
     {
      "shot": "profile",
@@ -590,6 +612,8 @@
    "name": "Settings popups",
    "icon": "images",
    "about": "Choices from Profile open as sheets over the page.",
+   "lead": "Small choices open over the page, and close again.",
+   "layout": "stage",
    "screens": [
     {
      "shot": "pop-language",
@@ -637,6 +661,7 @@
    "name": "Simple mode",
    "icon": "accessibility",
    "about": "A shorter app in larger type, with names on the bottom bar, turned on in Profile → Simple mode. Home has today’s collection, a button that reads it aloud, and the main things to do, the most useful for the moment first.",
+   "lead": "Larger type, named buttons, and only the main things to do.",
    "screens": [
     {
      "shot": "simple-settings",
@@ -752,6 +777,7 @@
    "name": "Pastel colour style",
    "icon": "contrast",
    "about": "Profile → Colour style → Pastel gives each service its own soft colour. The rest of this board is in Monochrome, the default.",
+   "lead": "A softer look, with a colour for each service.",
    "screens": [
     {
      "shot": "pastel-home",
@@ -776,6 +802,7 @@
   {
    "name": "Places and address",
    "about": "My places are the citizen's collection addresses: up to 10, one in use at a time. The schedule, tracking and alerts follow the one in use.",
+   "lead": "Up to ten addresses, with one in use at a time.",
    "screens": [
     {
      "shot": "place-new",
@@ -801,6 +828,7 @@
   {
    "name": "Accessibility",
    "about": "The app's own settings on top of the phone's.",
+   "lead": "The app's own settings, on top of the phone's.",
    "screens": [
     {
      "shot": "accessibility",
@@ -814,6 +842,7 @@
   {
    "name": "Wards and routes",
    "about": "Every ward and collection route from the CMC route data, on the map.",
+   "lead": "Every ward and collection route, on the map.",
    "screens": [
     {
      "shot": "wards",
