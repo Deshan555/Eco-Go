@@ -40,6 +40,9 @@ main { flex: 1; display: grid; grid-template-columns: minmax(200px, 250px) auto 
 .hot.round { border-radius: 999px; }
 .hot.any { border-radius: 34px; background: none; }
 .miss .hot { background: rgba(47,168,79,.38); }
+.free .hot { border-width: 2px; background: rgba(47,168,79,.08); animation: none; }
+.free .hot:hover { background: rgba(47,168,79,.24); }
+.free.quiet:not(.miss) .hot:not(:focus-visible) { border-color: transparent; background: none; }
 @keyframes pulse { from { box-shadow: 0 0 0 0 rgba(47,168,79,.55); } to { box-shadow: 0 0 0 14px rgba(47,168,79,0); } }
 .hand { position: absolute; width: 34px; height: 34px; margin: -17px; border-radius: 50%; background: rgba(47,168,79,.75); border: 3px solid #fff; box-shadow: 0 2px 10px rgba(0,0,0,.35); pointer-events: none; }
 .hand.left { animation: hl 1.7s ease-in-out infinite; } .hand.right { animation: hr 1.7s ease-in-out infinite; } .hand.up { animation: hu 1.7s ease-in-out infinite; }
@@ -58,21 +61,26 @@ h1 { font: 600 28px/1.25 'Poppins', sans-serif; letter-spacing: -.5px; color: va
 .btns button:hover { background: rgba(14,59,42,.16); }
 .btns .next { background: var(--green); color: #fff; } .btns .next:hover { background: #1b5640; }
 .btns button:disabled { opacity: .4; cursor: default; }
+.opts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 0 0 22px; font-size: 13.5px; font-weight: 500; }
+.opts label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; } .opts input { width: 18px; height: 18px; margin: 0; accent-color: var(--go); }
+.when { padding: 0 14px; margin: 0 0 8px; font-size: 13.5px; color: var(--muted); }
+[hidden] { display: none !important; }
 .keys { font-size: 13px; color: var(--muted); margin: 18px 0 0; }
 
 @media (max-width: 1020px) {
   :root { --ph: min(330px, calc((100dvh - 200px) * .45)); }
   main { grid-template-columns: auto minmax(260px, 380px); gap: 20px 40px; align-content: center; }
-  nav { grid-column: 1 / -1; min-width: 0; } .chapters { display: flex; overflow-x: auto; } .chapters li { flex: none; } .chapters button { white-space: nowrap; }
+  nav { grid-column: 1 / -1; width: 0; min-width: 100%; } .chapters { display: flex; overflow-x: auto; } .chapters li { flex: none; } .chapters button { white-space: nowrap; }
 }
 @media (max-width: 680px) {
-  :root { --ph: min(76vw, 300px, max(190px, calc((100dvh - 330px) * .45))); }
-  .top { padding: 8px 16px; gap: 8px; flex-wrap: nowrap; font-size: 12.5px; } .top a { font-size: 18px; padding: 0 6px; } .top a span { display: none; } .seg button { padding: 5px 10px; }
+  :root { --ph: min(76vw, 300px, max(190px, calc((100dvh - 376px) * .45))); }
+  .top { padding: 8px 16px; gap: 8px; font-size: 12.5px; } .top a { font-size: 18px; padding: 0 6px; } .top a span { display: none; } .seg button { padding: 5px 10px; }
   main { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; padding: 12px 16px 28px; gap: 12px; }
   .phone { padding: 6px; width: calc(var(--ph) + 12px); border-radius: 34px; } .screen { border-radius: 28px; }
-  .side { min-height: 0; width: 100%; justify-content: start; } nav { order: 3; width: 100%; }
+  .side { min-height: 0; width: 100%; justify-content: start; } nav { order: 3; }
   .count { margin: 0; font-size: 12.5px; } h1 { font-size: 18px; margin-bottom: 2px; } .text { font-size: 13.5px; line-height: 1.5; margin-bottom: 8px; }
-  .do { padding: 8px 14px; margin-bottom: 10px; } .btns button { padding: 9px 16px; } .keys { display: none; }
+  .do { padding: 8px 14px; margin-bottom: 10px; } .btns button { padding: 9px 16px; } .keys { display: none; } .opts { margin-bottom: 12px; } .when { padding: 0; }
+  #mode { order: 1; width: 100%; } #mode button { flex: 1; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 </style>
@@ -80,16 +88,22 @@ h1 { font: 600 28px/1.25 'Poppins', sans-serif; letter-spacing: -.5px; color: va
 <body>
 <header class="top">
   <a href="index.html" aria-label="All screens">←<span> All screens</span></a>
+  <div class="seg" id="mode" role="group" aria-label="How to look around"><button data-v="tour">Guided tour</button><button data-v="free">Explore freely</button></div>
   <div class="seg" id="lang" role="group" aria-label="App language"><button data-v="en">English</button><button data-v="si" lang="si">සිංහල</button><button data-v="ta" lang="ta">தமிழ்</button></div>
   <div class="seg" id="theme" role="group" aria-label="App appearance"><button data-v="light">Light</button><button data-v="dark">Dark</button></div>
 </header>
 <main>
-  <nav aria-label="Parts of the tour"><ol class="chapters" id="chapters"></ol></nav>
+  <nav id="parts" aria-label="Parts of the tour"><ol class="chapters" id="chapters"></ol></nav>
+  <nav id="days" aria-label="What is happening today" hidden><p class="when">What is happening today?</p><ul class="chapters" id="states"></ul></nav>
   <div class="phone"><div class="screen" id="screen"></div></div>
   <section class="side">
     <div aria-live="polite"><p class="count" id="count"></p><h1 id="title"></h1><p class="text" id="text"></p><p class="do" id="do"></p></div>
-    <div class="btns"><button id="back">Back</button><button id="next" class="next">Next</button><button id="play" aria-pressed="false">Play by itself</button></div>
-    <p class="keys">Or use the ← and → keys. The pictures are from the real app, with its sample data.</p>
+    <div class="opts" id="opts" hidden>
+      <div class="seg" id="version" role="group" aria-label="App version"><button data-v="full">Full app</button><button data-v="simple">Simple mode</button></div>
+      <label><input type="checkbox" id="hints" checked> Show where to tap</label>
+    </div>
+    <div class="btns"><button id="back">Back</button><button id="next" class="next">Next</button><button id="play" aria-pressed="false">Play by itself</button><button id="free">Explore freely</button></div>
+    <p class="keys"><span id="keys">Or use the ← and → keys.</span> The pictures are from the real app, with its sample data.</p>
   </section>
 </main>
 <!-- The steps. at: where to tap, in % of the screen [left, top, width, height]; one box for every language, or
@@ -120,6 +134,17 @@ h1 { font: 600 28px/1.25 'Poppins', sans-serif; letter-spacing: -.5px; color: va
   {"shot": "home-here", "title": "The truck is here", "text": "It is collecting on your road. A sheet opens by itself so you can note that you handed the bag over.", "do": "Tap the screen to open the sheet", "at": "any"},
   {"shot": "handover", "title": "Mark it as handed over", "text": "Add a photo if you like. The note stays on this phone.", "do": "Slide the button to the right", "at": [4, 82.6, 92, 6.8], "go": "right", "round": true}
  ]},
+ {"name": "When plans change", "steps": [
+  {"shot": "home-delayed", "title": "The truck is late", "text": "Some mornings do not go to plan. The card turns amber and gives the new time, the reason, and the time it was before. Keep your waste covered until then.", "do": "Tap Track truck", "at": {"en": [7.5, 39.6, 46.5, 6.4], "si": [7.5, 41.3, 46.5, 6.4], "ta": [7.5, 41.8, 46.5, 6.4]}, "round": true},
+  {"shot": "track-delayed", "title": "See where it stopped", "text": "The map shows where the truck is now. The card gives the new planned time in place of a countdown.", "do": "Tap the calendar in the bar", "at": [43, 86.6, 14, 6.4], "round": true},
+  {"shot": "schedule-delayed", "title": "The timetable changes too", "text": "The day is marked Delayed, with the new time beside the date.", "do": "Tap the screen to see a cancelled day", "at": "any"},
+  {"shot": "home-cancelled", "title": "Collection cancelled", "text": "The card turns red: no truck is coming today. It says which collection is next, so keep your waste inside until then. Track leaves the bar, as there is no truck to follow.", "do": "Tap Schedule", "at": {"en": [7.5, 37, 46.5, 6.4], "si": [7.5, 37, 46.5, 6.4], "ta": [7.5, 35.6, 46.5, 6.4]}, "round": true},
+  {"shot": "schedule-cancelled", "title": "Find the next one", "text": "Today is marked Cancelled. The dots in the week show the collections still to come.", "do": "Tap the Holiday change card", "at": {"en": [4, 65, 92, 9], "si": [4, 65, 92, 9], "ta": [4, 65, 92, 10.8]}},
+  {"shot": "schedule-cancelled", "title": "Moved for a holiday", "text": "Holiday changes are known ahead of time. This card names the collection that moves and its new day: here, from Friday 25 to Saturday 26 December.", "do": "Tap the house to go Home", "at": [10.6, 86.6, 14, 6.4], "round": true},
+  {"shot": "home-none", "title": "No collection today", "text": "On a day with nothing to collect, the card is grey and names the next collection.", "do": "Tap the screen to see one more case", "at": "any"},
+  {"shot": "home-stale", "title": "No live signal", "text": "The truck has stopped sending its position. This is not a cancellation: the app goes back to the planned time and says when and where the truck was last seen.", "do": "Tap the map in the bar", "at": [26, 86.6, 14, 6.4], "round": true},
+  {"shot": "track-stale", "title": "Last known place", "text": "The truck is grey where it was last seen. Live tracking returns when the signal does.", "do": "Tap the screen to go on", "at": "any"}
+ ]},
  {"name": "Report a missed bag", "steps": [
   {"shot": "home-passed", "title": "The truck has been", "text": "Suppose your bag is still outside. The card has a button for that.", "do": "Tap Report", "at": {"en": [7.5, 35.7, 46.5, 6.2], "si": [7.5, 36.9, 46.5, 6.2], "ta": [7.5, 37.4, 46.5, 6.2]}, "round": true},
   {"shot": "report-new", "title": "Say what was missed", "text": "The collection and your address are filled in. A photo and a note are optional, and you can drag the map to move the pin.", "do": "Tap Continue", "at": [4, 86.8, 92, 6.8]},
@@ -147,9 +172,81 @@ h1 { font: 600 28px/1.25 'Poppins', sans-serif; letter-spacing: -.5px; color: va
   {"shot": "simple-settings", "title": "Turned on", "text": "One switch turns it on or off. Your places, reminders and reports stay the same.", "do": "Tap the phone's Back button", "at": [71, 94.6, 16, 5.2], "round": true},
   {"shot": "simple-home", "title": "A simpler Home", "text": "The same card, larger, with a button that reads it aloud. Below are the main tasks as large rows.", "do": "Tap the screen to let time pass", "at": "any"},
   {"shot": "simple-near-alert", "title": "Time to go out", "text": "When the truck is about 10 minutes away, a full-screen alert says so.", "do": "Tap OK, I'm bringing it out", "at": [4, 77.2, 92, 7.2]},
-  {"shot": "simple-home", "title": "That's the app", "text": "You signed up, followed the truck, reported a missed bag, planned the month and set the app up your way.", "end": true}
+  {"shot": "simple-home", "title": "That's the app", "text": "You signed up, followed the truck, saw what happens when plans change, reported a missed bag, planned the month and set the app up your way.", "end": true}
  ]}
 ]
+</script>
+<!-- Explore freely. states: the days to choose from; no "track" means there is no truck to follow. screens: by
+     picture name. hot: [name, at, screen it opens, and optionally "up" or "right" for a swipe, or what it changes].
+     at is as in the steps above. The tabs in the bar and the phone's Back button are added by the script. -->
+<script type="application/json" id="explore">
+{
+ "states": {
+  "scheduled": {"name": "Before the truck sets off", "track": true, "title": "Before the truck sets off", "text": "It is 6:20. The card shows the planned time, and the truck is not out yet."},
+  "way": {"name": "Truck on its way", "track": true, "title": "The truck is on its way", "text": "Home counts down to your address and names the road the truck is on."},
+  "near": {"name": "Three minutes away", "track": true, "title": "Three minutes away", "text": "The bar is almost full. Time to take the bag out."},
+  "here": {"name": "Truck is here", "track": true, "title": "The truck is here", "text": "It is collecting on your road. Tap the card to mark the bag as handed over."},
+  "passed": {"name": "Truck has been", "track": true, "title": "The truck has been", "text": "The card shows when it passed, with a button to report a bag that was left behind."},
+  "delayed": {"name": "Delayed", "track": true, "title": "The truck is late", "text": "The card turns amber and gives the new time, the reason, and the time it was before."},
+  "cancelled": {"name": "Cancelled", "title": "Collection cancelled", "text": "The card turns red and names the next collection. Track leaves the bar, as there is no truck to follow."},
+  "none": {"name": "No collection", "title": "No collection today", "text": "Nothing is collected today. The card is grey and names the next collection."},
+  "stale": {"name": "No live signal", "track": true, "title": "No live signal", "text": "The truck has stopped sending its position, so the app shows the planned time and where it was last seen."}
+ },
+ "screens": {
+  "home-scheduled": {"hot": [["Remind me", {"en": [7.5, 37, 46.5, 6.4], "si": [7.5, 37, 46.5, 6.4], "ta": [7.5, 39.3, 46.5, 6.4]}, "reminders"], ["Schedule", {"en": [54.5, 37, 38, 6.4], "si": [54.5, 37, 38, 6.4], "ta": [54.5, 39.3, 38, 6.4]}, "schedule"]]},
+  "home": {"hot": [["The truck card", [4, 21, 92, 24], "track"]]},
+  "home-near": {"hot": [["The truck card", [4, 21, 92, 24], "track"]]},
+  "home-here": {"hot": [["The truck card", [4, 21, 92, 24], "handover"]]},
+  "home-stale": {"hot": [["The truck card", [4, 21, 92, 20], "track"]]},
+  "home-passed": {"hot": [["Report", {"en": [7.5, 35.7, 46.5, 6.2], "si": [7.5, 36.9, 46.5, 6.2], "ta": [7.5, 37.4, 46.5, 6.2]}, "report-new"], ["Next collection", {"en": [54.5, 35.7, 38, 6.2], "si": [54.5, 36.9, 38, 6.2], "ta": [54.5, 37.4, 38, 6.2]}, "schedule"]]},
+  "home-delayed": {"hot": [["Track truck", {"en": [7.5, 39.6, 46.5, 6.4], "si": [7.5, 41.3, 46.5, 6.4], "ta": [7.5, 41.8, 46.5, 6.4]}, "track"], ["Notify me", {"en": [54.5, 39.6, 38, 6.4], "si": [54.5, 41.3, 38, 6.4], "ta": [54.5, 41.8, 38, 6.4]}, "reminders"]]},
+  "home-cancelled": {"hot": [["Schedule", {"en": [7.5, 37, 46.5, 6.4], "si": [7.5, 37, 46.5, 6.4], "ta": [7.5, 35.6, 46.5, 6.4]}, "schedule"], ["Remind me", {"en": [54.5, 37, 38, 6.4], "si": [54.5, 37, 38, 6.4], "ta": [54.5, 35.6, 38, 6.4]}, "reminders"]]},
+  "home-none": {"hot": [["Schedule", {"en": [7.5, 35.1, 46.5, 6.4], "si": [7.5, 35.1, 46.5, 6.4], "ta": [7.5, 35.7, 46.5, 6.4]}, "schedule"], ["Remind me", {"en": [54.5, 35.1, 38, 6.4], "si": [54.5, 35.1, 38, 6.4], "ta": [54.5, 35.7, 38, 6.4]}, "reminders"]]},
+  "track": {"hot": [["Trip details", [4, 65.4, 92, 20], "track-sheet"]]},
+  "track-sheet": {"title": "Trip details", "text": "The countdown, the truck, and a button to be told when it is close. Swipe up for every road on the trip.", "hot": [["Swipe up for more", [2, 41.6, 96, 43], "track-sheet-full", "up"]]},
+  "track-sheet-full": {"title": "Every road on the trip", "text": "Roads the truck has passed, where it is now, and when it should reach the rest. Yours is marked in green."},
+  "handover": {"title": "Mark it as handed over", "text": "Add a photo if you like, then slide the button. The note stays on this phone.", "hot": [["Slide to mark as handed over", [4, 82.6, 92, 6.8], "home", "right"]]},
+  "reminders": {"title": "Choose your alerts", "text": "The evening before, when the truck is near, and after it has been.", "hot": [["Save reminders", [4, 86, 92, 6.6], "home"]]},
+  "alerts": {"title": "Alerts", "text": "Everything the app has told you, newest first. Your reminders are at the top.", "hot": [["Your reminders", [4, 10.8, 92, 9.4], "reminders"]]},
+  "address-search": {"title": "Change the address", "text": "Search for a road, use your location, or pick one of your places.", "hot": [["Home, 42 Church Rd", [4, 27.8, 92, 6.8], "home"]]},
+  "schedule-month": {"title": "The month at a glance", "text": "The same timetable for a full month. The arrows move between months."},
+  "report": {"title": "Report a problem", "text": "Start a new report at the top, or open one you sent.", "hot": [
+   ["Missed collection", {"en": [4.8, 12.8, 28.6, 12.9], "si": [4.8, 14.6, 28.6, 12.9], "ta": [4.8, 14.9, 28.6, 14.6]}, "report-new"],
+   ["Garbage on the roadside", {"en": [4.8, 26.9, 28.6, 12.9], "si": [4.8, 28.6, 28.6, 12.9], "ta": [4.8, 30.6, 28.6, 14.6]}, "report-other"],
+   ["Report marked Submitted", {"en": [4, 46.4, 92, 9.2], "si": [4, 48.3, 92, 9.4], "ta": [4, 51.9, 92, 9.4]}, "report-submitted"],
+   ["Report marked Received", {"en": [4, 56.9, 92, 9.2], "si": [4, 58.8, 92, 9.4], "ta": [4, 62.4, 92, 9.4]}, "report-received"],
+   ["Report marked Assigned to a crew", {"en": [4, 67.4, 92, 9.2], "si": [4, 69.4, 92, 9.4], "ta": [4, 73.2, 92, 9.4]}, "report-assigned"],
+   ["Report marked In progress", {"en": [4, 77.9, 92, 8], "si": [4, 80, 92, 6]}, "report-progress"]]},
+  "report-new": {"title": "Say what was missed", "text": "The collection and your address are filled in. A photo and a note are optional.", "hot": [["Close", [82.5, 4.6, 13, 5.8], "report"], ["Continue", [4, 86.8, 92, 6.8], "report-review"]]},
+  "report-other": {"title": "Say what you saw", "text": "Other problems need only a place. A photo and a note help the crew find it.", "hot": [["Close", [82.5, 4.6, 13, 5.8], "report"]]},
+  "report-review": {"title": "Check and send", "text": "Look it over, and choose how the council should reply.", "hot": [["Close", [82.5, 4.6, 13, 5.8], "report"], ["Send report", [4, 86.8, 92, 6.8], "report-sent"]]},
+  "report-sent": {"title": "You get a number", "text": "Keep the reference number to follow the report.", "hot": [["Done", [4, 86.8, 92, 6.8], "report"]]},
+  "report-submitted": {"title": "Submitted", "text": "The report has been sent. The council has not looked at it yet."},
+  "report-received": {"title": "Received by the council", "text": "The district office has the report and will review it."},
+  "report-assigned": {"title": "Assigned to a crew", "text": "A crew has been given the job."},
+  "report-progress": {"title": "In progress", "text": "The crew is working on it. The last step turns green when the problem is solved."},
+  "profile": {"title": "Your Profile", "text": "Your details, your places and every setting. Swipe up for more.", "hot": [["My details", [4, 28.6, 92, 7.2], "details"], ["Report an issue", {"en": [4, 36.2, 92, 7.2], "si": [4, 36.2, 92, 7.2], "ta": [4, 36.2, 92, 8.8]}, "report"], ["Swipe up for more settings", {"en": [4, 50, 92, 34], "si": [4, 50, 92, 34], "ta": [4, 51, 92, 33]}, "profile-app", "up"]]},
+  "profile-app": {"title": "Settings", "text": "The timetable, the maps, and how the app looks and reads.", "hot": [
+   ["Monthly schedule", {"en": [74, 21.8, 20, 6.2], "si": [74, 22.4, 20, 6.2], "ta": [74, 24, 20, 6.2]}, "schedule-month"],
+   ["Wards and routes", {"en": [4, 28.8, 92, 6.9], "si": [4, 29.8, 92, 7.4], "ta": [4, 31.2, 92, 8.1]}, "wards"],
+   ["Live truck map", {"en": [4, 35.8, 92, 6.9], "si": [4, 37.4, 92, 7], "ta": [4, 39.5, 92, 7.7]}, "fleet"],
+   ["Alert preferences", {"en": [4, 42.8, 92, 6.9], "si": [4, 44.6, 92, 7], "ta": [4, 47.4, 92, 7.6]}, "alert-settings"],
+   ["Simple mode", {"en": [4, 57.4, 92, 6.8], "si": [4, 59.2, 92, 6.8], "ta": [4, 62.6, 92, 7.6]}, "simple-settings", {"simple": true}],
+   ["Language", {"en": [4, 64.6, 92, 6.8], "si": [4, 66.4, 92, 6.8], "ta": [4, 71, 92, 8]}, "pop-language"],
+   ["Appearance", {"en": [4, 72.2, 92, 6.6], "si": [4, 74, 92, 7], "ta": [4, 80, 92, 6]}, "pop-appearance"]]},
+  "pop-language": {"title": "Pick a language", "text": "The phone changes to the language you choose.", "hot": [["Sinhala", [4, 75.8, 92, 5.6], "profile-app", {"lang": "si"}], ["Tamil", [4, 81.5, 92, 5.6], "profile-app", {"lang": "ta"}], ["English", [4, 87.2, 92, 5.6], "profile-app", {"lang": "en"}]]},
+  "pop-appearance": {"title": "Pick a look", "text": "The phone changes with your choice.", "hot": [["Light", [4, 81.5, 92, 5.6], "profile-app", {"theme": "light"}], ["Dark", [4, 87.2, 92, 5.6], "profile-app", {"theme": "dark"}]]},
+  "details": {"title": "My details", "text": "Your name, mobile number and email address."},
+  "alert-settings": {"title": "Alert preferences", "text": "When to alert you, and whether to tell you about delays and a second pass."},
+  "wards": {"title": "Wards and routes", "text": "Every ward and the roads collected in it. Your own road is marked."},
+  "fleet": {"title": "Live truck map", "text": "Every garbage truck on the road now. A number is a group of trucks."},
+  "simple-settings": {"title": "Simple mode is on", "text": "Larger text and only the main things to do. Go back to see it."},
+  "simple-home": {"hot": [["See where the truck is", {"en": [4, 58.2, 92, 10.4], "si": [4, 60.3, 92, 10.4], "ta": [4, 64.3, 92, 11]}, "track"]]},
+  "simple-schedule": {"title": "Schedule in Simple mode", "text": "The next collections one under the other, in larger text."},
+  "simple-report": {"title": "Report in Simple mode", "text": "The same problems, as large rows."},
+  "simple-profile": {"title": "Profile in Simple mode", "text": "Your details and places, in larger text."}
+ }
+}
 </script>
 <script>
 (() => {
@@ -161,9 +258,9 @@ h1 { font: 600 28px/1.25 'Poppins', sans-serif; letter-spacing: -.5px; color: va
   const kept = (k, all) => { try { const v = localStorage.getItem(k); return all.includes(v) ? v : all[0]; } catch (e) { return all[0]; } };
   const set = { lang: kept('lang', ['en', 'si', 'ta']), theme: kept('tour-theme', ['light', 'dark']) };
   const screen = $('screen');
-  let at = 0, timer = null, drag = null, moved = false;
+  let at = 0, timer = null, drag = null, moved = false, drawn = 0, view = null;
 
-  const src = (i) => `screenshots/${set.lang}/${set.theme}/${steps[i].shot}.webp`;
+  const src = (shot) => `screenshots/${set.lang}/${set.theme}/${shot}.webp`;
   const boxes = (s) => !s.at ? [] : s.at === 'any' ? [[0, 0, 100, 100]] : !Array.isArray(s.at) ? [s.at[set.lang]] : Array.isArray(s.at[0]) ? s.at : [s.at];
 
   parts.forEach((p, i) => {
@@ -173,36 +270,139 @@ h1 { font: 600 28px/1.25 'Poppins', sans-serif; letter-spacing: -.5px; color: va
     li.append(b); $('chapters').append(li);
   });
 
+  // What the phone shows: the picture, and the places to tap as {box, label, go, round, run}.
+  const tourView = () => {
+    const s = steps[at];
+    return { shot: s.shot, title: s.title, hot: boxes(s).map((box, i) => ({ box, label: s.names ? s.names[i] : s.do, go: s.go, round: s.round, any: s.at === 'any', hand: true, run: () => { stop(); act(i); } })) };
+  };
+
   function draw(how) {
-    const s = steps[at], img = new Image();
+    view = x.on ? freeView() : tourView();
+    const v = view, mine = ++drawn, img = new Image(), focused = screen.contains(document.activeElement);
     const old = screen.querySelector('img:last-of-type');
-    img.alt = `App screen: ${s.title}`; img.src = src(at); img.draggable = false;
+    img.alt = `App screen: ${v.title}`; img.src = src(v.shot); img.draggable = false;
     screen.querySelectorAll('.hot, .hand').forEach((e) => e.remove());
-    const here = at;
     const put = () => {
-      if (here !== at || img.src !== new URL(src(at), location.href).href) return; // moved on while it loaded
+      if (mine !== drawn) return; // moved on while it loaded
       if (how) img.classList.add('in', how);
-      screen.querySelectorAll('.hot, .hand').forEach((e) => e.remove());
       screen.append(img);
       setTimeout(() => screen.querySelectorAll('img').forEach((e) => e !== img && screen.contains(img) && e.nextElementSibling && e.remove()), how ? 300 : 0);
-      boxes(s).forEach((b, i) => {
-        const h = document.createElement('button');
-        h.className = 'hot' + (s.round ? ' round' : '') + (s.at === 'any' ? ' any' : '');
+      v.hot.forEach((t) => {
+        const h = document.createElement('button'), b = t.box;
+        h.className = 'hot' + (t.round ? ' round' : '') + (t.any ? ' any' : '');
         ['left', 'top', 'width', 'height'].forEach((k, n) => { h.style[k] = b[n] + '%'; });
-        h.setAttribute('aria-label', s.names ? s.names[i] : s.do);
-        h.onclick = (e) => { if (!moved || e.detail === 0) { stop(); act(i); } }; // detail 0: from the keyboard
+        h.setAttribute('aria-label', t.label);
+        if (x.on) h.title = t.label;
+        h.onclick = (e) => { if (!moved || e.detail === 0) t.run(); }; // detail 0: from the keyboard
         screen.append(h);
-        if (s.go) {
+        if (t.go && t.hand) {
           const d = document.createElement('span');
-          d.className = 'hand ' + s.go; d.style.left = b[0] + b[2] / 2 + '%'; d.style.top = b[1] + b[3] / 2 + '%';
+          d.className = 'hand ' + t.go; d.style.left = b[0] + b[2] / 2 + '%'; d.style.top = b[1] + b[3] / 2 + '%';
           screen.append(d);
         }
       });
+      if (focused) screen.querySelector('.hot')?.focus({ preventScroll: true }); // keep the keyboard's place
     };
     if (!old) screen.append(img);
     img.decode().then(put, put);
-    if (at + 1 < steps.length) new Image().src = src(at + 1);
+    if (!x.on && at + 1 < steps.length) new Image().src = src(steps[at + 1].shot);
   }
+
+  // ---- Explore freely: x is where the phone is, past is the way back ----
+  const { states, screens } = JSON.parse($('explore').textContent);
+  const x = { on: false, state: 'way', screen: 'home', simple: false };
+  let past = [];
+  const canTrack = () => x.simple ? x.state === 'way' : !!states[x.state].track; // Simple mode has one Track picture
+  const tabs = ['home', 'track', 'schedule', 'report', 'profile'];
+  const shotNow = () => {
+    const { state, screen: s, simple } = x;
+    if (!tabs.includes(s)) return s;
+    if (simple) return s === 'home' && state !== 'way' ? `simple-${state}` : `simple-${s}`;
+    if (s === 'home' || s === 'track') return state === 'way' ? s : `${s}-${state}`;
+    return s === 'schedule' && ['passed', 'delayed', 'cancelled'].includes(state) ? `schedule-${state}` : s;
+  };
+
+  function freeView() {
+    const shot = shotNow(), info = screens[shot] || {}, day = states[x.state], hot = [];
+    for (const [label, where, to, extra] of info.hot || []) {
+      const box = Array.isArray(where) ? where : where[set.lang];
+      if (box) hot.push({ box, label, go: typeof extra === 'string' ? extra : undefined, run: () => { if (typeof extra === 'object') { remember(); if (extra.simple) x.simple = true; else pick(extra); goTo(to, 'fade', false); } else goTo(to); } });
+    }
+    if (x.screen === 'home') {
+      hot.push({ box: [83.6, 4.6, 12.4, 5.8], label: 'Alerts', round: true, run: () => goTo('alerts') });
+      if (!x.simple) hot.push({ box: [81.4, 13.6, 13.2, 6], label: 'Change address', round: true, run: () => goTo('address-search') });
+    }
+    // The bar at the bottom. Where there is no truck to follow, the app leaves Track out of it.
+    const tab = tabs.find((t) => t === x.screen) || { 'track-sheet': 'track', 'track-sheet-full': 'track', 'schedule-month': 'schedule', 'profile-app': 'profile' }[x.screen];
+    if (tab) {
+      const four = x.simple ? shot !== 'simple-track' : /^home-(scheduled|passed|cancelled|none)$|^schedule-(passed|cancelled)$/.test(shot);
+      tabs.filter((t) => !four || t !== 'track').forEach((t, i) => {
+        const mid = (four ? [17.5, 39.1, 60.7, 82.3] : [15.4, 32.6, 50, 67.2, 84.3])[i];
+        if (t === tab || (t === 'track' && !canTrack())) return;
+        hot.push({ box: x.simple ? [mid - 8, 84.6, 16, 8.6] : [mid - 7, 86.6, 14, 6.4], label: t[0].toUpperCase() + t.slice(1), round: !x.simple, run: () => goTo(t) });
+      });
+    }
+    if (past.length) hot.push({ box: [71, 94.6, 16, 5.2], label: "The phone's Back button", round: true, run: back });
+    const named = { title: info.title, text: info.text };
+    if (x.screen === 'home') Object.assign(named, day);
+    if (x.screen === 'track') Object.assign(named, { title: 'Track', text: { scheduled: 'The truck has not left yet. The map shows its route and your address.', here: 'The truck is on your road now.', passed: 'The truck has passed your address and is going on with its route.', delayed: 'The map shows where the truck is, and the card gives the new planned time.', stale: 'The truck is grey where it was last seen. Live tracking returns when the signal does.' }[x.state] || 'The truck moves along its route towards the green pin, your address.' });
+    if (shot.startsWith('schedule') && x.screen === 'schedule') Object.assign(named, { title: 'Schedule', text: 'The week, what goes in the bag, and any holiday change.' + ({ delayed: ' Today is marked Delayed, with the new time.', cancelled: ' Today is marked Cancelled.', passed: ' Today shows when the truck passed.' }[x.state] || '') });
+    return { shot, title: named.title, text: named.text, hot };
+  }
+
+  const remember = () => { past.push({ state: x.state, screen: x.screen, simple: x.simple }); };
+  function goTo(to, how, keepWay = true) {
+    if (keepWay) remember();
+    x.screen = to;
+    showFree(how || (/^(reminders|handover|pop-|track-sheet)/.test(to) ? 'up' : 'fade'));
+  }
+  function back() {
+    if (!past.length) return;
+    if (x.screen === 'simple-settings') { past = []; x.screen = 'home'; } else Object.assign(x, past.pop());
+    showFree();
+  }
+  // Another day or another version: the same tab if it has one, otherwise Home.
+  function change(to) {
+    if (Object.keys(to).every((k) => x[k] === to[k])) return;
+    remember(); Object.assign(x, to);
+    if (!tabs.includes(x.screen) || (x.screen === 'track' && !canTrack())) x.screen = 'home';
+    showFree();
+  }
+
+  function showFree(how = 'fade') {
+    draw(how);
+    $('count').textContent = `Explore freely · ${states[x.state].name}`;
+    $('title').textContent = view.title; $('text').textContent = view.text;
+    $('back').disabled = !past.length;
+    [...$('states').querySelectorAll('button')].forEach((b) => { if (b.dataset.v === x.state) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    const row = $('states'), day = row.querySelector('[aria-current]').parentNode;
+    if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: day.offsetLeft - row.offsetLeft - 16 });
+    $('version').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.v === 'simple') === x.simple));
+    history.replaceState(null, '', `#explore/${x.state}/${x.screen}${x.simple ? '/simple' : ''}`);
+  }
+
+  function mode(free, how) {
+    stop();
+    x.on = free;
+    $('parts').hidden = free; $('days').hidden = !free; $('opts').hidden = !free;
+    $('screen').classList.toggle('free', free);
+    $('mode').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.v === 'free') === free));
+    $('keys').textContent = free ? 'The ← key goes back.' : 'Or use the ← and → keys.';
+    if (!free) return show(at, how);
+    $('do').textContent = 'Tap the phone, or choose another day'; $('do').style.display = ''; $('do').hidden = false;
+    $('next').textContent = 'Start over'; $('play').hidden = true; $('free').hidden = true;
+    showFree(how);
+  }
+
+  for (const [v, s] of Object.entries(states)) {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.append(s.name); b.dataset.v = v; b.onclick = () => change({ state: v });
+    li.append(b); $('states').append(li);
+  }
+  $('mode').onclick = (e) => { const v = e.target.dataset.v; if (v && (v === 'free') !== x.on) mode(v === 'free'); };
+  $('version').onclick = (e) => { const v = e.target.dataset.v; if (v) change({ simple: v === 'simple' }); };
+  $('hints').onchange = (e) => screen.classList.toggle('quiet', !e.target.checked);
+  $('free').onclick = () => mode(true);
 
   function show(i, how = 'fade') {
     at = Math.max(0, Math.min(steps.length - 1, i));
@@ -211,7 +411,7 @@ h1 { font: 600 28px/1.25 'Poppins', sans-serif; letter-spacing: -.5px; color: va
     $('title').textContent = s.title; $('text').textContent = s.text;
     $('do').textContent = s.do || ''; $('do').hidden = !s.do; $('do').style.display = s.do ? '' : 'none';
     $('back').disabled = at === 0; $('next').textContent = s.end ? 'Start again' : 'Next';
-    $('play').hidden = !!s.end;
+    $('play').hidden = !!s.end; $('free').hidden = !s.end;
     [...$('chapters').querySelectorAll('button')].forEach((b, n) => {
       if (n === s.part) { b.setAttribute('aria-current', 'step'); } else b.removeAttribute('aria-current');
       const f = n < s.part ? 1 : n > s.part ? 0 : (at - first[n] + 1) / parts[n].steps.length;
@@ -244,10 +444,11 @@ h1 { font: 600 28px/1.25 'Poppins', sans-serif; letter-spacing: -.5px; color: va
     timer = setInterval(() => act(), 4500);
     $('play').textContent = 'Pause'; $('play').setAttribute('aria-pressed', true);
   };
-  $('next').onclick = () => { stop(); act(); };
-  $('back').onclick = () => { stop(); show(at - 1); };
+  $('next').onclick = () => { if (x.on) { past = []; Object.assign(x, { state: 'way', screen: 'home', simple: false }); return showFree(); } stop(); act(); };
+  $('back').onclick = () => { if (x.on) return back(); stop(); show(at - 1); };
   for (const k of ['lang', 'theme']) $(k).onclick = (e) => { const v = e.target.dataset.v; if (v) { pick({ [k]: v }); draw('fade'); } };
   addEventListener('keydown', (e) => {
+    if (x.on) { if (e.key === 'ArrowLeft') back(); return; }
     if (e.key === 'ArrowRight' && !steps[at].end) { stop(); act(); }
     if (e.key === 'ArrowLeft') { stop(); show(at - 1); }
   });
@@ -256,16 +457,23 @@ h1 { font: 600 28px/1.25 'Poppins', sans-serif; letter-spacing: -.5px; color: va
   screen.addEventListener('pointerdown', (e) => { drag = [e.clientX, e.clientY]; moved = false; });
   addEventListener('pointerup', (e) => {
     if (!drag) return;
-    const dx = e.clientX - drag[0], dy = e.clientY - drag[1], go = steps[at].go;
+    const dx = e.clientX - drag[0], dy = e.clientY - drag[1];
     drag = null;
     moved = Math.hypot(dx, dy) > 30;
-    const right = go === 'left' ? dx < -30 && Math.abs(dx) > Math.abs(dy) : go === 'right' ? dx > 30 && Math.abs(dx) > Math.abs(dy) : go === 'up' ? dy < -30 && Math.abs(dy) > Math.abs(dx) : false;
-    if (right) { stop(); act(); } else if (moved || !e.target.closest('.hot')) { screen.classList.add('miss'); setTimeout(() => screen.classList.remove('miss'), 450); }
+    const way = !moved ? '' : Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : dy < 0 ? 'up' : 'down';
+    const swipe = way && view.hot.find((t) => t.go === way);
+    if (swipe) swipe.run(); else if (moved || !e.target.closest('.hot')) { screen.classList.add('miss'); setTimeout(() => screen.classList.remove('miss'), 450); }
   });
   addEventListener('pointercancel', () => { drag = null; });
 
   pick({});
-  show((parseInt(location.hash.slice(1), 10) || 1) - 1, '');
+  const [, day, page, simple] = location.hash.match(/^#explore(?:\/(\w+))?(?:\/([\w-]+))?(\/simple)?$/) || [];
+  if (location.hash.startsWith('#explore')) {
+    if (Object.hasOwn(states, day || '')) x.state = day;
+    x.simple = !!simple;
+    if ((tabs.includes(page) && (page !== 'track' || canTrack())) || (page && Object.hasOwn(screens, page) && !/^(home|track|simple)(-(?!sheet)|$)/.test(page))) x.screen = page;
+    mode(true, '');
+  } else { at = (parseInt(location.hash.slice(1), 10) || 1) - 1; at = Math.max(0, Math.min(steps.length - 1, at)); mode(false, ''); }
 })();
 </script>
 </body>
