@@ -1,5 +1,6 @@
-# Builds the prototype release APK on every push to main (and by hand from the Actions tab):
-# analyze, test, then tool/build_prototype.sh. The APK is attached to the run as an artifact.
+# Builds the prototype release APKs on every push to main (and by hand from the Actions tab):
+# analyze, test, then tool/build_prototype.sh --all. The APKs (universal, arm64-v8a, armeabi-v7a
+# and x86_64) are attached to the run as one artifact.
 #
 # Signing: set these repository secrets so every build is signed with the same key and installs
 # as an update over the last one (Settings > Secrets and variables > Actions):
@@ -71,11 +72,11 @@ jobs:
             echo "keyPassword=$KEY_PASSWORD"
           } > android/key.properties
 
-      - name: Build APK
+      - name: Build APKs
         # The run number is the version code, so each build installs as an update over the last.
-        run: sh tool/build_prototype.sh --build-number=${{ github.run_number }}
+        run: sh tool/build_prototype.sh --all --build-number=${{ github.run_number }}
 
-      - name: Upload APK
+      - name: Upload APKs
         uses: actions/upload-artifact@v5
         with:
           name: CMC-EcoTrack-build-${{ github.run_number }}
