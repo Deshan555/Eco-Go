@@ -64,7 +64,7 @@ Address search  opened from Profile > Change address
 
 ### Screenshots
 
-Every screen, state and popup, captured on a Samsung Galaxy S20 5G over USB (SM-G981N, Android 13, 1080 x 2400) from a release build of 22 Dec 2026, in English, Sinhala and Tamil, each in light and dark mode: `docs/screenshots/<language>/<theme>/<screen>.webp` (maps once, in `en/light`). **Open `docs/index.html`** (also the GitHub Pages site, served from `/docs`) for all of them on phone frames, with a language and light/dark switch and a note on every screen; `docs/screenshots/board.json` holds those notes.
+Every screen, state and popup, captured on a Samsung Galaxy S20 5G over USB (SM-G981N, Android 13, 1080 x 2400) from a release build of 22 Dec 2026, in English, Sinhala and Tamil, each in light and dark mode: `docs/screenshots/<language>/<theme>/<screen>.webp` (maps once, in `en/light`). **Open `docs/index.html`** (also the GitHub Pages site, served from `/docs`) for all of them on phone frames, with a language and light/dark switch; tap a screen for both looks and its note. `docs/screenshots/board.json` holds the words, `tool/screens_board.html` the page. `docs/index-old.html` is the earlier board, kept for reference.
 
 `docs/tour.html` ("Try the app" on the board) plays the same pictures as a step-by-step tour of a citizen using the app: tap or swipe the marked place on the phone. Its steps are the JSON block in that file; `at` is the place to tap in % of the screen. Check those places when a button moves on a retaken screen.
 
